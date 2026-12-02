@@ -1,0 +1,58 @@
+# GTFSカタログ（gtfs-data.jp）の差分検知 — 週次
+# 設計書: pro/GitHub_Actions_設計.md（リポジトリ外の正本）参照
+# 状態（スナップショット）は専用ブランチ data-check-state に保存する。
+name: GTFSカタログ更新チェック
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 月曜 09:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write # 状態ブランチへのコミット用
+  issues: write
+
+concurrency:
+  group: data-check-state
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v4
+
+      - name: 状態ブランチを取得
+        id: state
+        uses: actions/checkout@v4
+        with:
+          ref: data-check-state
+          path: state
+        continue-on-error: true
+
+      - name: 状態ブランチ未作成の場合の案内
+        if: steps.state.outcome == 'failure'
+        run: |
+          echo "状態ブランチ \`data-check-state\` が未作成のため、この回はスキップしました。設計書の設置手順でブランチを作成してください。" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 差分チェックとIssue起票
+        if: steps.state.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_CHECK_ENABLED: ${{ vars.DATA_CHECK_ENABLED }}
+        run: python3 tools/update-check/check_gtfs_catalog.py --snapshot state/gtfs_catalog_snapshot.json
+
+      - name: スナップショットを保存
+        if: steps.state.outcome == 'success'
+        working-directory: state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "スナップショットに変更はありません。"
+          else
+            git commit -m "[data-check] gtfs snapshot $(date -u +%F)"
+            git push origin data-check-state
+          fi
