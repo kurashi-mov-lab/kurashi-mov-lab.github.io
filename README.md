@@ -1,17 +1,18 @@
-# kodomo-mov-issue-stat
+# kurashi-mov-lab.github.io
 
-統計地図化アプリ（公開用プロファイル）の配布リポジトリ。
+統計地図化アプリ（公開用プロファイル）の配布リポジトリ。GitHub Pagesのユーザーサイトとして、ルートでそのまま公開する。
 
 ## 構成
 
-- `site/` — GitHub Pagesで公開するサイト本体（index.html＝アプリ、robots.txt＝検索エンジン向けの掲載回避）
-- `downloads/` — Releasesに添付する単一HTMLとAPKの置き場
+- `index.html` — アプリ本体（GitHub Pagesで公開）
+- `robots.txt` — 検索エンジン向けの掲載回避
+- `downloads/` — 単一HTMLとAPKの置き場
 - `data/manifest.yaml` — 収録データのライセンス台帳（公開用プロファイル基準）
 - `tools/` — ビルド手順のメモ
 
 ## 形態
 
-1つの正本（アプリ本体）から、WEB版（site/）／単一HTML（Releases）／APK（Releases）の3形態を出す。
+1つの正本（アプリ本体）から、WEB版（このサイト）／単一HTML（downloads/）／APK（downloads/）の3形態を出す。
 
 ## 注意
 
