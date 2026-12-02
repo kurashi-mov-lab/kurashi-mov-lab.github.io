@@ -1,0 +1,50 @@
+# データ台帳（ライセンス管理表）— 公開用プロファイル
+# 正本は workspace/toyota-mobility-foundation/data_national/pro/データ台帳.md と プロ版_設定.md。
+# 状態は公開用プロファイル基準。profile: public に含むかどうかを示す。
+
+profile: public
+
+datasets:
+  - name: 市区町村境界・国勢調査メッシュ
+    source: 総務省 e-Stat
+    license: 政府標準利用規約
+    include: true
+  - name: 道路（主要道のみ）
+    source: 国土数値情報 N13
+    license: CC BY 4.0
+    include: true
+  - name: 町名代表点
+    source: 位置参照情報（国土交通省）
+    license: 利用規約（出典明記）
+    include: true
+  - name: 交通事故地点
+    source: 警察庁オープンデータ
+    license: PDL1.0（出典＋加工明示が条件）
+    include: true
+  - name: 気象メッシュ（積雪・降水・最高気温）
+    source: 国土数値情報 G02（原典：気象庁）
+    license: 非商用（複製物の再配布を除く）
+    include: false
+    reason: 再配布が許諾範囲外のため公開用から除外。スコアも積雪なし版に再定義
+  - name: GTFS時刻表集計
+    source: GTFSリポジトリ経由の各フィード
+    license: フィード別（棚卸し未了）
+    include: false
+    reason: フィード別ライセンス確認が済むまで除外。確認後に集計値＋提供者出典一覧つきで追加予定
+  - name: 施設地点（保育所等・小児科・公民館・学校・駅・バス停）
+    source: 国土数値情報ほか
+    license: データごとに確認済み
+    include: true
+  - name: 追加データ（交通分担率・過疎・DID・避難所・保育定員充足率・要介護認定率・人流2019・交通センサス集計・学校区・土地利用・ハザード・社人研年齢別推計・福祉施設・医療機関・給油所）
+    source: 各公的機関（台帳参照）
+    license: 確認済みのもののみ収録（学校区はオープンデータ公開の自治体のみ、ハザードは京都府を除外）
+    include: true
+  - name: 店舗メッシュ集計
+    source: OpenStreetMap
+    license: ODbL（© OpenStreetMap contributors、集計値のみ同梱）
+    include: true
+  - name: 簡易100mメッシュ人口
+    source: 地域・交通データ研究所
+    license: CC BY 4.0
+    include: false
+    reason: 原データ158MBで単一ファイルに載らない。集計化が前提の次工程
