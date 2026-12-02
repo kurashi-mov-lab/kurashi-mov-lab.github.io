@@ -27,10 +27,10 @@ datasets:
     include: false
     reason: 再配布が許諾範囲外のため公開用から除外。スコアも積雪なし版に再定義
   - name: GTFS時刻表集計
-    source: GTFSリポジトリ経由の各フィード
-    license: フィード別（棚卸し未了）
-    include: false
-    reason: フィード別ライセンス確認が済むまで除外。確認後に集計値＋提供者出典一覧つきで追加予定
+    source: GTFSリポジトリ（gtfs-data.jp）経由の各フィード
+    license: フィード別に確認済み（全件CC系：CC BY 4.0／CC0／CC BY 2.1 JP等、2026-12-03棚卸し完了）
+    include: true
+    note: 時刻表のある767自治体分を収録。提供終了フィード分も現行集計の範囲で含む（台帳に注記）
   - name: 施設地点（保育所等・小児科・公民館・学校・駅・バス停）
     source: 国土数値情報ほか
     license: データごとに確認済み
