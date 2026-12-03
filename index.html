@@ -106,7 +106,10 @@
       main.has-selbar { padding-bottom: 6rem; }
       main { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
       .title { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "Noto Serif JP", serif; font-size: 1.5rem; font-weight: 600; margin: 0.2rem 0 0; }
-      .title .app-icon { width: 2.4rem; height: 2.4rem; border-radius: 24%; vertical-align: -0.62rem; margin-right: 0.55rem; }
+      html { overflow-x: clip; }
+      .app-band { display: flex; align-items: center; gap: 0.85rem; background: #0017c1; color: #ffffff; font-size: 1.6rem; line-height: 1.25; margin: -1rem calc(50% - 50vw) 0; padding: 0.75rem calc(50vw - 50%); }
+      .app-band .app-icon-frame { flex: 0 0 auto; width: 3.5rem; height: 3.5rem; border-radius: 24%; overflow: hidden; background: #faf1e4; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45); line-height: 0; }
+      .app-band .app-icon { width: 100%; height: 100%; display: block; object-fit: cover; transform: scale(1.1); }
       .intro { font-size: 0.875rem; line-height: 1.75; color: var(--dim); margin: 0; }
       .intro strong { color: var(--text); }
       .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1rem; }
@@ -490,7 +493,7 @@
     <main id="app" hidden>
       <!-- ================= 俯瞰 ================= -->
       <section id="view-overview">
-        <h1 class="title"><img class="app-icon" src="icons/header-icon.webp" alt="" width="48" height="48" />くらしにゃっぷ PRO</h1>
+        <h1 class="title app-band"><span class="app-icon-frame"><img class="app-icon" src="icons/header-icon.webp" alt="" width="56" height="56" /></span>くらしにゃっぷ PRO</h1>
 
         <div class="lens-tiles" role="group" aria-label="見る対象を選ぶ" id="lens-tiles">
           <button type="button" class="lens-tile" data-lens="all" aria-pressed="true"><span class="lt-name">全体</span><span class="lt-sub">すべての自治体</span><span class="lt-sel">選択中</span></button>
@@ -662,38 +665,190 @@
               バス停・駅のどちらからも遠い「交通空白」の地域と、そこに住む子どもを、全国の自治体と500mメッシュ（約500m四方の区画）で見る地図です。地図をズームして自治体をタップすると、その町の詳細が開きます。人口は国土数値情報の実データ（2020年実績／2025年推計）に基づきます。市区町村の交通分担率・要介護認定率・人流、メッシュのハザード・土地利用・学校区、避難所や医療機関などの施設地点も追加で収録しています。収録したデータと、探したけれど入れなかったデータの一覧は、この下の折りたたみ「データについて（台帳）」にまとめています。<strong>この公開用の版は、公開できるデータだけを収録したものです。気象データ（積雪・降水・最高気温）は含みません。</strong>
             </p>
             <p class="note">本アプリは無償で公開しています。ご利用は自己責任でお願いします（詳細は下の「ご利用にあたって（利用条件）」をご覧ください）。</p>
-            <div class="arch" role="img" aria-label="構成図：公開データを取得し、距離計算と集計を行って単一HTMLファイルに同梱し、俯瞰・検索・条件・詳細・診断の機能で使う">
-              <div class="arch-col">
-                <h4>取得元（公開データ）</h4>
-                <div class="arch-box">国土数値情報（人口メッシュ・境界・学校・駅・バス停・施設・地形・将来推計）</div>
-                <div class="arch-box">国勢調査（メッシュ統計・ひとり親世帯の集計）</div>
-                <div class="arch-box">こども家庭庁（保育所等の定員・待機児童）</div>
-                <div class="arch-box">GTFSデータリポジトリ（バス時刻表）</div>
-                <div class="arch-box">警察庁 交通事故オープンデータ</div>
-                <div class="arch-box">日本郵便 郵便番号データ</div>
-                <div class="arch-box">国土地理院（避難所）・厚生労働省（介護）・社人研（将来推計）・国勢調査（交通分担率）</div>
-                <div class="arch-box">OpenStreetMap（店舗のメッシュ集計）</div>
-              </div>
-              <div class="arch-arrow" aria-hidden="true">→</div>
-              <div class="arch-col">
-                <h4>処理</h4>
-                <div class="arch-box">メッシュ中心の所属自治体へ振り分け</div>
-                <div class="arch-box">バス停・駅までの距離と「空白」を計算</div>
-                <div class="arch-box">自治体・メッシュ単位に集計</div>
-                <div class="arch-box">全国分布（四分位・全国での位置）を計算</div>
-                <div class="arch-box">圧縮して単一HTMLファイルに同梱</div>
-              </div>
-              <div class="arch-arrow" aria-hidden="true">→</div>
-              <div class="arch-col">
-                <h4>アプリの機能</h4>
-                <div class="arch-box">俯瞰地図・ランキング・充足度</div>
-                <div class="arch-box">検索（郵便番号・自治体・施設名）</div>
-                <div class="arch-box">条件で探す（移動環境×家庭環境×要求条件）</div>
-                <div class="arch-box">自治体・500mメッシュの詳細</div>
-                <div class="arch-box">診断（5つの視点）・公開用スコア</div>
-              </div>
-            </div>
-            <p class="note">データはすべてファイル内に同梱されています。起動時は俯瞰分だけを展開し、自治体の詳細は開くときにその都道府県分だけを展開します。</p>
+            <figure class="archd" role="img" aria-label="構成図：公開データ（e-Stat、国土数値情報、GTFS、OpenStreetMap、人流、警察庁）を取り込んで集計と指標計算を行い、データパックとしてGitHub Pagesから配信し、利用者の端末で地図・見立て診断・課題カード・比較・県の画面などの機能として使う。独自データは端末の中だけで処理され外に出ない"><style>.archd{margin:0.75rem 0 0;background:#fff;border:1px solid #c5d7fb;border-radius:12px;padding:10px}.archd svg{width:100%;height:auto;display:block}.archd .archd-narrow{display:none}@media (max-width:640px){.archd .archd-wide{display:none}.archd .archd-narrow{display:block}}</style><svg class="archd-wide" aria-hidden="true" focusable="false" viewBox="0 0 1120 780">
+    <defs>
+      <marker id="archd-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#3460FB"/>
+      </marker>
+    </defs>
+
+    <!-- 利用者 -->
+    <circle cx="700" cy="18" r="9" fill="none" stroke="#1a1a2e" stroke-width="2.2"/>
+    <path d="M686 44 a14 10 0 0 1 28 0" fill="none" stroke="#1a1a2e" stroke-width="2.2"/>
+    <text x="700" y="66" text-anchor="middle" font-size="16" font-weight="700">利用者</text>
+    <line x1="700" y1="72" x2="700" y2="92" stroke="#3460FB" stroke-width="3" marker-end="url(#archd-arr)"/>
+
+    <!-- 左：外部データの出所 -->
+    <text x="133" y="106" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0017C1">外部データの出所</text>
+    <g font-size="14" fill="#1a1a2e">
+      <rect x="16" y="118" width="234" height="54" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+      <g stroke="#0017C1" stroke-width="2.2" fill="none"><path d="M34 152 v-8 M42 152 v-14 M50 152 v-11"/></g>
+      <text x="62" y="142">e-Stat</text>
+      <text x="62" y="161" font-size="12" fill="#444">国勢調査・経済センサス等</text>
+      <rect x="16" y="184" width="234" height="54" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+      <circle cx="42" cy="206" r="5" fill="none" stroke="#0017C1" stroke-width="2.2"/><path d="M42 224 l-6 -9 a8.5 8.5 0 1 1 12 0 z" fill="none" stroke="#0017C1" stroke-width="2"/>
+      <text x="62" y="208">国土数値情報</text>
+      <text x="62" y="227" font-size="12" fill="#444">鉄道・ハザード等</text>
+      <rect x="16" y="250" width="234" height="54" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+      <rect x="31" y="264" width="22" height="20" rx="3" fill="none" stroke="#0017C1" stroke-width="2.2"/><circle cx="37" cy="288" r="2.6" fill="#0017C1"/><circle cx="47" cy="288" r="2.6" fill="#0017C1"/>
+      <text x="62" y="274">GTFS</text>
+      <text x="62" y="293" font-size="12" fill="#444">gtfs-data.jp</text>
+      <rect x="16" y="316" width="234" height="54" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+      <circle cx="42" cy="343" r="11" fill="none" stroke="#0017C1" stroke-width="2.2"/><ellipse cx="42" cy="343" rx="5" ry="11" fill="none" stroke="#0017C1" stroke-width="1.6"/><line x1="31" y1="343" x2="53" y2="343" stroke="#0017C1" stroke-width="1.6"/>
+      <text x="62" y="349">OpenStreetMap</text>
+      <rect x="16" y="382" width="234" height="54" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+      <g fill="#0017C1"><circle cx="33" cy="404" r="3"/><circle cx="44" cy="398" r="3"/><circle cx="51" cy="408" r="3"/><circle cx="38" cy="414" r="3"/></g>
+      <text x="62" y="406">人流オープンデータ</text>
+      <text x="62" y="425" font-size="12" fill="#444">国土交通省</text>
+      <rect x="16" y="448" width="234" height="54" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+      <path d="M42 456 l11 20 h-22 z" fill="none" stroke="#0017C1" stroke-width="2.2"/><text x="42" y="472" text-anchor="middle" font-size="11" font-weight="700" fill="#0017C1">!</text>
+      <text x="62" y="472">警察庁</text>
+      <text x="62" y="491" font-size="12" fill="#444">交通事故</text>
+    </g>
+    <line x1="133" y1="508" x2="133" y2="534" stroke="#3460FB" stroke-width="3" marker-end="url(#archd-arr)"/>
+
+    <!-- 左下：取り込みと加工の枠 -->
+    <rect x="16" y="540" width="234" height="212" rx="12" fill="#F7FAFF" stroke="#3460FB" stroke-width="2"/>
+    <rect x="16" y="540" width="234" height="30" rx="12" fill="#3460FB"/>
+    <text x="133" y="561" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">取り込みと加工（作る側）</text>
+    <g font-size="13.5" fill="#1a1a2e">
+      <rect x="30" y="584" width="206" height="44" rx="8" fill="#C5D7FB" stroke="#3460FB" stroke-width="1.2"/>
+      <text x="133" y="603" text-anchor="middle">取得 ・ 集計</text>
+      <text x="133" y="621" text-anchor="middle" font-size="12" fill="#444">メッシュ集計 ／ 市区町村集計</text>
+      <rect x="30" y="640" width="206" height="44" rx="8" fill="#C5D7FB" stroke="#3460FB" stroke-width="1.2"/>
+      <text x="133" y="668" text-anchor="middle">指標の計算（スコア等）</text>
+      <rect x="30" y="696" width="206" height="44" rx="8" fill="#C5D7FB" stroke="#3460FB" stroke-width="1.2"/>
+      <text x="133" y="724" text-anchor="middle">データパック化（gzip）</text>
+    </g>
+
+    <!-- 加工 → GitHub Pages への矢印 -->
+    <path d="M250 700 L272 700 L272 176 L288 176" fill="none" stroke="#3460FB" stroke-width="3" marker-end="url(#archd-arr)"/>
+    <text x="262" y="440" font-size="12.5" fill="#3460FB" transform="rotate(-90 262 440)" text-anchor="middle">パックを置く</text>
+
+    <!-- GitHub Pages 枠 -->
+    <rect x="290" y="96" width="814" height="148" rx="12" fill="#fff" stroke="#0017C1" stroke-width="2.5"/>
+    <rect x="290" y="96" width="814" height="32" rx="12" fill="#0017C1"/>
+    <text x="314" y="118" font-size="15.5" font-weight="700" fill="#fff">GitHub Pages（配信）</text>
+    <g font-size="14.5" fill="#1a1a2e">
+      <rect x="314" y="146" width="370" height="78" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+      <text x="499" y="178" text-anchor="middle" font-weight="700">アプリ本体（シェル）</text>
+      <text x="499" y="200" text-anchor="middle" font-size="12.5" fill="#444">画面とプログラム ― 約0.7MB</text>
+      <rect x="700" y="146" width="380" height="78" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+      <text x="890" y="178" text-anchor="middle" font-weight="700">データパック</text>
+      <text x="890" y="200" text-anchor="middle" font-size="12.5" fill="#444">gzip ― 必要な分だけ読み込み</text>
+    </g>
+    <line x1="700" y1="248" x2="700" y2="286" stroke="#3460FB" stroke-width="3" marker-end="url(#archd-arr)"/>
+    <text x="712" y="272" font-size="13" fill="#3460FB">配信</text>
+
+    <!-- 端末 枠 -->
+    <rect x="290" y="292" width="814" height="460" rx="12" fill="#F7FAFF" stroke="#0017C1" stroke-width="2.5"/>
+    <rect x="290" y="292" width="814" height="32" rx="12" fill="#0017C1"/>
+    <text x="314" y="314" font-size="15.5" font-weight="700" fill="#fff">利用者の端末（ブラウザ ／ アプリ）</text>
+
+    <!-- 版タブ -->
+    <g font-size="14.5" font-weight="700" fill="#fff">
+      <rect x="314" y="340" width="248" height="46" rx="9" fill="#0017C1"/>
+      <text x="438" y="369" text-anchor="middle">PRO（Web版）</text>
+      <rect x="574" y="340" width="248" height="46" rx="9" fill="#3460FB"/>
+      <text x="698" y="369" text-anchor="middle">STANDARD（単一ファイル）</text>
+      <rect x="834" y="340" width="246" height="46" rx="9" fill="#7096F8"/>
+      <text x="957" y="369" text-anchor="middle">APK（アプリ版）</text>
+    </g>
+
+    <!-- アプリの機能 枠 -->
+    <rect x="314" y="402" width="766" height="196" rx="12" fill="#fff" stroke="#3460FB" stroke-width="2"/>
+    <text x="334" y="428" font-size="14.5" font-weight="700" fill="#0017C1">システム機能</text>
+    <g font-size="13.5" fill="#1a1a2e">
+      <rect x="334" y="440" width="238" height="62" rx="9" fill="#fff" stroke="#0017C1" stroke-width="1.8"/>
+      <path d="M350 456 l14 -6 l12 6 l14 -6 v36 l-14 6 l-12 -6 l-14 6 z" fill="none" stroke="#0017C1" stroke-width="1.8"/>
+      <text x="402" y="468">地図</text>
+      <text x="402" y="488" font-size="12" fill="#444">塗り分け ・ レイヤー</text>
+      <rect x="584" y="440" width="238" height="62" rx="9" fill="#fff" stroke="#0017C1" stroke-width="1.8"/>
+      <circle cx="606" cy="466" r="9" fill="none" stroke="#0017C1" stroke-width="1.8"/><line x1="612" y1="473" x2="620" y2="481" stroke="#0017C1" stroke-width="1.8"/>
+      <text x="632" y="468">見立て ・ 診断</text>
+      <text x="632" y="488" font-size="12" fill="#444">実態指標で見る</text>
+      <rect x="834" y="440" width="226" height="62" rx="9" fill="#fff" stroke="#0017C1" stroke-width="1.8"/>
+      <rect x="850" y="456" width="18" height="24" rx="2" fill="none" stroke="#0017C1" stroke-width="1.8"/><rect x="854" y="450" width="18" height="24" rx="2" fill="none" stroke="#0017C1" stroke-width="1.8"/>
+      <text x="884" y="468">課題カード</text>
+      <text x="884" y="488" font-size="12" fill="#444">逆引きで探す</text>
+      <rect x="334" y="516" width="174" height="62" rx="9" fill="#fff" stroke="#0017C1" stroke-width="1.8"/>
+      <path d="M352 562 v-16 M364 562 v-26 M376 562 v-10" stroke="#0017C1" stroke-width="2.2"/>
+      <text x="392" y="552">比較</text>
+      <rect x="520" y="516" width="174" height="62" rx="9" fill="#fff" stroke="#0017C1" stroke-width="1.8"/>
+      <path d="M538 566 v-24 l16 8 l-16 4" fill="none" stroke="#0017C1" stroke-width="1.8"/>
+      <text x="566" y="552">県の画面</text>
+      <rect x="706" y="516" width="174" height="62" rx="9" fill="#fff" stroke="#0017C1" stroke-width="1.8"/>
+      <path d="M724 534 a10 10 0 1 1 -3 7 l-6 2 l1 -7 a10 10 0 0 1 8 -12" fill="none" stroke="#0017C1" stroke-width="1.8"/>
+      <text x="752" y="552">ボット</text>
+      <rect x="892" y="516" width="168" height="62" rx="9" fill="#fff" stroke="#0017C1" stroke-width="1.8"/>
+      <path d="M908 540 l5 -8 l5 6 M936 540 l5 -8 l5 6" fill="none" stroke="#0017C1" stroke-width="1.8"/><circle cx="922" cy="550" r="11" fill="none" stroke="#0017C1" stroke-width="1.8"/><circle cx="918" cy="548" r="1.6" fill="#0017C1"/><circle cx="926" cy="548" r="1.6" fill="#0017C1"/>
+      <text x="958" y="552">マスコット</text>
+    </g>
+
+    <!-- 端末内の持ち方 -->
+    <rect x="314" y="616" width="370" height="76" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+    <text x="499" y="646" text-anchor="middle" font-size="14" font-weight="700">端末内のキャッシュ</text>
+    <text x="499" y="668" text-anchor="middle" font-size="12" fill="#444">一度開けばオフラインでも動く</text>
+    <rect x="700" y="616" width="380" height="76" rx="9" fill="#FDF2F7" stroke="#C2185B" stroke-width="2" stroke-dasharray="8 5"/>
+    <text x="890" y="646" text-anchor="middle" font-size="14" font-weight="700" fill="#C2185B">独自データ（CSV ・ GeoJSON）</text>
+    <text x="890" y="668" text-anchor="middle" font-size="12" fill="#7A1F45">端末の中だけ ― 外には出ません</text>
+    <text x="697" y="726" text-anchor="middle" font-size="13" fill="#444">データパックは、開いたときに必要な分だけ端末へ届きます</text>
+  </svg><svg class="archd-narrow" viewBox="0 0 360 876" aria-hidden="true" focusable="false">
+<defs><marker id="archd-arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3460FB"/></marker></defs>
+<text x="10" y="18" font-size="14" font-weight="700" fill="#0017C1">外部データの出所</text>
+<g font-size="12.5" fill="#1a1a2e">
+<rect x="10" y="28" width="164" height="40" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/><text x="92" y="53" text-anchor="middle">e-Stat</text>
+<rect x="186" y="28" width="164" height="40" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/><text x="268" y="53" text-anchor="middle">国土数値情報</text>
+<rect x="10" y="76" width="164" height="40" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/><text x="92" y="101" text-anchor="middle">GTFS</text>
+<rect x="186" y="76" width="164" height="40" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/><text x="268" y="101" text-anchor="middle">OpenStreetMap</text>
+<rect x="10" y="124" width="164" height="40" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/><text x="92" y="149" text-anchor="middle">人流オープンデータ</text>
+<rect x="186" y="124" width="164" height="40" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/><text x="268" y="149" text-anchor="middle">警察庁</text>
+</g>
+<line x1="180" y1="170" x2="180" y2="188" stroke="#3460FB" stroke-width="3" marker-end="url(#archd-arr-n)"/>
+<rect x="10" y="194" width="340" height="148" rx="12" fill="#F7FAFF" stroke="#3460FB" stroke-width="2"/>
+<rect x="10" y="194" width="340" height="26" rx="12" fill="#3460FB"/><rect x="10" y="208" width="340" height="12" fill="#3460FB"/>
+<text x="180" y="212" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">取り込みと加工（作る側）</text>
+<g font-size="12.5" fill="#1a1a2e">
+<rect x="22" y="228" width="316" height="32" rx="8" fill="#C5D7FB" stroke="#3460FB" stroke-width="1.2"/><text x="180" y="249" text-anchor="middle">取得・集計（メッシュ／市区町村）</text>
+<rect x="22" y="266" width="316" height="32" rx="8" fill="#C5D7FB" stroke="#3460FB" stroke-width="1.2"/><text x="180" y="287" text-anchor="middle">指標の計算（スコア等）</text>
+<rect x="22" y="304" width="316" height="32" rx="8" fill="#C5D7FB" stroke="#3460FB" stroke-width="1.2"/><text x="180" y="325" text-anchor="middle">データパック化（gzip）</text>
+</g>
+<line x1="180" y1="348" x2="180" y2="366" stroke="#3460FB" stroke-width="3" marker-end="url(#archd-arr-n)"/>
+<text x="192" y="362" font-size="11" fill="#3460FB">パックを置く</text>
+<rect x="10" y="372" width="340" height="116" rx="12" fill="#fff" stroke="#0017C1" stroke-width="2.5"/>
+<rect x="10" y="372" width="340" height="28" rx="12" fill="#0017C1"/><rect x="10" y="386" width="340" height="14" fill="#0017C1"/>
+<text x="24" y="391" font-size="13" font-weight="700" fill="#fff">GitHub Pages（配信）</text>
+<g font-size="12" fill="#1a1a2e">
+<rect x="22" y="408" width="316" height="32" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/><text x="180" y="429" text-anchor="middle">アプリ本体（シェル）― 約0.7MB</text>
+<rect x="22" y="446" width="316" height="32" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/><text x="180" y="467" text-anchor="middle">データパック ― 必要な分だけ読み込み</text>
+</g>
+<line x1="180" y1="494" x2="180" y2="512" stroke="#3460FB" stroke-width="3" marker-end="url(#archd-arr-n)"/>
+<text x="192" y="508" font-size="11" fill="#3460FB">配信</text>
+<rect x="10" y="518" width="340" height="348" rx="12" fill="#F7FAFF" stroke="#0017C1" stroke-width="2.5"/>
+<rect x="10" y="518" width="340" height="28" rx="12" fill="#0017C1"/><rect x="10" y="532" width="340" height="14" fill="#0017C1"/>
+<text x="24" y="537" font-size="13" font-weight="700" fill="#fff">利用者の端末（ブラウザ／アプリ）</text>
+<g font-size="12" font-weight="700" fill="#fff">
+<rect x="16" y="556" width="104" height="30" rx="8" fill="#0017C1"/><text x="68" y="575" text-anchor="middle">PRO</text>
+<rect x="128" y="556" width="104" height="30" rx="8" fill="#3460FB"/><text x="180" y="575" text-anchor="middle">STANDARD</text>
+<rect x="240" y="556" width="104" height="30" rx="8" fill="#7096F8"/><text x="292" y="575" text-anchor="middle">APK</text>
+</g>
+<rect x="16" y="596" width="328" height="168" rx="10" fill="#fff" stroke="#3460FB" stroke-width="2"/>
+<text x="28" y="616" font-size="12.5" font-weight="700" fill="#0017C1">システム機能</text>
+<g font-size="12" fill="#1a1a2e">
+<rect x="24" y="624" width="152" height="28" rx="8" fill="#fff" stroke="#0017C1" stroke-width="1.6"/><text x="100" y="643" text-anchor="middle">地図</text>
+<rect x="184" y="624" width="152" height="28" rx="8" fill="#fff" stroke="#0017C1" stroke-width="1.6"/><text x="260" y="643" text-anchor="middle">見立て・診断</text>
+<rect x="24" y="656" width="152" height="28" rx="8" fill="#fff" stroke="#0017C1" stroke-width="1.6"/><text x="100" y="675" text-anchor="middle">課題カード</text>
+<rect x="184" y="656" width="152" height="28" rx="8" fill="#fff" stroke="#0017C1" stroke-width="1.6"/><text x="260" y="675" text-anchor="middle">比較</text>
+<rect x="24" y="688" width="152" height="28" rx="8" fill="#fff" stroke="#0017C1" stroke-width="1.6"/><text x="100" y="707" text-anchor="middle">県の画面</text>
+<rect x="184" y="688" width="152" height="28" rx="8" fill="#fff" stroke="#0017C1" stroke-width="1.6"/><text x="260" y="707" text-anchor="middle">ボット</text>
+<rect x="24" y="720" width="312" height="28" rx="8" fill="#fff" stroke="#0017C1" stroke-width="1.6"/><text x="180" y="739" text-anchor="middle">マスコット</text>
+</g>
+<rect x="16" y="774" width="328" height="32" rx="9" fill="#E8F1FE" stroke="#7096F8" stroke-width="1.5"/>
+<text x="180" y="794" text-anchor="middle" font-size="11.5" fill="#1a1a2e">端末内のキャッシュ ― 一度開けばオフラインでも動く</text>
+<rect x="16" y="814" width="328" height="42" rx="9" fill="#FDF2F7" stroke="#C2185B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="180" y="832" text-anchor="middle" font-size="12" font-weight="700" fill="#C2185B">独自データ（CSV・GeoJSON）</text>
+<text x="180" y="848" text-anchor="middle" font-size="10.5" fill="#7A1F45">端末の中だけ ― 外には出ません</text>
+</svg></figure>
             <p class="note">このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。</p>
         <details class="fold" style="border-top: 1px solid var(--line); margin-top: 0.75rem">
           <summary>データについて（台帳）</summary>
@@ -8206,44 +8361,33 @@
           "#poyo-root.poyo-running #poyo-cat{pointer-events:none}",
           "@keyframes poyoBob{from{transform:translateY(0)}to{transform:translateY(-4px)}}",
           ".poyo-running .poyo-sidewrap svg{animation:poyoBob .16s ease-in-out infinite alternate}",
-          "@media (prefers-reduced-motion: reduce){.poyo-breathe,#poyo-panel{animation:none !important}}"
+          "@media (prefers-reduced-motion: reduce){.poyo-breathe,#poyo-panel{animation:none !important}}",
+          "#poyo-stage{position:relative}",
+          "#poyo-stage #poyo-x{top:-10px;right:-4px;z-index:3}",
+          "#poyo-cat{position:relative;width:132px;height:102px}",
+          "#poyo-cat .poyo-flip{display:block;height:100%;transition:transform .35s ease}",
+          "#poyo-cat .poyo-bob{display:block;height:100%;position:relative}",
+          "#poyo-cat .poyo-bob.walking{animation:poyoWalkBob .36s ease-in-out infinite alternate}",
+          "@keyframes poyoWalkBob{from{transform:translateY(0) rotate(-1.1deg)}to{transform:translateY(-3.5px) rotate(1.1deg)}}",
+          ".poyo-pose{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;opacity:0;transition:opacity .38s ease;pointer-events:none}",
+          ".poyo-pose-front{opacity:1}",
+          ".poyo-pose-side{height:94%}",
+          ".poyo-pose-lie{height:74%}",
+          "#poyo-bubble{right:auto;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%)}",
+          "#poyo-trail{position:fixed;inset:0;pointer-events:none;z-index:79;overflow:hidden}",
+          ".poyo-paw-print{position:absolute;width:20px;height:18px;color:rgba(43,80,180,.5);animation:poyoPawFade 3.8s ease-out forwards}",
+          ".poyo-paw-print svg{display:block;width:100%;height:100%}",
+          "@keyframes poyoPawFade{0%{opacity:0}10%{opacity:.85}55%{opacity:.65}100%{opacity:0}}",
+          ".poyo-paused .poyo-bob{animation-play-state:paused !important}",
+          "body.printing-report #poyo-trail{display:none !important}",
+          "@media (prefers-reduced-motion: reduce){#poyo-cat .poyo-bob{animation:none !important}.poyo-pose{transition:none}}"
         ].join("\n");
 
         var INK = "#26221f", SW = 'fill="none" stroke="' + INK + '" stroke-linecap="round" stroke-linejoin="round"';
-        var SVG =
-          '<svg class="poyo-svg" viewBox="0 0 120 118" role="img" aria-label="ポヨポヨ猫" xmlns="http://www.w3.org/2000/svg">' +
-          '<g id="poyo-tail"><path d="M92 94 C106 90 118 74 116 57 C115 47 105 46 103 56 C101 69 97 82 88 89 Z" fill="#ffffff" stroke=" + INK + " stroke-width="3" stroke-linejoin="round"/></g>' +
-          '<g id="poyo-ear-l"><path d="M25 44 C24 30 26 16 31 7 C39 12 48 19 55 27 C45 21 34 29 29 46 Z" fill="#ffffff" stroke=" + INK + " stroke-width="3" stroke-linejoin="round"/></g>' +
-          '<g id="poyo-ear-r"><path d="M95 44 C96 30 94 16 89 7 C81 12 72 19 65 27 C75 21 86 29 91 46 Z" fill="#ffffff" stroke=" + INK + " stroke-width="3" stroke-linejoin="round"/></g>' +
-          '<ellipse cx="60" cy="64" rx="45" ry="43" fill="#ffffff" stroke=" + INK + " stroke-width="3"/>' +
-          '<path d="M8 60 L27 63 M10 73 L27 69 M112 60 L93 63 M110 73 L93 69" ' + SW + ' stroke-width="2.5"/>' +
-          '<g id="poyo-eyes">' +
-          '<g class="poyo-eye-open"><circle cx="44" cy="57" r="6.5" fill="#ffffff" stroke=" + INK + " stroke-width="3"/><circle cx="76" cy="57" r="6.5" fill="#ffffff" stroke=" + INK + " stroke-width="3"/><g id="poyo-pupils"><circle cx="44" cy="57" r="2.7" fill=" + INK + "/><circle cx="76" cy="57" r="2.7" fill=" + INK + "/></g></g>' +
-          '<g class="poyo-eye-shut"><path d="M37 57 L51 57 M69 57 L83 57" ' + SW + ' stroke-width="3"/></g>' +
-          '<g class="poyo-eye-happy"><path d="M36 59 Q44 48 52 59 M68 59 Q76 48 84 59" ' + SW + ' stroke-width="3.2"/></g>' +
-          '<g class="poyo-eye-surprise"><circle cx="44" cy="57" r="8.5" fill="#ffffff" stroke=" + INK + " stroke-width="3"/><circle cx="76" cy="57" r="8.5" fill="#ffffff" stroke=" + INK + " stroke-width="3"/><circle cx="44" cy="58" r="3" fill=" + INK + "/><circle cx="76" cy="58" r="3" fill=" + INK + "/></g>' +
-          '<g class="poyo-eye-sleepy"><path d="M37 53 Q44 58 51 53 M69 53 Q76 58 83 53" ' + SW + ' stroke-width="3"/><path d="M38 61 L50 61 M70 61 L82 61" ' + SW + ' stroke-width="2.2"/></g>' +
-          '<g class="poyo-eye-sparkle"><polygon points="30,33 32.6,39.4 39,42 32.6,44.6 30,51 27.4,44.6 21,42 27.4,39.4" fill="#e8a812"/><polygon points="90,29 92,34 97,36 92,38 90,43 88,38 83,36 88,34" fill="#e8a812"/></g>' +
-          '</g>' +
-          '<g class="poyo-mouth-def"><path d="M51 71 C51 78 58 79 60 72 C62 79 69 78 69 71" ' + SW + ' stroke-width="2.8"/></g>' +
-          '<g class="poyo-mouth-o"><circle cx="60" cy="75" r="3.4" fill="none" stroke=" + INK + " stroke-width="2.6"/></g>' +
-          '<g class="poyo-mouth-open"><ellipse cx="60" cy="77" rx="5" ry="6.5" fill="#8a4b3a" stroke=" + INK + " stroke-width="2.4"/></g>' +
-          '<g><ellipse cx="41" cy="103" rx="11" ry="6" fill="#ffffff" stroke=" + INK + " stroke-width="2.6"/><ellipse cx="79" cy="103" rx="11" ry="6" fill="#ffffff" stroke=" + INK + " stroke-width="2.6"/>' +
-          '<path d="M37 99 L37 105 M45 99 L45 105 M75 99 L75 105 M83 99 L83 105" ' + SW + ' stroke-width="2"/></g>' +
-          '<g id="poyo-paw"><ellipse cx="99" cy="97" rx="9" ry="7" fill="#ffffff" stroke=" + INK + " stroke-width="2.6"/><path d="M94 92 L94 97 M100 91 L100 97 M105 93 L105 97" ' + SW + ' stroke-width="1.8"/></g>' +
-          '</svg>';
-        var SVG_SIDE =
-          '<svg class="poyo-svg" viewBox="0 0 120 118" role="img" aria-label="ポヨポヨ猫（横向き）" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M16 86 C4 74 4 54 14 43 C20 36 27 44 23 54 C19 66 21 78 28 86 Z" fill="#ffffff" stroke=" + INK + " stroke-width="3" stroke-linejoin="round"/>' +
-          '<ellipse cx="52" cy="76" rx="37" ry="25" fill="#ffffff" stroke=" + INK + " stroke-width="3"/>' +
-          '<ellipse cx="36" cy="102" rx="9" ry="5.5" fill="#ffffff" stroke=" + INK + " stroke-width="2.6"/>' +
-          '<ellipse cx="68" cy="102" rx="9" ry="5.5" fill="#ffffff" stroke=" + INK + " stroke-width="2.6"/>' +
-          '<path d="M79 41 C77 28 79 16 84 8 C91 15 97 24 100 33 C92 26 83 30 79 41 Z" fill="#ffffff" stroke=" + INK + " stroke-width="3" stroke-linejoin="round"/>' +
-          '<circle cx="93" cy="57" r="21" fill="#ffffff" stroke=" + INK + " stroke-width="3"/>' +
-          '<circle cx="99" cy="53" r="3.2" fill=" + INK + "/>' +
-          '<path d="M109 63 C112 66 112 70 109 72" fill="none" stroke=" + INK + " stroke-width="2.4" stroke-linecap="round"/>' +
-          '<path d="M104 58 L116 55 M105 66 L117 67" fill="none" stroke=" + INK + " stroke-width="2" stroke-linecap="round"/>' +
-          '</svg>';
+        var POSE_SRC = {"front": "icons/cat-front.webp", "side": "icons/cat-side.webp", "back": "icons/cat-back.webp", "groom": "icons/cat-groom.webp", "lie": "icons/cat-lie.webp"};
+        function poseImg(name) {
+          return '<img class="poyo-pose poyo-pose-' + name + '" src="' + POSE_SRC[name] + '" alt="" draggable="false" />';
+        }
 
         var GUIDE = "・上のタイルで「全体／子どもの課題／高齢者の課題」を切り替える\n・検索で自治体名や郵便番号から探せる\n・「課題から探す」のカードを選ぶと、その課題が強い自治体のランキングが出る（逆引き）\n・ランキングの行や地図の自治体を押すと詳細へ行き来できる\n・言葉の横の「？」を押すと、用語の説明が出る";
         var CHIP_QS = ["使い方", "スコアって何？", "カードの見方", "データの出典", "将来の見込みって？"];
@@ -8251,8 +8395,8 @@
         var GREET = ["にゃ。ポヨだにゃ。使い方や用語、自治体の数字なら答えられるにゃ", "にゃん。こんにちはだにゃ。何か聞きたいことにゃ？", "にゃ。ありがとうにゃ"];
         var ALIAS = { "スコア": "score", "高齢化率": "elderlyRate", "課題カード": "kadaiCard", "当てはまりの強さ": "cardStrength", "対象人数": "cardTargetNum", "レンズ": "lens", "充足度": "coverage", "待機児童": "waiting", "過疎": "kaso", "メッシュ": "mesh", "GTFS": "gtfs", "空白": "blank", "津波": "tsunami", "高潮": "stormSurge", "内水": "inlandFlood", "浸水深ランク": "floodRank", "要配慮者": "shelterCare", "ハザード": "hazard" };
 
-        var root = null, svgEl = null, hopEl = null, eyesEl = null, panel = null, logEl = null, inputEl = null;
-        var bubbleEl = null, pupilsEl = null, pawEl = null, breatheEl = null;
+        var root = null, stageEl = null, catBtn = null, flipEl = null, bobEl = null, panel = null, logEl = null, inputEl = null;
+        var bubbleEl = null, trailEl = null;
         var timer = null, greeted = false, shutTimer = null;
 
         function build() {
@@ -8278,17 +8422,24 @@
             '<form class="poyo-form"><label for="poyo-input">ポヨに質問する</label>' +
             '<div class="poyo-frow"><input id="poyo-input" type="text" autocomplete="off" placeholder="例：白川町の高齢化率は？"><button type="submit" class="poyo-send">聞く</button></div></form>' +
             '</div>' +
-            '<button type="button" id="poyo-x" aria-label="マスコットを消す">×</button>' +
-            '<button type="button" id="poyo-cat" aria-label="ポヨに質問する（案内パネルを開く）" aria-expanded="false"><span class="poyo-hop" style="display:block">' +
-            '<span class="poyo-breathe" style="display:block"><span class="poyo-frontwrap">' + SVG + '</span><span class="poyo-sidewrap">' + SVG_SIDE + '</span></span></span></button>';
+            '<div id="poyo-stage"><button type="button" id="poyo-x" aria-label="マスコットを消す">×</button>' +
+            '<button type="button" id="poyo-cat" aria-label="ポヨに質問する（案内パネルを開く）" aria-expanded="false"><span class="poyo-flip"><span class="poyo-bob">' +
+            poseImg("front") + poseImg("side") + poseImg("back") + poseImg("groom") + poseImg("lie") +
+            '</span></span></button></div>';
           document.body.appendChild(root);
-          svgEl = root.querySelector(".poyo-svg");
-          hopEl = root.querySelector(".poyo-hop");
-          eyesEl = root.querySelector("#poyo-eyes");
+          stageEl = root.querySelector("#poyo-stage");
+          catBtn = root.querySelector("#poyo-cat");
+          flipEl = root.querySelector(".poyo-flip");
+          bobEl = root.querySelector(".poyo-bob");
           bubbleEl = root.querySelector("#poyo-bubble");
-          pupilsEl = root.querySelector("#poyo-pupils");
-          pawEl = root.querySelector("#poyo-paw");
-          breatheEl = root.querySelector(".poyo-breathe");
+          if (stageEl && bubbleEl) stageEl.appendChild(bubbleEl);
+          trailEl = document.getElementById("poyo-trail");
+          if (!trailEl) {
+            trailEl = document.createElement("div");
+            trailEl.id = "poyo-trail";
+            document.body.appendChild(trailEl);
+          }
+          setPose("front");
           buildTime = Date.now();
           panel = root.querySelector("#poyo-panel");
           logEl = root.querySelector(".poyo-log");
@@ -8318,10 +8469,13 @@
 
         function dismiss() {
           stopTimer();
+          stopWalk();
           stopMeow();
           runActive = false;
           if (root && root.parentNode) root.parentNode.removeChild(root);
           root = null;
+          if (trailEl && trailEl.parentNode) trailEl.parentNode.removeChild(trailEl);
+          trailEl = null;
           setHidden(true);
         }
 
@@ -8561,102 +8715,160 @@
           unknownSay(hits);
         }
 
-        // ---------- 動き ----------
+        // ---------- 動き（手描き猫ウォーカー） ----------
+        // 移動は requestAnimationFrame + translate3d のみ。歩行中だけループを回し、
+        // 静止時は止める。ポーズ切替はクロスフェード、向き変更は後ろ姿をはさんでつなぐ。
+        var PAW_SVG = '<svg viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><ellipse cx="20" cy="24" rx="9.5" ry="7.5"/><ellipse cx="7" cy="15" rx="3.7" ry="4.8" transform="rotate(-16 7 15)"/><ellipse cx="14" cy="9" rx="4" ry="5.2" transform="rotate(-5 14 9)"/><ellipse cx="22.5" cy="8" rx="4" ry="5.2" transform="rotate(4 22.5 8)"/><ellipse cx="30.5" cy="10.5" rx="3.8" ry="5" transform="rotate(14 30.5 10.5)"/></svg>';
+        var walk = { mode: "idle", x: 0, dir: -1, raf: 0, seg: null, stepAcc: 0, alt: 1, turnTimer: null, hiddenAt: 0 };
         function stopTimer() { if (timer) { clearTimeout(timer); timer = null; } }
-        function scheduleNext() {
-          stopTimer();
-          if (RM || !root || document.hidden) return;
-          timer = setTimeout(tick, 4000 + Math.random() * 5000);
-        }
         function anim(el, frames, dur) {
           if (!el || !el.animate || RM) return null;
           try { return el.animate(frames, { duration: dur, easing: "ease-in-out" }); } catch (e) { return null; }
         }
-        function closeEyes(dur) {
-          if (!svgEl) return;
-          svgEl.classList.add("poyo-shut");
-          if (shutTimer) clearTimeout(shutTimer);
-          shutTimer = setTimeout(function () { if (svgEl) svgEl.classList.remove("poyo-shut"); }, dur);
-        }
-        function doGorogoro() {
-          // その場で左右に転がる（回転±18度・2往復・約1.8秒。定位置からは動かない）
-          anim(hopEl, [
-            { transform: "rotate(0deg)" },
-            { transform: "rotate(18deg)", offset: .125 },
-            { transform: "rotate(0deg)", offset: .25 },
-            { transform: "rotate(-18deg)", offset: .375 },
-            { transform: "rotate(0deg)", offset: .5 },
-            { transform: "rotate(18deg)", offset: .625 },
-            { transform: "rotate(0deg)", offset: .75 },
-            { transform: "rotate(-18deg)", offset: .875 },
-            { transform: "rotate(0deg)" }
-          ], 1800);
-        }
-        function doHopAround() {
-          // 小さく連続で跳ねながら定位置の周辺を少し動き回り、最後に定位置へ戻る
-          var jumps = 3 + Math.floor(Math.random() * 3); // 3〜5回
-          var pts = [[0, 0]], x = 0, y = 0;
-          for (var i = 0; i < jumps; i++) {
-            x = Math.max(-60, Math.min(60, x + (Math.random() * 70 - 35)));
-            y = Math.max(-20, Math.min(20, y + (Math.random() * 24 - 12)));
-            pts.push([Math.round(x), Math.round(y)]);
+        function minX() { return -Math.max(0, window.innerWidth - 190); }
+        function setPose(name) {
+          if (!stageEl) return;
+          var imgs = stageEl.querySelectorAll(".poyo-pose");
+          for (var i = 0; i < imgs.length; i++) {
+            imgs[i].style.opacity = imgs[i].classList.contains("poyo-pose-" + name) ? "1" : "0";
           }
-          var frames = [{ transform: "translate(0px, 0px)", offset: 0 }];
-          var moveEnd = 2500 / 3100; // 移動約2.5秒＋帰還約0.6秒
-          for (var j = 1; j < pts.length; j++) {
-            var px = pts[j - 1][0], py = pts[j - 1][1], tx = pts[j][0], ty = pts[j][1];
-            var mx = Math.round((px + tx) / 2), my = Math.round((py + ty) / 2) - (10 + Math.floor(Math.random() * 5));
-            frames.push({ transform: "translate(" + mx + "px, " + my + "px)", offset: moveEnd * (j - 0.5) / jumps });
-            frames.push({ transform: "translate(" + tx + "px, " + ty + "px)", offset: moveEnd * j / jumps });
-          }
-          frames.push({ transform: "translate(0px, 0px)", offset: 1 });
-          anim(hopEl, frames, 3100);
         }
-        function doEvent() {
-          if (runActive) return;
-          // 抽選の目安: まばたき22%／耳ぴく11%／しっぽ11%／居眠り8%／そっぽ8%／ゴロゴロ8%／跳ね回る8%／
-          // あくび5%／伸び5%／毛づくろい5%／きらきら目4%／寝転ぶ3%／大暴走2%（開始60秒後・パネルが閉じているときだけ）
-          var x = Math.random();
-          if (x < 0.22) { // まばたき
-            anim(eyesEl, [{ transform: "scaleY(1)" }, { transform: "scaleY(.08)", offset: .45 }, { transform: "scaleY(1)" }], 200);
-          } else if (x < 0.33) { // 耳ぴく
-            var ear = Math.random() < .5 ? root.querySelector("#poyo-ear-l") : root.querySelector("#poyo-ear-r");
-            anim(ear, [{ transform: "rotate(0deg)" }, { transform: "rotate(-9deg)", offset: .4 }, { transform: "rotate(0deg)" }], 380);
-          } else if (x < 0.44) { // しっぽの揺れ
-            anim(root.querySelector("#poyo-tail"), [{ transform: "rotate(0deg)" }, { transform: "rotate(-7deg)", offset: .35 }, { transform: "rotate(4deg)", offset: .7 }, { transform: "rotate(0deg)" }], 750);
-          } else if (x < 0.52) { // 眠そう
-            closeEyes(2500 + Math.random() * 1500);
-          } else if (x < 0.60) { // そっぽ（目を横にそらす）
-            anim(eyesEl, [{ transform: "translateX(0)" }, { transform: "translateX(3.5px)", offset: .25 }, { transform: "translateX(3.5px)", offset: .8 }, { transform: "translateX(0)" }], 1600);
-          } else if (x < 0.68) { // ゴロゴロする
-            doGorogoro();
-          } else if (x < 0.76) { // 跳ね回る
-            doHopAround();
-          } else if (x < 0.81) { // あくび（眠そうな半目＋大きく開く口）
-            setFaces(["face-sleepy", "face-yawn"], 1400);
-          } else if (x < 0.86) { // 伸び
-            anim(breatheEl, [{ transform: "scale(1,1)" }, { transform: "scale(1.22,.8)", offset: .45 }, { transform: "scale(1.22,.8)", offset: .7 }, { transform: "scale(1,1)" }], 1500);
-          } else if (x < 0.91) { // 毛づくろい（前足を上げて顔をこする）
-            doGroom();
-          } else if (x < 0.95) { // きらきら目＋小ジャンプ
-            setFaces(["face-sparkle"], 1600);
-            anim(hopEl, [{ transform: "translateY(0)" }, { transform: "translateY(-7px)", offset: .4 }, { transform: "translateY(0)" }], 500);
-          } else if (x < 0.98) { // 寝転ぶ
-            doFlop();
-          } else { // 大暴走（ごく低頻度）
-            doRampage();
+        function setFlip() { if (flipEl) flipEl.style.transform = walk.dir < 0 ? "scaleX(-1)" : "scaleX(1)"; }
+        function spawnPaw() {
+          if (!trailEl || !catBtn) return;
+          var r = catBtn.getBoundingClientRect();
+          if (!r.width) return;
+          walk.alt = -walk.alt;
+          var el = document.createElement("div");
+          el.className = "poyo-paw-print";
+          el.innerHTML = PAW_SVG;
+          var cx = r.left + r.width / 2 - walk.dir * r.width * 0.16 + walk.alt * 3;
+          var cy = r.bottom - 7 + walk.alt * 4.5;
+          el.style.left = (cx - 10) + "px";
+          el.style.top = (cy - 9) + "px";
+          el.style.transform = "rotate(" + ((walk.dir > 0 ? 90 : -90) + walk.alt * 11) + "deg)";
+          trailEl.appendChild(el);
+          while (trailEl.childNodes.length > 36) trailEl.removeChild(trailEl.firstChild);
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4000);
+        }
+        function walkFrame(ts) {
+          walk.raf = 0;
+          if (!root || !stageEl || walk.mode !== "walk" || !walk.seg) return;
+          if (panel && !panel.hidden) { arrive(); return; }
+          var s = walk.seg;
+          var t = (ts - s.t0) / s.dur;
+          if (t >= 1) t = 1;
+          if (t < 0) t = 0;
+          var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          var x = s.x0 + (s.x1 - s.x0) * e;
+          walk.stepAcc += Math.abs(x - walk.x);
+          walk.x = x;
+          stageEl.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
+          if (walk.stepAcc > 30) { walk.stepAcc = 0; spawnPaw(); }
+          if (t < 1) walk.raf = requestAnimationFrame(walkFrame);
+          else { walk.seg = null; arrive(); }
+        }
+        function startSeg(x1) {
+          var dist = Math.abs(x1 - walk.x);
+          walk.seg = { x0: walk.x, x1: x1, t0: performance.now(), dur: Math.max(1600, dist / 30 * 1000) };
+          walk.mode = "walk";
+          if (bobEl) bobEl.classList.add("walking");
+          walk.raf = requestAnimationFrame(walkFrame);
+        }
+        function turnTo(pose, done) {
+          walk.mode = "turn";
+          setPose("back");
+          walk.turnTimer = setTimeout(function () {
+            walk.turnTimer = null;
+            if (!root) return;
+            setFlip();
+            setPose(pose);
+            done();
+          }, 460);
+        }
+        function startWalk() {
+          var lo = minX(), cur = walk.x, x1 = cur;
+          for (var i = 0; i < 6 && Math.abs(x1 - cur) < 150; i++) {
+            x1 = Math.round(lo + Math.random() * (0 - lo));
           }
+          if (Math.abs(x1 - cur) < 60) { scheduleNext(); return; }
+          walk.dir = x1 < cur ? -1 : 1;
+          turnTo("side", function () { startSeg(x1); });
+        }
+        function arrive() {
+          if (walk.raf) cancelAnimationFrame(walk.raf);
+          walk.raf = 0;
+          walk.seg = null;
+          if (bobEl) bobEl.classList.remove("walking");
+          walk.dir = 1;
+          turnTo("front", function () { walk.mode = "idle"; scheduleNext(); });
+        }
+        function startPose(name) {
+          walk.mode = "pose";
+          if (walk.dir !== 1) { walk.dir = 1; setFlip(); }
+          setPose(name);
+          walk.turnTimer = setTimeout(function () {
+            walk.turnTimer = null;
+            if (!root) return;
+            setPose("front");
+            walk.mode = "idle";
+            scheduleNext();
+          }, 3600 + Math.random() * 1800);
+        }
+        function stopWalk() {
+          if (walk.raf) cancelAnimationFrame(walk.raf);
+          walk.raf = 0;
+          if (walk.turnTimer) { clearTimeout(walk.turnTimer); walk.turnTimer = null; }
+          walk.seg = null;
+          walk.mode = "idle";
+        }
+        function scheduleNext() {
+          stopTimer();
+          if (!root) return;
+          if (RM) { setPose("front"); return; }
+          if (document.hidden) return;
+          timer = setTimeout(tick, 2800 + Math.random() * 3400);
         }
         function tick() {
           timer = null;
-          if (!root || document.hidden) { scheduleNext(); return; }
-          doEvent();
-          scheduleNext();
+          if (!root || document.hidden || walk.mode !== "idle") { scheduleNext(); return; }
+          if (panel && !panel.hidden) { scheduleNext(); return; }
+          var v = Math.random();
+          if (v < 0.58) startWalk();
+          else if (v < 0.79) startPose("groom");
+          else startPose("lie");
         }
         document.addEventListener("visibilitychange", function () {
           if (!root) return;
-          if (document.hidden) { root.classList.add("poyo-paused"); stopTimer(); }
-          else { root.classList.remove("poyo-paused"); scheduleNext(); }
+          if (document.hidden) {
+            root.classList.add("poyo-paused");
+            stopTimer();
+            walk.hiddenAt = performance.now();
+            if (walk.raf) { cancelAnimationFrame(walk.raf); walk.raf = 0; }
+            if (walk.turnTimer) { clearTimeout(walk.turnTimer); walk.turnTimer = null; }
+          } else {
+            root.classList.remove("poyo-paused");
+            if (walk.mode === "walk" && walk.seg) {
+              walk.seg.t0 += performance.now() - walk.hiddenAt;
+              walk.raf = requestAnimationFrame(walkFrame);
+            } else if (walk.mode === "turn" || walk.mode === "pose") {
+              walk.mode = "idle";
+              if (walk.dir !== 1) { walk.dir = 1; setFlip(); }
+              setPose("front");
+              scheduleNext();
+            } else {
+              scheduleNext();
+            }
+          }
+        });
+        window.addEventListener("resize", function () {
+          if (!stageEl) return;
+          var lo = minX();
+          if (walk.x < lo) {
+            walk.x = lo;
+            stageEl.style.transform = "translate3d(" + lo + "px,0,0)";
+            if (walk.seg) { walk.seg.x0 = lo; if (walk.seg.x1 < lo) walk.seg.x1 = lo; }
+          }
         });
 
         // 「はじめに」に再表示ボタンを追加
@@ -8693,17 +8905,9 @@
           }, 300);
         }, true);
 
-        // ---------- 表情・音・ポインタ反応・大暴走 ----------
-        var faceTimer = null, bubbleTimer = null, audioCtx = null;
+        // ---------- 吹き出し・音 ----------
+        var bubbleTimer = null, audioCtx = null;
         var runActive = false, buildTime = 0;
-        var FACE_CLASSES = ["face-happy", "face-surprise", "face-sleepy", "face-sparkle", "face-yawn"];
-        function setFaces(list, dur) {
-          if (!svgEl) return;
-          FACE_CLASSES.forEach(function (c) { svgEl.classList.remove(c); });
-          list.forEach(function (c) { svgEl.classList.add(c); });
-          if (faceTimer) clearTimeout(faceTimer);
-          if (dur) faceTimer = setTimeout(function () { if (svgEl) FACE_CLASSES.forEach(function (c) { svgEl.classList.remove(c); }); }, dur);
-        }
         function showBubble(text, dur) {
           if (!bubbleEl) return;
           bubbleEl.textContent = text;
@@ -8732,117 +8936,19 @@
             gain.connect(audioCtx.destination);
             osc.start(t0);
             osc.stop(t0 + 0.45);
-          } catch (e) { /* 音が出ない環境では吹き出しと表情だけで反応する */ }
+          } catch (e) { /* 音が出ない環境では吹き出しだけで反応する */ }
         }
         function stopMeow() { if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; } }
         function reactHappy() {
           showBubble(pick(["にゃ〜", "にゃん！", "にゃ〜ん", "にゃっ"]), 1500);
-          setFaces(["face-happy"], 1500);
-          if (!RM) anim(hopEl, [{ transform: "translateY(0)" }, { transform: "translateY(-9px)", offset: .4 }, { transform: "translateY(0)" }], 450);
+          if (!RM && bobEl) anim(bobEl, [
+            { transform: "scale(1,1)" },
+            { transform: "scale(1.07,.88)", offset: .35 },
+            { transform: "scale(.97,1.04)", offset: .65 },
+            { transform: "scale(1,1)" }
+          ], 480);
           meow();
         }
-        function pawSwipe() {
-          if (!pawEl) return;
-          setFaces(["face-happy"], 900);
-          anim(pawEl, [
-            { opacity: 0, transform: "translateY(5px)" },
-            { opacity: 1, transform: "translateY(-13px)", offset: .3 },
-            { opacity: 1, transform: "translateY(-5px)", offset: .55 },
-            { opacity: 1, transform: "translateY(-13px)", offset: .8 },
-            { opacity: 0, transform: "translateY(5px)" }
-          ], 700);
-        }
-        function doGroom() {
-          setFaces(["face-happy"], 1600);
-          anim(svgEl, [{ transform: "rotate(0deg)" }, { transform: "rotate(5deg)", offset: .3 }, { transform: "rotate(-4deg)", offset: .6 }, { transform: "rotate(0deg)" }], 1500);
-          anim(pawEl, [
-            { opacity: 0, transform: "translateY(4px)" },
-            { opacity: 1, transform: "translateY(-12px)", offset: .35 },
-            { opacity: 1, transform: "translateY(-6px)", offset: .65 },
-            { opacity: 0, transform: "translateY(4px)" }
-          ], 1500);
-        }
-        function doFlop() {
-          // その場で横に寝転ぶ（回転-76度で約1.9秒静止して戻る。定位置からは動かない）
-          anim(hopEl, [
-            { transform: "rotate(0deg)" },
-            { transform: "rotate(-76deg)", offset: .25 },
-            { transform: "rotate(-76deg)", offset: .8 },
-            { transform: "rotate(0deg)" }
-          ], 3400);
-        }
-        function doRampage() {
-          // ごく低頻度の大暴走: 定位置を飛び出して画面内を4区間走り回り、定位置に戻る（合計約4〜5秒）。
-          // 走行中は横向きポーズ（進行方向で左右反転）。rootはpointer-events:noneのままで、
-          // 猫ボタンも走行中はpointer-events:noneにするため、画面操作はブロックしない。
-          if (RM || runActive || !root || !hopEl) return;
-          if (Date.now() - buildTime < 60000) { doGorogoro(); return; }
-          if (panel && !panel.hidden) return;
-          runActive = true;
-          root.classList.add("poyo-running");
-          var maxX = Math.max(140, window.innerWidth - 170);
-          var maxY = Math.max(120, window.innerHeight - 260);
-          var legs = [
-            [-Math.round(maxX * 0.55), -Math.round(maxY * 0.2)],
-            [-Math.round(maxX * 0.15), -Math.round(maxY * 0.75)],
-            [-Math.round(maxX * 0.8), -Math.round(maxY * 0.55)],
-            [0, 0]
-          ];
-          var runPos = [0, 0];
-          var chain = Promise.resolve();
-          legs.forEach(function (pt) {
-            chain = chain.then(function () {
-              if (!root || !hopEl) return null;
-              var from = runPos.slice();
-              runPos = pt.slice();
-              var dx = pt[0] - from[0];
-              var sideSvg = root.querySelector(".poyo-sidewrap svg");
-              if (sideSvg) sideSvg.style.transform = dx < 0 ? "scaleX(-1)" : "";
-              var dist = Math.abs(dx) + Math.abs(pt[1] - from[1]);
-              var a = anim(hopEl, [
-                { transform: "translate(" + from[0] + "px, " + from[1] + "px)" },
-                { transform: "translate(" + Math.round((from[0] + pt[0]) / 2) + "px, " + (Math.min(from[1], pt[1]) - 16) + "px)", offset: .5 },
-                { transform: "translate(" + pt[0] + "px, " + pt[1] + "px)" }
-              ], Math.max(650, Math.min(1200, dist * 1.1)));
-              return a && a.finished ? a.finished.catch(function () {}) : null;
-            });
-          });
-          chain.then(function () {
-            if (root) root.classList.remove("poyo-running");
-            runActive = false;
-            setFaces(["face-sparkle"], 1400);
-          });
-        }
-        // ポインタ反応: 瞳がカーソルを追う。猫の近く（150px以内）で速く動くと前足でちょいちょい（3.5秒クールダウン）
-        var lastPtr = null, pawCoolUntil = 0, gazeRaf = false;
-        document.addEventListener("pointermove", function (e) {
-          if (!root || !svgEl || RM) return;
-          var now = performance.now();
-          if (lastPtr && pupilsEl) {
-            var dx = e.clientX - lastPtr.x, dy = e.clientY - lastPtr.y;
-            var dtms = Math.max(1, now - lastPtr.t);
-            var speed = Math.sqrt(dx * dx + dy * dy) / dtms;
-            var rect0 = svgEl.getBoundingClientRect();
-            var cx = rect0.left + rect0.width / 2, cy = rect0.top + rect0.height / 2;
-            var dc = Math.sqrt(Math.pow(e.clientX - cx, 2) + Math.pow(e.clientY - cy, 2));
-            if (dc < 150 && speed > 1.1 && now > pawCoolUntil && !runActive) {
-              pawCoolUntil = now + 3500;
-              pawSwipe();
-            }
-          }
-          lastPtr = { x: e.clientX, y: e.clientY, t: now };
-          if (pupilsEl && !gazeRaf) {
-            gazeRaf = true;
-            requestAnimationFrame(function () {
-              gazeRaf = false;
-              if (!pupilsEl || !svgEl || !lastPtr) return;
-              var r = svgEl.getBoundingClientRect();
-              var gx = Math.max(-2.6, Math.min(2.6, (lastPtr.x - (r.left + r.width / 2)) / 40));
-              var gy = Math.max(-2.2, Math.min(2.2, (lastPtr.y - (r.top + r.height / 2)) / 40));
-              pupilsEl.style.transform = "translate(" + gx + "px, " + gy + "px)";
-            });
-          }
-        }, { passive: true });
 
         if (!isHidden()) build();
       })();
