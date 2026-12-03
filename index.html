@@ -8367,26 +8367,29 @@
           "#poyo-cat{position:relative;width:132px;height:102px}",
           "#poyo-cat .poyo-flip{display:block;height:100%;transition:transform .35s ease}",
           "#poyo-cat .poyo-bob{display:block;height:100%;position:relative}",
-          "#poyo-cat .poyo-bob.walking{animation:poyoWalkBob .36s ease-in-out infinite alternate}",
-          "@keyframes poyoWalkBob{from{transform:translateY(0) rotate(-1.1deg)}to{transform:translateY(-3.5px) rotate(1.1deg)}}",
+          ".poyo-breathe{display:block;height:100%;position:relative;transform-origin:50% 100%;animation:poyoBreathe 4.6s ease-in-out infinite}",
+          "@keyframes poyoBreathe{0%,100%{transform:translateY(0) scale(1,1) rotate(0deg)}28%{transform:translateY(-.9px) scale(1.009,1.017) rotate(.3deg)}52%{transform:translateY(-.3px) scale(1.003,1.007) rotate(-.2deg)}76%{transform:translateY(-1.1px) scale(1.011,1.02) rotate(.16deg)}}",
           ".poyo-pose{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;opacity:0;transition:opacity .38s ease;pointer-events:none}",
           ".poyo-pose-front{opacity:1}",
-          ".poyo-pose-side{height:94%}",
+          ".poyo-pose-walk{height:94%;aspect-ratio:var(--poyo-walk-ar,1.15);background-repeat:no-repeat;background-size:600% 100%;background-position:0% 0}",
           ".poyo-pose-lie{height:74%}",
           "#poyo-bubble{right:auto;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%)}",
           "#poyo-trail{position:fixed;inset:0;pointer-events:none;z-index:79;overflow:hidden}",
           ".poyo-paw-print{position:absolute;width:20px;height:18px;color:rgba(43,80,180,.5);animation:poyoPawFade 3.8s ease-out forwards}",
           ".poyo-paw-print svg{display:block;width:100%;height:100%}",
           "@keyframes poyoPawFade{0%{opacity:0}10%{opacity:.85}55%{opacity:.65}100%{opacity:0}}",
-          ".poyo-paused .poyo-bob{animation-play-state:paused !important}",
+          ".poyo-paused .poyo-bob,.poyo-paused .poyo-breathe{animation-play-state:paused !important}",
           "body.printing-report #poyo-trail{display:none !important}",
-          "@media (prefers-reduced-motion: reduce){#poyo-cat .poyo-bob{animation:none !important}.poyo-pose{transition:none}}"
+          "@media (prefers-reduced-motion: reduce){#poyo-cat .poyo-bob,.poyo-breathe{animation:none !important}.poyo-pose{transition:none}}"
         ].join("\n");
 
         var INK = "#26221f", SW = 'fill="none" stroke="' + INK + '" stroke-linecap="round" stroke-linejoin="round"';
-        var POSE_SRC = {"front": "icons/cat-front.webp", "side": "icons/cat-side.webp", "back": "icons/cat-back.webp", "groom": "icons/cat-groom.webp", "lie": "icons/cat-lie.webp"};
+        var POSE_SRC = {"front": "icons/cat-front.webp", "back": "icons/cat-back.webp", "groom": "icons/cat-groom.webp", "lie": "icons/cat-lie.webp", "walk": "icons/cat-walk.webp", "walkAR": "1.1500"};
         function poseImg(name) {
           return '<img class="poyo-pose poyo-pose-' + name + '" src="' + POSE_SRC[name] + '" alt="" draggable="false" />';
+        }
+        function poseWalk() {
+          return '<span class="poyo-pose poyo-pose-walk" style="--poyo-walk-ar:' + POSE_SRC.walkAR + ';background-image:url(' + POSE_SRC.walk + ')" aria-hidden="true"></span>';
         }
 
         var GUIDE = "・上のタイルで「全体／子どもの課題／高齢者の課題」を切り替える\n・検索で自治体名や郵便番号から探せる\n・「課題から探す」のカードを選ぶと、その課題が強い自治体のランキングが出る（逆引き）\n・ランキングの行や地図の自治体を押すと詳細へ行き来できる\n・言葉の横の「？」を押すと、用語の説明が出る";
@@ -8396,7 +8399,7 @@
         var ALIAS = { "スコア": "score", "高齢化率": "elderlyRate", "課題カード": "kadaiCard", "当てはまりの強さ": "cardStrength", "対象人数": "cardTargetNum", "レンズ": "lens", "充足度": "coverage", "待機児童": "waiting", "過疎": "kaso", "メッシュ": "mesh", "GTFS": "gtfs", "空白": "blank", "津波": "tsunami", "高潮": "stormSurge", "内水": "inlandFlood", "浸水深ランク": "floodRank", "要配慮者": "shelterCare", "ハザード": "hazard" };
 
         var root = null, stageEl = null, catBtn = null, flipEl = null, bobEl = null, panel = null, logEl = null, inputEl = null;
-        var bubbleEl = null, trailEl = null;
+        var bubbleEl = null, trailEl = null, walkEl = null;
         var timer = null, greeted = false, shutTimer = null;
 
         function build() {
@@ -8423,14 +8426,15 @@
             '<div class="poyo-frow"><input id="poyo-input" type="text" autocomplete="off" placeholder="例：白川町の高齢化率は？"><button type="submit" class="poyo-send">聞く</button></div></form>' +
             '</div>' +
             '<div id="poyo-stage"><button type="button" id="poyo-x" aria-label="マスコットを消す">×</button>' +
-            '<button type="button" id="poyo-cat" aria-label="ポヨに質問する（案内パネルを開く）" aria-expanded="false"><span class="poyo-flip"><span class="poyo-bob">' +
-            poseImg("front") + poseImg("side") + poseImg("back") + poseImg("groom") + poseImg("lie") +
-            '</span></span></button></div>';
+            '<button type="button" id="poyo-cat" aria-label="ポヨに質問する（案内パネルを開く）" aria-expanded="false"><span class="poyo-flip"><span class="poyo-bob"><span class="poyo-breathe">' +
+            poseImg("front") + poseWalk() + poseImg("back") + poseImg("groom") + poseImg("lie") +
+            '</span></span></span></button></div>';
           document.body.appendChild(root);
           stageEl = root.querySelector("#poyo-stage");
           catBtn = root.querySelector("#poyo-cat");
           flipEl = root.querySelector(".poyo-flip");
           bobEl = root.querySelector(".poyo-bob");
+          walkEl = root.querySelector(".poyo-pose-walk");
           bubbleEl = root.querySelector("#poyo-bubble");
           if (stageEl && bubbleEl) stageEl.appendChild(bubbleEl);
           trailEl = document.getElementById("poyo-trail");
@@ -8719,7 +8723,12 @@
         // 移動は requestAnimationFrame + translate3d のみ。歩行中だけループを回し、
         // 静止時は止める。ポーズ切替はクロスフェード、向き変更は後ろ姿をはさんでつなぐ。
         var PAW_SVG = '<svg viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><ellipse cx="20" cy="24" rx="9.5" ry="7.5"/><ellipse cx="7" cy="15" rx="3.7" ry="4.8" transform="rotate(-16 7 15)"/><ellipse cx="14" cy="9" rx="4" ry="5.2" transform="rotate(-5 14 9)"/><ellipse cx="22.5" cy="8" rx="4" ry="5.2" transform="rotate(4 22.5 8)"/><ellipse cx="30.5" cy="10.5" rx="3.8" ry="5" transform="rotate(14 30.5 10.5)"/></svg>';
-        var walk = { mode: "idle", x: 0, dir: -1, raf: 0, seg: null, stepAcc: 0, alt: 1, turnTimer: null, hiddenAt: 0 };
+        var walk = { mode: "idle", x: 0, dir: -1, raf: 0, seg: null, stepAcc: 0, dist: 0, frame: -1, alt: 1, turnTimer: null, hiddenAt: 0 };
+        // 歩行サイクル: 6コマで1ストライド60px（1歩30px＝足跡の間隔と一致、1コマ10px）
+        var STRIDE_PX = 60, FRAME_PX = STRIDE_PX / 6;
+        function setWalkFrame(f) {
+          if (walkEl) walkEl.style.backgroundPosition = (f * 20) + "% 0";
+        }
         function stopTimer() { if (timer) { clearTimeout(timer); timer = null; } }
         function anim(el, frames, dur) {
           if (!el || !el.animate || RM) return null;
@@ -8731,6 +8740,13 @@
           var imgs = stageEl.querySelectorAll(".poyo-pose");
           for (var i = 0; i < imgs.length; i++) {
             imgs[i].style.opacity = imgs[i].classList.contains("poyo-pose-" + name) ? "1" : "0";
+          }
+          // ポーズの出入りが機械的にならないよう、小さな沈み込みでつなぐ（歩行中は除く）
+          if (typeof walk !== "undefined" && walk.mode !== "walk" && bobEl && !RM) {
+            anim(bobEl, [
+              { transform: "translate3d(0,1.6px,0) scale(.992,.982)" },
+              { transform: "translate3d(0,0,0) scale(1,1)" }
+            ], 430);
           }
         }
         function setFlip() { if (flipEl) flipEl.style.transform = walk.dir < 0 ? "scaleX(-1)" : "scaleX(1)"; }
@@ -8761,9 +8777,17 @@
           if (t < 0) t = 0;
           var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
           var x = s.x0 + (s.x1 - s.x0) * e;
-          walk.stepAcc += Math.abs(x - walk.x);
+          var dx = Math.abs(x - walk.x);
+          walk.stepAcc += dx;
+          walk.dist += dx;
           walk.x = x;
           stageEl.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
+          // コマ送り: 移動距離に連動して6コマを順に表示（手足が実際に動く）
+          var fr = Math.floor(walk.dist / FRAME_PX) % 6;
+          if (fr !== walk.frame) { walk.frame = fr; setWalkFrame(fr); }
+          // コマに合わせた小さな上下動（1ストライドに2回の山、振幅1.7px）
+          var ph = (walk.dist % STRIDE_PX) / STRIDE_PX;
+          if (bobEl) bobEl.style.transform = "translate3d(0," + (-Math.abs(Math.sin(ph * Math.PI * 2)) * 1.7).toFixed(2) + "px,0)";
           if (walk.stepAcc > 30) { walk.stepAcc = 0; spawnPaw(); }
           if (t < 1) walk.raf = requestAnimationFrame(walkFrame);
           else { walk.seg = null; arrive(); }
@@ -8772,7 +8796,6 @@
           var dist = Math.abs(x1 - walk.x);
           walk.seg = { x0: walk.x, x1: x1, t0: performance.now(), dur: Math.max(1600, dist / 30 * 1000) };
           walk.mode = "walk";
-          if (bobEl) bobEl.classList.add("walking");
           walk.raf = requestAnimationFrame(walkFrame);
         }
         function turnTo(pose, done) {
@@ -8793,13 +8816,15 @@
           }
           if (Math.abs(x1 - cur) < 60) { scheduleNext(); return; }
           walk.dir = x1 < cur ? -1 : 1;
-          turnTo("side", function () { startSeg(x1); });
+          walk.dist = 0;
+          walk.frame = -1;
+          turnTo("walk", function () { startSeg(x1); });
         }
         function arrive() {
           if (walk.raf) cancelAnimationFrame(walk.raf);
           walk.raf = 0;
           walk.seg = null;
-          if (bobEl) bobEl.classList.remove("walking");
+          if (bobEl) bobEl.style.transform = "";
           walk.dir = 1;
           turnTo("front", function () { walk.mode = "idle"; scheduleNext(); });
         }
@@ -8821,6 +8846,7 @@
           if (walk.turnTimer) { clearTimeout(walk.turnTimer); walk.turnTimer = null; }
           walk.seg = null;
           walk.mode = "idle";
+          if (bobEl) bobEl.style.transform = "";
         }
         function scheduleNext() {
           stopTimer();
