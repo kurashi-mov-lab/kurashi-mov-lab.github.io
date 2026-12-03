@@ -86,7 +86,7 @@ datasets:
     source: 国土地理院
     license: 地理院タイル利用規約／ハザードマップポータルのオープンデータ条件（出典明記）
     include: true
-    note: データの同梱・再配布はせず、Web配信時のみタイルを読み込んで表示。単一HTML・APKでは無効
+    note: データの同梱・再配布はせず、Web配信時のみタイルを読み込んで表示。単一HTMLでは無効
   - name: GTFS-RTフィード一覧（リンク案内用）
     source: gtfs-data.jp カタログ
     license: フィード別に確認済み（CC系）

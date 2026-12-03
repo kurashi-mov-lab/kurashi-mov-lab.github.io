@@ -674,7 +674,24 @@
         #sel-bar-clear { order: 4; flex: 0 0 auto; }
       }
     </style>
-  </head>
+  
+    <style id="emphasis-style">
+      /* ===== emphasis-patch: 強調の付け先と強弱の配分の是正（パレット不変） ===== */
+      /* 入口タイル: タイトル（主役）に強調色、自動表示の注記（副次）は中立色へ */
+      .entry-tiles .entry-tile .et-name { color: var(--accent); }
+      .entry-tiles .entry-tile .et-auto { color: var(--dim); }
+      /* ランキング見出し（h3）: 他の節見出しと同じ強さにそろえる */
+      h3.flabel { font-size: 1rem; font-weight: 700; }
+    </style>
+  
+    <style id="topbar-style">
+      /* ===== topbar-patch: 詳細トップバーのスマホ表示（レポートはPC専用・残りは左寄せで到達可能に） ===== */
+      @media (max-width: 640px) {
+        #view-detail .dt-topbar .outbar #dtr-report-btn { display: none; }
+        #view-detail .dt-topbar .outbar { justify-content: flex-start; }
+      }
+    </style>
+</head>
   <body>
     <div id="loading">
       <p>暮らしにゃっぷ🐾 PRO<br />データを読み込んでいます…</p>
@@ -995,13 +1012,13 @@
             <p class="note">本アプリは無償で公開しています。ご利用は自己責任でお願いします（詳細は下の「ご利用にあたって（利用条件）」をご覧ください）。</p>
             <details class="fold" style="border-top: 1px solid var(--line); margin-top: 0.75rem">
               <summary style="cursor: pointer; font-weight: 600; padding: 0.35rem 0">オフラインで使うには（庁内ネットワークなど、インターネットにつながらない環境で）</summary>
-              <p>このアプリは、ファイルをダウンロードしておけば、インターネットにつながっていない環境でも使えます。庁内のネットワークなど外部のサイトを開けない環境では、次の手順でファイル版をご利用ください。</p>
+              <p>このアプリは、一度開いた内容が端末の中に保存されるため、その後はインターネットにつながっていない環境でも使えます。庁内のネットワークなど、このサイト自体を開けない環境で使う必要がある場合は、単一ファイル版（スタンドアローン版）を用意しますので、ページ下部の「問い合わせ・誤りの報告（フォーム）」からご相談ください。</p>
               <ol style="margin: 0.25rem 0 0; padding-left: 1.25rem; line-height: 1.8">
-                <li>インターネットにつながる環境で、下の「使い方」にある「単一HTML版をダウンロード（暮らしにゃっぷ🐾 STANDARD）」から、1つのHTMLファイルを保存します（約35MB）。Androidの端末では「Androidアプリ（APK）をダウンロード」も使えます。</li>
-                <li>保存したファイルを、使いたい端末に移します（USBメモリや庁内のファイル共有など）。</li>
-                <li>移した端末でそのファイルを開くと、通信なしでそのまま使えます。自治体の詳細や診断・比較も、ファイルの中に含まれています。</li>
+                <li>インターネットにつながる環境で、このページを開きます。開いた自治体の詳細などは、その端末に保存されます。</li>
+                <li>ブラウザのメニューから「ホーム画面に追加」（端末やブラウザによっては「アプリとしてインストール」）を選ぶと、アプリのように起動できるようになります。</li>
+                <li>次回からは、通信がなくても保存された内容を開けます。まだ開いていない自治体の詳細は、通信のあるときに一度開いておくと保存されます。</li>
               </ol>
-              <p class="note">Web版だけの機能（地理院タイルの背景地図・重ねるハザードマップの表示、GTFS-RTのリンク案内、表示URLの共有）は外部の読み込みが必要なため、ファイル版では使えません。地図の表示や診断・比較など、それ以外の機能はファイル版でも同じです。ファイル版は初回の展開に少し時間がかかります。読み込みの進み具合は、開いた直後の画面に段階表示されます。</p>
+              <p class="note">Web版だけの機能（地理院タイルの背景地図・重ねるハザードマップの表示、GTFS-RTのリンク案内、表示URLの共有）は外部の読み込みが必要なため、通信がないときは使えません。地図の表示や診断・比較など、それ以外の機能は、保存された範囲でそのまま使えます。</p>
             </details>
             <figure class="archd" role="img" aria-label="構成図：公開データ（e-Stat、国土数値情報、GTFS、OpenStreetMap、人流、警察庁）を取り込んで集計と指標計算を行い、データパックとしてGitHub Pagesから配信し、利用者の端末で地図・見立て診断・課題カード・比較・県の画面などの機能として使う。独自データは端末の中だけで処理され外に出ない"><style>.archd{margin:0.75rem 0 0;background:#fff;border:1px solid #c5d7fb;border-radius:12px;padding:10px}.archd svg{width:100%;height:auto;display:block}.archd .archd-narrow{display:none}@media (max-width:640px){.archd .archd-wide{display:none}.archd .archd-narrow{display:block}}</style><svg class="archd-wide" aria-hidden="true" focusable="false" viewBox="0 0 1120 780">
     <defs>
@@ -1081,16 +1098,14 @@
     <!-- 端末 枠 -->
     <rect x="290" y="292" width="814" height="460" rx="12" fill="#F7FAFF" stroke="#0017C1" stroke-width="2.5"/>
     <rect x="290" y="292" width="814" height="32" rx="12" fill="#0017C1"/>
-    <text x="314" y="314" font-size="15.5" font-weight="700" fill="#fff">利用者の端末（ブラウザ ／ アプリ）</text>
+    <text x="314" y="314" font-size="15.5" font-weight="700" fill="#fff">利用者の端末（ブラウザ）</text>
 
     <!-- 版タブ -->
     <g font-size="14.5" font-weight="700" fill="#fff">
-      <rect x="314" y="340" width="248" height="46" rx="9" fill="#0017C1"/>
-      <text x="438" y="369" text-anchor="middle">PRO（Web版）</text>
-      <rect x="574" y="340" width="248" height="46" rx="9" fill="#3460FB"/>
-      <text x="698" y="369" text-anchor="middle">STANDARD（単一ファイル）</text>
-      <rect x="834" y="340" width="246" height="46" rx="9" fill="#7096F8"/>
-      <text x="957" y="369" text-anchor="middle">APK（アプリ版）</text>
+      <rect x="314" y="340" width="377" height="46" rx="9" fill="#0017C1"/>
+      <text x="502.5" y="369" text-anchor="middle">PRO（Web版）</text>
+      <rect x="703" y="340" width="377" height="46" rx="9" fill="#3460FB"/>
+      <text x="891.5" y="369" text-anchor="middle">STANDARD（単一ファイル・必要時に生成）</text>
     </g>
 
     <!-- アプリの機能 枠 -->
@@ -1164,11 +1179,10 @@
 <text x="192" y="508" font-size="11" fill="#3460FB">配信</text>
 <rect x="10" y="518" width="340" height="348" rx="12" fill="#F7FAFF" stroke="#0017C1" stroke-width="2.5"/>
 <rect x="10" y="518" width="340" height="28" rx="12" fill="#0017C1"/><rect x="10" y="532" width="340" height="14" fill="#0017C1"/>
-<text x="24" y="537" font-size="13" font-weight="700" fill="#fff">利用者の端末（ブラウザ／アプリ）</text>
+<text x="24" y="537" font-size="13" font-weight="700" fill="#fff">利用者の端末（ブラウザ）</text>
 <g font-size="12" font-weight="700" fill="#fff">
-<rect x="16" y="556" width="104" height="30" rx="8" fill="#0017C1"/><text x="68" y="575" text-anchor="middle">PRO</text>
-<rect x="128" y="556" width="104" height="30" rx="8" fill="#3460FB"/><text x="180" y="575" text-anchor="middle">STANDARD</text>
-<rect x="240" y="556" width="104" height="30" rx="8" fill="#7096F8"/><text x="292" y="575" text-anchor="middle">APK</text>
+<rect x="16" y="556" width="160" height="30" rx="8" fill="#0017C1"/><text x="96" y="575" text-anchor="middle">PRO</text>
+<rect x="184" y="556" width="160" height="30" rx="8" fill="#3460FB"/><text x="264" y="575" text-anchor="middle">STANDARD</text>
 </g>
 <rect x="16" y="596" width="328" height="168" rx="10" fill="#fff" stroke="#3460FB" stroke-width="2"/>
 <text x="28" y="616" font-size="12.5" font-weight="700" fill="#0017C1">システム機能</text>
@@ -1230,7 +1244,7 @@
               <li><strong>観光POIの集計（OSM）</strong><span class="st st-add">今回追加</span><br /><span class="src">OpenStreetMap（© OpenStreetMap contributors、ODbL、2026年12月1日時点の抽出）。観光の集まりを見るため、地点そのものは同梱せず、500mメッシュ別（23,603メッシュ）と市区町村別（1,800市区町村）の集計値のみを収録しています（宿泊系＝ホテル・ゲストハウス等、訪問系＝観光スポット・博物館等）。自治体詳細・メッシュ詳細と地図の塗り分けでの表示のみで、計算には使っていません。</span></li>
               <li><strong>宿泊業・飲食サービス業の事業所数・従業者数</strong><span class="st st-add">今回追加</span><br /><span class="src">総務省・経済産業省 令和3年経済センサス‐活動調査（2021年、政府標準利用規約）。旅館，ホテル（産業小分類751）の事業所数・従業者数と、宿泊業，飲食サービス業の全産業に占める構成比（観光依存度の代理指標）を1,918コードについて収録しました。宿泊容量そのもの（客室数・収容人員）ではなく、事業所数・従業者数による代理指標です。自治体詳細での表示のみで、計算には使っていません。</span></li>
               <li><strong>簡易100mメッシュ人口</strong><span class="st st-out">未収録（加工待ち）</span><br /><span class="src">地域・交通データ研究所（CC BY 4.0）。500mより細かい人口として取得済みですが、原データが158MBあり単一ファイルに載らないため、市区町村・メッシュ集計への加工が前提の次工程です。16市区町村分は配布サーバにファイルがなく欠落しています。</span></li>
-              <li><strong>地理院タイル（背景地図）・重ねるハザードマップ（ハザード重ね）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土地理院の地理院タイル（標準地図・淡色地図）と、ハザードマップポータルサイト「重ねるハザードマップ」のタイル（洪水・高潮・津波・土砂・雪崩）。同梱データではなく、Web版でのみ外部から読み込んで地図の背景・重ねとして表示します（ダウンロード版・APKでは表示しません）。地図の操作で「なし」を選んでいるときは、外部への読み込みは発生しません。</span></li>
+              <li><strong>地理院タイル（背景地図）・重ねるハザードマップ（ハザード重ね）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土地理院の地理院タイル（標準地図・淡色地図）と、ハザードマップポータルサイト「重ねるハザードマップ」のタイル（洪水・高潮・津波・土砂・雪崩）。同梱データではなく、Web版でのみ外部から読み込んで地図の背景・重ねとして表示します（ダウンロード版では表示しません）。地図の操作で「なし」を選んでいるときは、外部への読み込みは発生しません。</span></li>
               <li><strong>GTFS-RT（リアルタイム運行情報）のリンク案内</strong><span class="st st-add">今回追加</span><br /><span class="src">GTFSデータリポジトリ（gtfs-data.jp）のカタログで確認した、GTFS-RT（車両位置・遅延・運休など）を公開している50フィード・33事業者の一覧（事業者名とリンク先のみを同梱）。配信側にCORSの設定がないためアプリ内には読み込まず、自治体詳細のGTFSの節で、対応する事業者の公式サイトとデータへのリンクを案内するだけにしています（Web版のみ）。</span></li>
               <li><strong>暮らしの実態指標（独自指標）</strong><span class="st st-add">今回追加</span><br /><span class="src">このアプリに収録済みのオープンデータ（人口メッシュ・国勢調査・保育・介護・交通分担率など）だけから、表示時に計算する相対指標です。新規の外部データは収録していません。6カテゴリー・18指標を全国分布のパーセンタイルに換算し、「高いほど実態が良い」向きに揃えて平均したもので、既存の地域幸福度指標の値や順位を取り込んだものではありません。住民の実感（主観的な満足度）については、内閣府「満足度・生活の質に関する調査」に都道府県別の公表データが存在しないため未収録で、全国平均だけを参考値として示します。</span></li>
               <li><strong>高校等・特別支援学校の地点（6,290地点）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土数値情報 P29 学校（2023年度版、2026年9月修正版）。高等学校・中等教育学校・高等専門学校（5,061地点）と特別支援学校（1,229地点）を、小・中学校と同じ地点レイヤーに追加しました。あわせて課題カードF4「高校が遠くて通学が大変」を新設しています。学校名の検索索引には含めていません（索引の再構築は次回）。</span></li>
@@ -1341,13 +1355,11 @@
             <p>出典等として掲載している外部サイトの内容は、各サイトの責任によるものです。</p>
           </div>
         </details>
+            <!-- noapk-patch (2026-12-04): APK版を廃止し、Web版とダウンロード版の2形態にした -->
+            <!-- pwaonly-patch (2026-12-04): 配布はWeb版（PWA）の一本化を志向し、スタンドアローン版は必要時に生成する -->
             <div id="dl-buttons" hidden>
-              <h4 style="margin: 1rem 0 0.25rem; font-size: 0.875rem">ダウンロード</h4>
-              <p>
-                <a class="btn dark" href="downloads/kurashinyappu-standard.html" download style="text-decoration: none">単一HTMLをダウンロード</a>
-                <a class="btn dark" href="downloads/stat-map-app-public.apk" download style="text-decoration: none">Androidアプリ（APK）をダウンロード</a>
-              </p>
-              <p class="note">単一HTMLは、ダウンロードしたファイルをブラウザで開くとオフラインでも使えます。Androidアプリ（APK）のインストール時には、提供元不明アプリのインストール確認が表示されることがあります。その場合は、画面の案内に従って許可してください。</p>
+              <h4 style="margin: 1rem 0 0.25rem; font-size: 0.875rem">利用形態</h4>
+              <p class="note">このアプリはWeb版が正規の利用形態です。ブラウザでそのまま使えるほか、端末に追加すればアプリのように起動でき、一度開いた内容はオフラインでも使えます。単一ファイル版（スタンドアローン版）は常設のダウンロードはしていませんが、必要な場合は用意しますので、ページ下部の「問い合わせ・誤りの報告（フォーム）」からご相談ください。</p>
             </div>
             <script>
               // ダウンロードボタンは Web 配信時（http/https）だけ表示する。
@@ -1399,10 +1411,7 @@
               <li><strong>簡易100mメッシュ人口は未収録</strong>：地域・交通データ研究所の配布データ（CC BY 4.0）は原データが158MBのため、このファイルには入れていません。市区町村・メッシュ集計への加工が前提の次工程です。</li>
               <li><strong>福祉施設は地点と分類コードのみ</strong>：施設名称は収録していません。医療機関は診療科・病床数つきで収録しています。</li>
             </ul>
-            <p>
-              <button type="button" class="btn dark" id="download-self">単一HTML版をダウンロード（暮らしにゃっぷ🐾 STANDARD）</button>
-            </p>
-            <p class="note">ダウンロード版（STANDARD）は、オフラインで使える軽量の単一HTMLです。施設の地点表示など一部が簡略化されています。</p>
+            <p class="note">このアプリはWeb版が正規の利用形態です。ブラウザでそのまま使えるほか、端末に追加すればアプリのように起動でき、一度開いた内容はオフラインでも使えます。単一ファイル版（スタンドアローン版）は常設のダウンロードはしていませんが、必要な場合は用意しますので、ページ下部の「問い合わせ・誤りの報告（フォーム）」からご相談ください。</p>
           </div>
         </details>
 
@@ -9025,13 +9034,8 @@
           $("sel-bar-open").addEventListener("click", () => { if (ovSelected) openDetail(ovSelected); });
           $("sel-bar-clear").addEventListener("click", () => { ovSelected = null; renderSelectedPanel(); renderRanking(); renderOverviewMap(); });
 
-          // 情報パネル: 分割版では単一HTML版（STANDARD）をダウンロードさせる
-          $("download-self").addEventListener("click", () => {
-            const a = document.createElement("a");
-            a.href = "downloads/kurashinyappu-standard.html";
-            a.download = "くらしにゃっぷSTANDARD.html";
-            a.click();
-          });
+          // 情報パネル: 単一ファイル版（STANDARD）は常設配布をやめ、必要時に生成する方針にしたため、
+          // ここにダウンロード導線は置かない（2026-12-04）。
 
           msg.textContent = "表示を仕上げています";
           bar.style.width = "100%";

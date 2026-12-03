@@ -6,13 +6,13 @@
 
 - `index.html` — アプリ本体（GitHub Pagesで公開）
 - `robots.txt` — 検索エンジン向けの掲載回避
-- `downloads/` — 単一HTMLとAPKの置き場
+- `downloads/` — 旧版の単一HTML（stat-map-public.html）の置き場
 - `data/manifest.yaml` — 収録データのライセンス台帳（公開用プロファイル基準）
 - `tools/` — ビルド手順のメモ
 
 ## 形態
 
-1つの正本（アプリ本体）から、WEB版（このサイト）／単一HTML（downloads/）／APK（downloads/）の3形態を出す。
+配布はWEB版（このサイト）の一本立てです。単一ファイル版（スタンドアローン版）は常設のダウンロードはせず、必要なときに生成します。APK版は2026-12-04に廃止しました。
 
 ## ご利用にあたって
 
