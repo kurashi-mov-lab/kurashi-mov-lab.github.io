@@ -217,5 +217,11 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as e:
-        print(f"ERROR: {e}", file=sys.stderr)
+        # 公開リポジトリでは Actions ログが誰でも閲覧できるため、
+        # 例外文字列に万一 appId（URLクエリ由来）が含まれても出さないよう伏せる。
+        msg = str(e)
+        _secret = os.environ.get("ESTAT_APP_ID", "")
+        if _secret:
+            msg = msg.replace(_secret, "***")
+        print(f"ERROR: {msg}", file=sys.stderr)
         sys.exit(1)
