@@ -108,6 +108,10 @@
       .title { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "Noto Serif JP", serif; font-size: 1.5rem; font-weight: 600; margin: 0.2rem 0 0; }
       html { overflow-x: clip; }
       .app-band { display: flex; align-items: center; gap: 0.85rem; background: #0017c1; color: #ffffff; font-size: 1.6rem; line-height: 1.25; margin: -1rem calc(50% - 50vw) 0; padding: 0.75rem calc(50vw - 50%); }
+      /* titlefont-handwritten: タイトル帯の表示名は可愛い丸字フォント Hachi Maru Pop（SIL OFL 1.1、サブセット同梱） */
+      @font-face { font-family: "KurashiTitle"; src: url("data:font/woff2;base64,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") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      .app-band { font-family: "KurashiTitle", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "Noto Serif JP", serif; font-weight: 400; }
+      #loading > p:first-of-type { font-family: "KurashiTitle", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; font-weight: 400; }
       .app-band .app-icon-frame { flex: 0 0 auto; width: 3.5rem; height: 3.5rem; border-radius: 24%; overflow: hidden; background: #faf1e4; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45); line-height: 0; }
       .app-band .app-icon { width: 100%; height: 100%; display: block; object-fit: cover; transform: scale(1.1); }
       .intro { font-size: 0.875rem; line-height: 1.75; color: var(--dim); margin: 0; }
@@ -149,6 +153,13 @@
       .legend .item { display: flex; align-items: center; gap: 0.25rem; font-size: 0.875rem; color: var(--dim); }
       .legend .sw { display: inline-block; width: 1rem; height: 0.75rem; border-radius: 2px; border: 1px solid rgba(0,0,0,0.12); }
       .legend .sw.line { width: 1.125rem; height: 0.25rem; border: none; border-radius: 2px; }
+      .lg-grad { display: inline-block; width: 2.4rem; height: 0.62rem; border-radius: 2px; border: 1px solid rgba(0,0,0,0.18); margin-right: 0.4rem; vertical-align: -0.06rem; }
+      .lg-mk { display: inline-flex; align-items: center; margin-right: 0.35rem; vertical-align: -0.14rem; }
+      .lg-mk .swshape { display: block; }
+      .lg-txt { font-weight: 700; color: #3c4149; }
+      .legend-live { margin-top: 0.4rem; }
+      .dt-fillscale { display: block; width: 100%; }
+      .dt-fillscale .bar { display: block; height: 0.7rem; border-radius: 2px; border: 1px solid rgba(0,0,0,0.15); }
       .chip[disabled] { opacity: 0.45; cursor: not-allowed; }
       .note { font-size: 0.875rem; line-height: 1.7; color: var(--dim); margin-top: 0.35rem; }
       .notebox { border: 1px solid var(--frame); border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 0.875rem; line-height: 1.7; margin-top: 0.75rem; }
@@ -716,15 +727,15 @@
             <button type="button" class="btn" id="ov-covmode" aria-pressed="false">充足度モード（データが揃っている割合）</button><button type="button" class="info-btn" data-info="coverage" aria-expanded="false" aria-label="充足度の説明">?</button>
             <button type="button" class="btn" id="ov-map-toggle" aria-pressed="false">一覧だけ見る（地図を隠す）</button>
             <button type="button" class="btn" id="ov-reset">全国表示に戻す</button>
-            <button type="button" class="btn" id="ov-roads-toggle" aria-pressed="true">主要道路</button><button type="button" class="btn" id="ov-rail-toggle" aria-pressed="true">鉄道</button><button type="button" class="btn" id="ov-names-toggle" aria-pressed="true">地名（自治体名）</button><span id="ud-ovtogs"></span>
+            <button type="button" class="btn" id="ov-roads-toggle" aria-pressed="true"><span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><line x1="1" y1="2.5" x2="15" y2="2.5" stroke="#46586e" stroke-width="2.2"/><line x1="1" y1="6" x2="15" y2="6" stroke="#7e8ea6" stroke-width="2.2"/><line x1="1" y1="9.5" x2="15" y2="9.5" stroke="#a3a893" stroke-width="2.2"/></svg></span>主要道路</button><button type="button" class="btn" id="ov-rail-toggle" aria-pressed="true"><span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6" stroke="rgba(96,72,120,0.9)" stroke-width="2.6"/></svg></span>鉄道</button><button type="button" class="btn" id="ov-names-toggle" aria-pressed="true"><span class="lg-mk lg-txt">あ</span>地名（自治体名）</button><span id="ud-ovtogs"></span>
           </div>
           <p class="note" id="ov-status" style="font-size: 0.875rem; margin: 0 0 0.35rem"></p>
           <div id="ov-maparea">
           <div id="ov-map"></div>
+          <div class="legend legend-live" id="ov-legend" aria-label="凡例"></div>
           <p class="note" id="ov-metric-note" style="font-size: 0.875rem; display: none"></p>
           <details class="fold">
-            <summary>凡例と「空白」の定義</summary>
-            <div class="legend" id="ov-legend" aria-label="凡例"></div>
+            <summary>「空白」の定義</summary>
             <p class="note">地図上の線は主要道路（高速・国道）と鉄道です。市区町村道などの生活道路は含みません。拡大すると自治体名も表示されます（出典: 国土数値情報 道路データ・鉄道データN02（国土交通省、2024年度版）を加工して作成）。</p>
             <p class="note"><button type="button" class="term-def" data-info="blank" aria-expanded="false" aria-label="空白の説明">空白</button>の定義（俯瞰）: 人口のある500m<button type="button" class="term-def" data-info="mesh" aria-expanded="false" aria-label="メッシュの説明">メッシュ</button>（約500m四方の区画）の中心から、最寄りのバス停（国土数値情報P11）・最寄りの駅の両方まで直線距離1,000m以上。色のない自治体はデータなし（タップで詳細は開けます）。境界は国土数値情報N03（2024年版）を表示用に簡略化したものです。</p>
           </details>
@@ -4416,6 +4427,20 @@
         if (sel) parts.push(`選択中: ${sel[2]} ${sel[1]}`);
         el.textContent = `表示中: ${parts.join(" ・ ")}`;
       }
+      const DT_LG_FMT = { pop2020: (v) => `${fmtInt(v)}人`, kids: (v) => `${fmtInt(v)}人`, blank: (v) => `${fmtInt(v)}m`, after17: (v) => `${fmtInt(v)}便`, hh6rate: (v) => `${v}%`, nursMesh: (v) => `${fmtInt(v)}人`, nonemprate: (v) => `${v}%`, femrate: (v) => `${v}%`, slope: (v) => `${v}度`, accmesh: (v) => `${fmtInt(v)}件`, coverage: (v) => `${v}%`, jrDay: (v) => `${fmtInt(v)}人`, jrNight: (v) => `${fmtInt(v)}人`, jrRatio: (v) => `${v}`, tourismStay: (v) => `${fmtInt(v)}件`, tourismVisit: (v) => `${fmtInt(v)}件`, shopMesh: (v) => `${fmtInt(v)}件` };
+      function lgGradHtml(colors) { return `<span class="lg-grad" style="background:linear-gradient(90deg,${colors.join(",")})" aria-hidden="true"></span>`; }
+      function dtFillScaleHtml() {
+        const mm = DETAIL_METRICS.find((x) => x.key === dtMetric) || DETAIL_METRICS[2];
+        const f = DT_LG_FMT[mm.key] || ((v) => `${v}`);
+        const cols = mm.pairs.map((p) => p[1]);
+        const anchors = mm.pairs.map((p) => f(p[0])).join(" ／ ");
+        let h = `<span class="item" style="font-weight:700; color:var(--text)">${esc(mm.label)}（地図の塗り分け）</span>` +
+          `<span class="dt-fillscale"><span class="bar" style="background:linear-gradient(90deg,${cols.join(",")})"></span></span>` +
+          `<span class="item">目盛り: ${esc(anchors)}（色は目盛りの間でなめらかに変わります）</span>`;
+        if (dtMetric === "blank") h += `<span class="item"><span class="sw" style="background:transparent; border:2px solid #7e2110"></span>空白（しきい値以上）のメッシュは濃い赤の枠で囲まれます</span>`;
+        h += `<span class="item">色なし = データなし</span>`;
+        return h;
+      }
       function renderLegend() {
         const ovOverlayItems = () => {
           let h = "";
@@ -4515,7 +4540,7 @@
         if (ms) ms.textContent = `指標: ${metricDef().label}（タップで変更）`;
         const chipHtml = (m) => {
           const cv = chipCov(m.key);
-          return `<span class="chipwrap"><button type="button" class="chip" data-metric="${m.key}" aria-pressed="${m.key === ovMetricKey}">${esc(m.label)}${cv != null ? `<span style="font-size:0.875rem; opacity:0.85"> 充足度${cv}%（${covWord(cv)}）</span>` : ""}</button>${infoBtn(m.key, m.label)}</span>`;
+          return `<span class="chipwrap"><button type="button" class="chip" data-metric="${m.key}" aria-pressed="${m.key === ovMetricKey}">${lgGradHtml(m.colors)}${esc(m.label)}${cv != null ? `<span style="font-size:0.875rem; opacity:0.85"> 充足度${cv}%（${covWord(cv)}）</span>` : ""}</button>${infoBtn(m.key, m.label)}</span>`;
         };
         $("ov-metrics").innerHTML = metricGroupsForLens().map(([gname, keys]) => {
           const ms2 = keys.map((k) => OVERVIEW_METRICS.find((m) => m.key === k)).filter(Boolean);
@@ -5173,7 +5198,7 @@
       function renderPrefMetricChips() {
         const el = $("pf-metrics");
         if (!el) return;
-        const chipHtml = (m) => `<span class="chipwrap"><button type="button" class="chip" data-pfmetric="${m.key}" aria-pressed="${m.key === ovMetricKey}">${esc(m.label)}</button>${infoBtn(m.key, m.label)}</span>`;
+        const chipHtml = (m) => `<span class="chipwrap"><button type="button" class="chip" data-pfmetric="${m.key}" aria-pressed="${m.key === ovMetricKey}">${lgGradHtml(m.colors)}${esc(m.label)}</button>${infoBtn(m.key, m.label)}</span>`;
         el.innerHTML = metricGroupsForLens().map(([gname, keys]) => {
           const ms = keys.map((k) => OVERVIEW_METRICS.find((m) => m.key === k)).filter(Boolean);
           if (!ms.length) return "";
@@ -6032,7 +6057,7 @@
         const DT_GROUPS = [["人口・世帯", ["pop2020", "kids", "hh6rate", "nonemprate", "femrate"]], ["子育て", ["nursMesh"]], ["交通・移動", ["blank", "after17"]], ["土地・自然", ["slope"]], ["安全・ハザード", ["accmesh"]], ["人流・時間帯", ["jrDay", "jrNight", "jrRatio"]], ["観光", ["tourismStay", "tourismVisit"]], ["買い物", ["shopMesh"]], ["充足度", ["coverage"]]];
         const dchip = (m) => {
           const cv = CALC && CALC.natCovDt[m.key] != null ? CALC.natCovDt[m.key] : null;
-          return `<span class="chipwrap"><button type="button" class="chip" data-dmetric="${m.key}" aria-pressed="${m.key === dtMetric}">${esc(m.label)}${cv != null ? `<span style="font-size:0.875rem; opacity:0.85"> 充足度${cv}%（${covWord(cv)}）</span>` : ""}</button>${infoBtn(m.key, m.label)}</span>`;
+          return `<span class="chipwrap"><button type="button" class="chip" data-dmetric="${m.key}" aria-pressed="${m.key === dtMetric}">${lgGradHtml(m.pairs.map((p) => p[1]))}${esc(m.label)}${cv != null ? `<span style="font-size:0.875rem; opacity:0.85"> 充足度${cv}%（${covWord(cv)}）</span>` : ""}</button>${infoBtn(m.key, m.label)}</span>`;
         };
         html += `<details class="fold"><summary>塗り分け: ${esc(curDtMetric.label)}（タップで変更）</summary>
         ${DT_GROUPS.map(([gn, keys]) => {
@@ -6049,10 +6074,28 @@
           </div>`;
         }
         const DT_TOG_GROUPS = [["施設", ["schools", "child", "ped", "hall", "medical", "welfare", "fuel"]], ["交通・移動", ["stations", "stops", "roads", "railway", "busroute"]], ["ハザード・避難", ["shelter", "sheltercare"]], ["安全", ["acc"]], ["地名", ["towns"]]];
+        const TOG_MARKS = {
+          schools: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><circle cx="8" cy="6" r="4.8" fill="#3d5a73"/></svg></span>',
+          stations: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><rect x="3" y="1.5" width="10" height="9" fill="#23272e"/></svg></span>',
+          stops: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><circle cx="8" cy="6" r="3" fill="rgba(107,114,128,0.65)"/></svg></span>',
+          child: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><circle cx="3.2" cy="6" r="2.7" fill="#2e7d4f"/><circle cx="8" cy="6" r="2.7" fill="#2e7fa8"/><circle cx="12.8" cy="6" r="2.7" fill="#d9a404"/></svg></span>',
+          ped: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M8 0.7 L9.41 4.06 L13.04 4.36 L10.28 6.74 L11.11 10.29 L8 8.4 L4.89 10.29 L5.72 6.74 L2.96 4.36 L6.59 4.06 Z" fill="#c0392b"/></svg></span>',
+          hall: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M8 0.8 L14.6 6.4 L12.9 6.4 L12.9 11.2 L3.1 11.2 L3.1 6.4 L1.4 6.4 Z" fill="#8d6e63"/></svg></span>',
+          acc: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><circle cx="4.5" cy="6" r="3" fill="#e67e22"/><circle cx="11.5" cy="6" r="3" fill="#2471a3"/></svg></span>',
+          shelter: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M8 0.8 L14.2 6 L8 11.2 L1.8 6 Z" fill="#0f766e"/></svg></span>',
+          sheltercare: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M8 1.4 L14 10.8 L2 10.8 Z" fill="#be185d"/></svg></span>',
+          medical: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M6.8 1.2 L9.2 1.2 L9.2 4.8 L12.8 4.8 L12.8 7.2 L9.2 7.2 L9.2 10.8 L6.8 10.8 L6.8 7.2 L3.2 7.2 L3.2 4.8 L6.8 4.8 Z" fill="#b03a5b"/></svg></span>',
+          welfare: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><polygon points="8,0.8 14,3.4 14,8.6 8,11.2 2,8.6 2,3.4" fill="#8a6d1f"/></svg></span>',
+          fuel: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><rect x="5" y="1" width="6" height="10" fill="#e08a00"/></svg></span>',
+          roads: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><line x1="1" y1="2.5" x2="15" y2="2.5" stroke="#46586e" stroke-width="2.2"/><line x1="1" y1="6" x2="15" y2="6" stroke="#7e8ea6" stroke-width="2.2"/><line x1="1" y1="9.5" x2="15" y2="9.5" stroke="#a3a893" stroke-width="2.2"/></svg></span>',
+          railway: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6" stroke="rgba(96,72,120,0.9)" stroke-width="2.6"/></svg></span>',
+          busroute: '<span class="lg-mk"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6" stroke="rgba(217,123,41,0.95)" stroke-width="2.6"/></svg></span>',
+          towns: '<span class="lg-mk lg-txt">あ</span>',
+        };
         const togBtn = (k) => {
           const labels = { schools: `学校 ${d.schools.length}`, stations: `駅 ${d.stations.length}`, stops: `バス停 ${d.stops.length}`, child: `保育所等・児童館 ${d.facChild.length}`, ped: `小児科 ${d.facPed.length}`, hall: `公民館・集会施設 ${d.facHall.length}`, acc: `事故（24歳以下） ${d.accidents.length}`, shelter: `避難所・避難場所 ${d.facShelter.length}`, sheltercare: `要配慮者の受入を明示した避難所 ${d.facShelterCare.length}`, medical: `医療機関 ${d.facMedical.length}`, welfare: `福祉施設 ${d.facWelfare.length}`, fuel: `給油所（2016年） ${d.facFuel.length}`, roads: "主要道路", railway: "鉄道", busroute: "バス路線", towns: "町名" };
           const dis = k === "busroute" && !d.gtfs ? " disabled" : "";
-          return `<button type="button" class="chip toggle" data-tog="${k}" aria-pressed="${dtShow[k]}"${dis}>${labels[k]}</button>`;
+          return `<button type="button" class="chip toggle" data-tog="${k}" aria-pressed="${dtShow[k]}"${dis}>${TOG_MARKS[k] || ""}${labels[k]}</button>`;
         };
         html += DT_TOG_GROUPS.map(([gn, keys]) =>
           `<div class="chipgroup"><h4>${esc(gn)}</h4><div class="chips" role="group" aria-label="重ね表示（${esc(gn)}）" style="margin-top: 0.375rem">${keys.map(togBtn).join("")}</div></div>`
@@ -6062,10 +6105,10 @@
         else if (!d.busIdx || !d.busIdx.length) html += `<p class="note" id="dt-bus-note" style="font-size:0.875rem"${dtShow.busroute ? "" : " hidden"}>この自治体の路線形状データはありません（事業者のGTFSに形状データが含まれていないため）</p>`;
         html += `<p class="note" style="font-size:0.875rem">「要配慮者の受入を明示した避難所」は、福祉避難所の指定そのものではなく、指定避難所の受入対象者に要配慮者・高齢者等の記載がある避難所です。記載のない自治体では実際より少なく表示されます。</p>
         <div id="dt-map" style="margin-top: 0.75rem"></div>
+          <div class="legend legend-live" id="dt-legend" aria-label="地図の凡例"></div>
         ${DT_METRIC_NOTES[dtMetric] ? `<p class="note" style="font-size:0.875rem">${esc(DT_METRIC_NOTES[dtMetric])}</p>` : ""}
         <details class="fold">
-          <summary>凡例と地図の注意</summary>
-          <div class="legend" id="dt-legend" aria-label="地図の凡例"></div>
+          <summary>地図の注意</summary>
           <p class="note">道路は主要道路（高速・国道・都道府県道）のみで、市区町村道などの生活道路は含みません。町名は大字・町丁目の代表点の位置に表示しています（区域の境界ではありません）。県境付近では、隣県の道路が一部混入・欠落する場合があります。</p>
           <p class="note">鉄道は国土数値情報 鉄道データN02（国土交通省、2024年度版）の路線の線形です。バス路線はGTFSデータリポジトリ（gtfs-data.jp）経由の各事業者GTFSの shapes で、形状データを持つ事業者・路線だけが対象です（持たない事業者は表示されません）。時刻表・停留所の情報とは別データです。</p>
           <p class="note">簡易表示の地図です（同梱データから描画）。地図はドラッグ／ピンチでズーム・移動できます。メッシュをタップすると、下の「メッシュ詳細」にその区画の数値が出ます。保育所等・小児科・公民館・事故の点を表示しているときは、点をタップすると名称や内容が出ます。</p>
@@ -6246,12 +6289,14 @@
             cross: `<path d="M6.8 1.2 L9.2 1.2 L9.2 4.8 L12.8 4.8 L12.8 7.2 L9.2 7.2 L9.2 10.8 L6.8 10.8 L6.8 7.2 L3.2 7.2 L3.2 4.8 L6.8 4.8 Z" fill="${color}"/>`,
             hex: `<polygon points="8,0.8 14,3.4 14,8.6 8,11.2 2,8.6 2,3.4" fill="${color}"/>`,
             tall: `<rect x="5" y="1" width="6" height="10" fill="${color}"/>`,
+            diamond: `<path d="M8 0.8 L14.2 6 L8 11.2 L1.8 6 Z" fill="${color}"/>`,
+            triangle: `<path d="M8 1.4 L14 10.8 L2 10.8 Z" fill="${color}"/>`,
           };
           return `<span class="item"><svg class="swshape" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true">${P[shape] || ""}</svg>${esc(label)}</span>`;
         };
         const lineItem = (color, label) =>
           `<span class="item"><span class="sw line" style="background:${color}"></span>${esc(label)}</span>`;
-        let html = "";
+        let html = dtFillScaleHtml();
         if (dtShow.roads) {
           html += item("#46586e", "高速", true);
           html += item("#7e8ea6", "国道", true);
@@ -6273,10 +6318,10 @@
           html += item("#2471a3", "事故・自転車（24歳以下）");
         }
         if (dtShow.shelter) {
-          html += item("#0f766e", "指定避難所", true);
-          html += item("#5fb3a9", "指定緊急避難場所", true);
+          html += shapeItem("diamond", "#0f766e", "指定避難所");
+          html += shapeItem("diamond", "#5fb3a9", "指定緊急避難場所");
         }
-        if (dtShow.sheltercare) html += item("#be185d", "要配慮者の受入を明示した避難所", true);
+        if (dtShow.sheltercare) html += shapeItem("triangle", "#be185d", "要配慮者の受入を明示した避難所");
         if (dtShow.medical) html += shapeItem("cross", "#b03a5b", "医療機関");
         if (dtShow.welfare) html += shapeItem("hex", "#8a6d1f", "福祉施設");
         if (dtShow.fuel) html += shapeItem("tall", "#e08a00", "給油所（2016年基準）");
@@ -9078,7 +9123,7 @@
         var HZ_BY_KEY = {};
         HZ_TILES.forEach(function (h) { HZ_BY_KEY[h[0]] = HZ_BASE + h[2] + "/{z}/{x}/{y}.png"; });
 
-        var tileState = { bg: "", bgOp: 0.6, hz: "", hzOp: 0.7 };
+        var tileState = { bg: "std", bgOp: 0.6, hz: "", hzOp: 0.7 }; /* bgstd-default: 背景地図の既定は標準地図（けぴ指示 2026-12-03） */
         var mapsSeen = [];
         function registerMap(map) {
           if (mapsSeen.indexOf(map) === -1) {
@@ -9209,7 +9254,7 @@
           box.className = "gsi-controls";
           var hzOpts = HZ_TILES.map(function (h) { return '<option value="' + h[0] + '">' + escS(h[1]) + "</option>"; }).join("");
           box.innerHTML =
-            '<label class="gsi-lab">背景地図 <select id="gsi-bg" class="textin" aria-label="背景地図の種類"><option value="">なし</option><option value="std">標準地図</option><option value="pale">淡色地図</option></select></label>' +
+            '<label class="gsi-lab">背景地図 <select id="gsi-bg" class="textin" aria-label="背景地図の種類"><option value="">なし</option><option value="std" selected>標準地図</option><option value="pale">淡色地図</option></select></label>' +
             '<label class="gsi-lab">不透明度 <input type="range" id="gsi-bgop" min="0.2" max="1" step="0.05" value="0.6" aria-label="背景地図の不透明度" /></label>' +
             '<label class="gsi-lab">ハザード <select id="gsi-hz" class="textin" aria-label="重ねるハザードの種類"><option value="">なし</option>' + hzOpts + "</select></label>" +
             '<label class="gsi-lab">不透明度 <input type="range" id="gsi-hzop" min="0.2" max="1" step="0.05" value="0.7" aria-label="ハザード重ねの不透明度" /></label>' +
@@ -9401,7 +9446,7 @@
         ].join("\n");
 
         var INK = "#26221f", SW = 'fill="none" stroke="' + INK + '" stroke-linecap="round" stroke-linejoin="round"';
-        var POSE_SRC = {"front": "icons/cat-front.webp", "frontblink": "icons/cat-frontblink.webp", "back": "icons/cat-back.webp", "groom": "icons/cat-groom.webp", "lie": "icons/cat-lie.webp", "backwag1": "icons/cat-backwag1.webp", "backwag2": "icons/cat-backwag2.webp", "diagf": "icons/cat-diagf.webp", "diagb": "icons/cat-diagb.webp", "walk": "icons/cat-walk.webp", "walkAR": "1.1500", "walkFrames": 6};
+        var POSE_SRC = {"front": "icons/cat-front.webp", "frontblink": "icons/cat-frontblink.webp", "back": "icons/cat-back.webp", "groom": "icons/cat-groom.webp", "lie": "icons/cat-lie.webp", "backwag1": "icons/cat-backwag1.webp", "backwag2": "icons/cat-backwag2.webp", "diagf": "icons/cat-diagf.webp", "diagb": "icons/cat-diagb.webp", "walk": "icons/cat-walk.webp", "walkAR": "1.3000", "walkFrames": 6};
         function poseImg(name) {
           return '<img class="poyo-pose poyo-pose-' + name + '" src="' + POSE_SRC[name] + '" alt="" draggable="false" />';
         }
@@ -10133,8 +10178,8 @@
           walk.front = 0;
           if (walkLayers && walkLayers.length === 2) {
             for (var i = 0; i < 2; i++) {
-              walkLayers[i].style.transitionDuration = FADE_MS + "ms";
-              walkLayers[i].style.backgroundPosition = framePos(0) + "% 0";
+              walkLayers[i].style.transitionDuration = "0ms";
+              walkLayers[i].style.backgroundPosition = framePos(i === 0 ? 0 : (1 % WALK_N)) + "% 0";
               walkLayers[i].style.opacity = i === 0 ? "1" : "0";
             }
           }
@@ -10147,6 +10192,33 @@
           walkLayers[back].style.opacity = "1";
           walkLayers[walk.front].style.opacity = "0";
           walk.front = back;
+        }
+        // コマとコマの間を毎フレームのクロスフェードでつなぐ（補間）。
+        // 離散切替（100msごとの段差）では実機のフレームレートと噛み合わず
+        // カクついて見えるため、位相の小数部で「現在のコマ」から
+        // 「次のコマ」へ不透明度を連続的に混ぜる。
+        function blendWalkFrame(phase) {
+          if (!walkLayers || walkLayers.length !== 2) return;
+          var pos = phase * WALK_N;
+          var f = Math.floor(pos);
+          if (f >= WALK_N) f = WALK_N - 1;
+          var frac = pos - Math.floor(pos);
+          if (f !== walk.frame) {
+            // 裏で次のコマへ混ざり切ったレイヤーを表に回し、
+            // 空いた裏にはさらに次のコマを仕込む
+            walk.front = 1 - walk.front;
+            walk.frame = f;
+            walkLayers[walk.front].style.transitionDuration = "0ms";
+            walkLayers[walk.front].style.backgroundPosition = framePos(f) + "% 0";
+            walkLayers[walk.front].style.opacity = "1";
+            var nb = 1 - walk.front;
+            walkLayers[nb].style.transitionDuration = "0ms";
+            walkLayers[nb].style.backgroundPosition = framePos((f + 1) % WALK_N) + "% 0";
+            walkLayers[nb].style.opacity = "0";
+          }
+          var back = 1 - walk.front;
+          var e = frac * frac * (3 - 2 * frac);
+          walkLayers[back].style.opacity = e.toFixed(3);
         }
         function stopTimer() { if (timer) { clearTimeout(timer); timer = null; } }
         function anim(el, frames, dur) {
@@ -10248,11 +10320,9 @@
           if (el < 0) el = 0;
           var cyc = el / CYCLE_MS;
           var phase = cyc - Math.floor(cyc);
-          var fr = Math.floor(phase * WALK_N);
-          if (fr >= WALK_N) fr = WALK_N - 1;
-          if (fr !== walk.frame) showWalkFrame(fr);
+          blendWalkFrame(phase);
           // コマに合わせた小さな上下動（1サイクルに2回の山、振幅1.7px）
-          if (bobEl) bobEl.style.transform = "translate3d(0," + (-Math.abs(Math.sin(phase * Math.PI * 2)) * 1.7).toFixed(2) + "px,0)";
+          if (bobEl) bobEl.style.transform = "translate3d(0," + (-Math.pow(Math.sin(phase * Math.PI * 2), 2) * 1.7).toFixed(2) + "px,0)";
           // 足跡はサイクルの着地タイミング（1サイクル2回）に同期して現在位置に出す
           var half = Math.floor(cyc * 2);
           if (half !== walk.pawHalf) { walk.pawHalf = half; spawnPaw(); }
@@ -10312,7 +10382,11 @@
           walk.seg = null;
           if (bobEl) bobEl.style.transform = "";
           walk.dir = 1;
-          turnTo("front", function () { walk.mode = "idle"; scheduleNext(); });
+          turnTo("front", function () {
+            walk.mode = "idle";
+            if (walk.afterArrive) { var f = walk.afterArrive; walk.afterArrive = null; f(); }
+            if (!walk.parked) scheduleNext();
+          });
         }
         function startPose(name) {
           clearLean();
@@ -10477,10 +10551,8 @@
           var bobY = 0;
           if (p.pose === "walkcycle") {
             var cyc = el / CYCLE_MS, phase = cyc - Math.floor(cyc);
-            var fr = Math.floor(phase * WALK_N);
-            if (fr >= WALK_N) fr = WALK_N - 1;
-            if (fr !== walk.frame) showWalkFrame(fr);
-            bobY = -Math.abs(Math.sin(phase * Math.PI * 2)) * 1.7;
+            blendWalkFrame(phase);
+            bobY = -Math.pow(Math.sin(phase * Math.PI * 2), 2) * 1.7;
             walk.dS = s;
             var half = Math.floor(cyc * 2);
             if (half !== p.pawHalf) { p.pawHalf = half; if (s > 0.78) spawnPaw(); }
@@ -10492,7 +10564,7 @@
             // 旧・奥行きランの 460ms周期×振幅2.6-3.0px は速すぎて振動に見えたため、
             // 周期400ms・振幅は奥で縮む 2.2px 相当に抑え、拡縮のパルスも小さくする。
             var cyc2 = el / p.stepMs, ph2 = cyc2 - Math.floor(cyc2);
-            bobY = -Math.abs(Math.sin(ph2 * Math.PI * 2)) * 2.2 * s;
+            bobY = -Math.pow(Math.sin(ph2 * Math.PI * 2), 2) * 2.2 * s;
             walk.dS = s * (1 + Math.sin(ph2 * Math.PI * 2) * 0.018);
             var half2 = Math.floor(cyc2 * 2);
             if (half2 !== p.pawHalf) { p.pawHalf = half2; if (s > 0.78) spawnPaw(); }
@@ -10505,14 +10577,42 @@
           else if (p.name === "hang") beginRoamPhase("back");
           else finishRoam();
         }
+        // 奥行き（dY/dS）を現在値からホームへ滑らかに戻す。
+        // resetDepth() の瞬時リセットは拡縮のワープに見えるため、
+        // ローミング中断時はこのイージングで戻す。
+        function easeDepthHome(dur, done) {
+          var y0 = walk.dY || 0, s0 = walk.dS || 1, x0 = walk.x, t0 = performance.now();
+          var step = function (ts) {
+            if (!root || !stageEl) { if (done) done(); return; }
+            var t = Math.min(1, (ts - t0) / dur);
+            var e = 1 - Math.pow(1 - t, 3);
+            walk.dY = y0 * (1 - e);
+            walk.dS = s0 + (1 - s0) * e;
+            stageEl.style.transform = "translate3d(" + x0.toFixed(1) + "px," + walk.dY.toFixed(1) + "px,0)";
+            applyDepthVisual(walk.dS, 0);
+            if (t < 1) requestAnimationFrame(step);
+            else { resetDepth(); if (done) done(); }
+          };
+          requestAnimationFrame(step);
+        }
         function finishRoam() {
           if (walk.raf) cancelAnimationFrame(walk.raf);
           walk.raf = 0;
-          resetDepth();
           if (bobEl) bobEl.style.transform = "";
-          walk.mode = "idle";
-          setPose("front");
-          scheduleNext();
+          // 奥行きの途中だったら瞬時に戻さず、手前へ寄せながら戻す
+          if (Math.abs(walk.dY || 0) > 2 || Math.abs((walk.dS || 1) - 1) > 0.02) {
+            walk.mode = "depthhome";
+            setPose("front");
+            easeDepthHome(550, function () {
+              walk.mode = "idle";
+              scheduleNext();
+            });
+          } else {
+            resetDepth();
+            walk.mode = "idle";
+            setPose("front");
+            scheduleNext();
+          }
         }
         // ---------- 瞬き（正面で静止しているときだけ、閉じ目素材へ一瞬切り替える） ----------
         var blinkTimer = null;
@@ -10542,15 +10642,33 @@
           if (!r.width) return null;
           return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
         }
+        // 反応のゲートは最小限にする（けぴ指示 2026-12-03）。
+        // 外した条件: 待機中(idle)であること・正面ポーズであること。
+        //   → 歩行中・ポーズ中でも傾きや身じろぎで反応する。
+        // 残した条件（実害防止のみ）: 動きを減らす設定(RM)・画面が隠れている・
+        //   案内パネル表示中・入力欄に重なって透けている(ゴースト)・
+        //   入力中で退避中(parked)。大きな反応の追加条件は canBigPlay 参照。
         function canPlay() {
-          return !!(root && stageEl && !RM && walk.mode === "idle" && walk.poseName === "front" && !walk.ghost && !walk.parked && !(panel && !panel.hidden) && !document.hidden);
+          return !!(root && stageEl && !RM && !walk.ghost && !walk.parked && !(panel && !panel.hidden) && !document.hidden);
+        }
+        // 大きな反応（ホップ・尻尾振り）だけは追加で絞る:
+        // 歩行・ローミング・奥行き復帰の途中では行わず（移動と競合するため）、
+        // 文字入力中も行わない（操作の邪魔になるため）。
+        // 傾き・身じろぎ等の小さな反応はこの限りではない。
+        function canBigPlay() {
+          if (!canPlay()) return false;
+          if (walk.mode !== "idle" && walk.mode !== "pose" && walk.mode !== "wag") return false;
+          var ae = document.activeElement;
+          if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && !root.contains(ae)) return false;
+          return true;
         }
         function applyLean(deg) {
           if (!depthEl) return;
           ptrPlay.leanVal = deg;
           if (deg) {
-            depthEl.style.transition = "transform .35s ease";
-            depthEl.style.transform = "rotate(" + deg.toFixed(2) + "deg)";
+            depthEl.style.transition = "transform .3s ease";
+            // 傾きだけでは気づきにくいため、体ごと少し寄る動きを組み合わせる
+            depthEl.style.transform = "rotate(" + deg.toFixed(2) + "deg) translateX(" + (deg * 0.9).toFixed(1) + "px)";
           } else {
             depthEl.style.transform = "";
             depthEl.style.transition = "";
@@ -10592,36 +10710,53 @@
           var dx = px - c.x, dy = py - c.y;
           var dist = Math.hypot(dx, dy);
           // 傾き: カーソルが近くにいる間だけ、その側へ少し体を傾ける（視線・向きの代わり）
-          if (now - ptrPlay.lastLean > 110) {
+          if (walk.mode !== "roam" && now - ptrPlay.lastLean > 80) {
             ptrPlay.lastLean = now;
-            var want = dist < 360 ? Math.max(-1, Math.min(1, dx / 260)) * 2.3 : 0;
-            if (Math.abs(want - ptrPlay.leanVal) > 0.25 || (want === 0 && ptrPlay.leanVal !== 0)) applyLean(want);
+            var want = dist < 560 ? Math.max(-1, Math.min(1, dx / 300)) * 5 : 0;
+            if (Math.abs(want - ptrPlay.leanVal) > 0.2 || (want === 0 && ptrPlay.leanVal !== 0)) applyLean(want);
           }
           // そわそわ: 近くを速く動いたら小さく身じろぐ
-          if (dist < 235 && spd > 520 && now - ptrPlay.lastFidget > 2600) { ptrPlay.lastFidget = now; fidget(); }
+          if (dist < 320 && spd > 380 && now - ptrPlay.lastFidget > 1800) { ptrPlay.lastFidget = now; fidget(); }
           // じゃれる: すぐ近くでじっと動いているものには、たまに小さく跳ねて反応する
-          if (dist < 175) {
+          if (dist < 210) {
             if (!ptrPlay.dwellFrom) ptrPlay.dwellFrom = now;
-            else if (now - ptrPlay.dwellFrom > 1100 && now - ptrPlay.lastHop > 24000) {
+            else if (now - ptrPlay.dwellFrom > 900 && now - ptrPlay.lastHop > 9000 && canBigPlay()) {
               ptrPlay.lastHop = now;
               ptrPlay.dwellFrom = now;
               playHop(dx >= 0 ? 1 : -1);
             }
           } else ptrPlay.dwellFrom = 0;
         }, { passive: true });
+        // 静止したカーソルでも「近くでじっと見ている」ことを検出する。
+        // pointermove は動かさないと発火しないため、従来の滞留ホップは
+        // 通常の利用ではほぼ起きなかった。最後のポインタ位置を定期確認する。
+        setInterval(function () {
+          if (!canBigPlay() || !ptrPlay.t) return;
+          var c = catCenter();
+          if (!c) return;
+          var dist = Math.hypot(ptrPlay.x - c.x, ptrPlay.y - c.y);
+          var now = performance.now();
+          if (dist < 210 && ptrPlay.dwellFrom && now - ptrPlay.dwellFrom > 900 && now - ptrPlay.lastHop > 9000) {
+            ptrPlay.lastHop = now;
+            ptrPlay.dwellFrom = now;
+            playHop(ptrPlay.x >= c.x ? 1 : -1);
+          }
+        }, 300);
         document.addEventListener("pointerdown", function (ev) {
           if (!canPlay()) return;
           var t = ev.target;
-          // 操作要素や猫自身へのタップは反応の対象にしない（邪魔をしない）
-          if (t && t.closest && t.closest("a,button,input,select,textarea,label,[role='button']")) return;
+          // 猫自身へのタップだけは対象外。それ以外（ボタン等）へのタップでも
+          // 猫が揺れる分にはクリック自体を妨げないため反応してよい
+          // （従来は操作要素を一律除外していたためほぼ発動しなかった）。
           if (root && t && root.contains(t)) return;
           var c = catCenter();
           if (!c) return;
           var dist = Math.hypot(ev.clientX - c.x, ev.clientY - c.y);
           var now = performance.now();
-          if (dist < 230 && now - ptrPlay.lastFidget > 1500) {
+          if (dist < 280 && now - ptrPlay.lastFidget > 1200) {
             ptrPlay.lastFidget = now;
-            if (Math.random() < 0.3) startWag();
+            if (canBigPlay() && walk.mode === "idle" && walk.poseName === "front" && Math.random() < 0.35) startWag();
+            else if (canBigPlay()) playHop(ev.clientX >= c.x ? 1 : -1);
             else fidget();
           }
         }, { passive: true });
@@ -10670,12 +10805,19 @@
               walk.cycT0 += performance.now() - walk.hiddenAt;
               walk.raf = requestAnimationFrame(walkFrame);
             } else if (walk.mode === "turn" || walk.mode === "pose" || walk.mode === "roam" || walk.mode === "wag") {
-              if (walk.mode === "roam") resetDepth();
+              var wasRoam = walk.mode === "roam";
               if (wagTimer) { clearTimeout(wagTimer); wagTimer = null; }
               walk.mode = "idle";
               if (walk.dir !== 1) { walk.dir = 1; setFlip(); }
               setPose("front");
-              scheduleNext();
+              // 復帰時に奥行きを瞬時リセットしない（拡縮ワープ防止）
+              if (wasRoam && (Math.abs(walk.dY || 0) > 2 || Math.abs((walk.dS || 1) - 1) > 0.02)) {
+                walk.mode = "depthhome";
+                easeDepthHome(500, function () { walk.mode = "idle"; scheduleNext(); });
+              } else {
+                if (wasRoam) resetDepth();
+                scheduleNext();
+              }
             } else {
               scheduleNext();
             }
@@ -10684,24 +10826,42 @@
         // リサイズ・回転・ズーム（visualViewport）では範囲を実測し直し、
         // 現在位置と進行中セグメントの両端を新しい範囲へ収め直す。
         function clampToRange() {
-          if (!stageEl) return;
+          if (!stageEl || walk.gliding) return;
+          var prevLo = walkLo, prevHi = walkHi;
           measureRange();
+          if (walkLo === prevLo && walkHi === prevHi) return;
+          // 範囲が変わって現在位置が外れても瞬間移動はさせない。
+          // 歩行中・ローミング中は区間を「現在位置」から張り直し（位置は
+          // 連続したまま行き先だけ範囲内に収める）、待機中は歩いて寄せ、
+          // その他のポーズ中は速度上限つきグライドで寄せる。
           var c = clampWalkX(walk.x);
           if (c !== walk.x) {
-            walk.x = c;
-            stageEl.style.transform = "translate3d(" + c + "px," + (walk.dY || 0).toFixed(1) + "px,0)";
-          }
-          if (walk.seg) {
-            walk.seg.x0 = clampWalkX(walk.seg.x0);
-            walk.seg.x1 = clampWalkX(walk.seg.x1);
-          }
-          if (runDest) {
-            runDest.x0 = clampWalkX(runDest.x0);
-            runDest.x1 = clampWalkX(runDest.x1);
-          }
-          if (runPhase) {
-            runPhase.x0 = clampWalkX(runPhase.x0);
-            runPhase.x1 = clampWalkX(runPhase.x1);
+            var now = performance.now();
+            if (walk.mode === "walk" && walk.seg) {
+              var raw = Math.min(1, Math.max(0, (now - walk.seg.t0) / walk.seg.dur));
+              var ns = {};
+              for (var k in walk.seg) ns[k] = walk.seg[k];
+              ns.t0 = now;
+              ns.dur = Math.max(120, walk.seg.dur * (1 - raw));
+              ns.x0 = walk.x;
+              ns.x1 = clampWalkX(walk.seg.x1);
+              walk.seg = ns;
+            } else if (walk.mode === "roam" && runPhase) {
+              var rawr = Math.min(1, Math.max(0, (now - runPhase.t0) / runPhase.dur));
+              var np = {};
+              for (var k2 in runPhase) np[k2] = runPhase[k2];
+              np.t0 = now;
+              np.dur = Math.max(150, runPhase.dur * (1 - rawr));
+              np.x0 = walk.x;
+              np.x1 = clampWalkX(runPhase.x1);
+              np.y0 = walk.dY || 0;
+              runPhase = np;
+              if (runDest) runDest.x1 = np.x1;
+            } else if (walk.mode === "idle") {
+              relocateTo(c);
+            } else {
+              glideTo(c);
+            }
           }
           checkSafeZone();
         }
@@ -10781,7 +10941,9 @@
         // 近い位置へは従来どおり滑らかに寄せる。フォーカス退避（enterPark）は
         // 入力中なので対象外（素早く・目立たず動く方がよい）。
         function relocateTo(cx) {
-          if (!RM && Math.abs(cx - walk.x) > 170) {
+          if (!RM && Math.abs(cx - walk.x) > 30) {
+            // 安全帯の再配置も歩いてつなぐ（到着後に重なりを再判定）
+            walk.afterArrive = function () { checkSafeZone(); };
             walk.dir = cx < walk.x ? -1 : 1;
             turnTo("walk", function () { startSeg(cx); });
           } else {
@@ -10799,14 +10961,17 @@
             return;
           }
           walk.gliding = true;
+          // グライドも「速すぎる移動＝ワープ」に見えるため、歩行上限に
+          // そろえた速度（約90px/s、200〜700ms）で動かす
+          var glideDur = Math.min(700, Math.max(200, Math.abs(x - from) / 90 * 1000));
           var a = anim(stageEl, [
             { transform: "translate3d(" + from + "px," + y + "px,0)" },
             { transform: to }
-          ], 380);
+          ], glideDur);
           stageEl.style.transform = to;
           var fin = function () { walk.gliding = false; if (done) done(); };
           if (a && a.finished) a.finished.then(fin).catch(fin);
-          else setTimeout(fin, 420);
+          else setTimeout(fin, glideDur + 40);
         }
         function setGhost(on) {
           if (!stageEl || walk.ghost === on) return;
@@ -10823,18 +10988,36 @@
           if (walk.turnTimer) { clearTimeout(walk.turnTimer); walk.turnTimer = null; }
           stopTimer();
           walk.seg = null;
-          resetDepth();
           if (bobEl) bobEl.style.transform = "";
-          walk.mode = "idle";
-          setPose("front");
-          var lo = minX(), hi = maxX();
-          var target = (walk.x - lo < hi - walk.x) ? lo : hi;
-          var cx = pickClearX(target, 0);
-          glideTo(cx !== null ? cx : target, function () {
-            // 端へ寄っても入力欄に重なる場合はゴーストで完全に退く
-            if (walk.parked && overlapsAt(walk.x, true, 0)) setGhost(true);
-            else if (walk.parked) setGhost(false);
-          });
+          var proceed = function () {
+            if (!walk.parked) return;
+            walk.mode = "idle";
+            setPose("front");
+            var lo = minX(), hi = maxX();
+            var target = (walk.x - lo < hi - walk.x) ? lo : hi;
+            var cx = pickClearX(target, 0);
+            var dest = cx !== null ? cx : target;
+            var judge = function () {
+              // 端へ寄っても入力欄に重なる場合はゴーストで完全に退く
+              if (walk.parked && overlapsAt(walk.x, true, 0)) setGhost(true);
+              else if (walk.parked) setGhost(false);
+            };
+            // 退避もワープにしない: 30px超は歩いて端へ向かう
+            if (!RM && Math.abs(dest - walk.x) > 30) {
+              walk.afterArrive = judge;
+              walk.dir = dest < walk.x ? -1 : 1;
+              turnTo("walk", function () { startSeg(dest); });
+            } else {
+              glideTo(dest, judge);
+            }
+          };
+          // 奥行きの途中だったら、まず手前へ寄せてから退避する
+          if (Math.abs(walk.dY || 0) > 2 || Math.abs((walk.dS || 1) - 1) > 0.02) {
+            walk.mode = "depthhome";
+            easeDepthHome(400, proceed);
+          } else {
+            proceed();
+          }
         }
         function exitPark() {
           walk.parked = false;
@@ -11168,7 +11351,7 @@
           var cur = (typeof ovMetricKey === "string") ? ovMetricKey : "";
           return '<div class="chipgroup"><h4>自分のデータ</h4><div class="chips" style="margin-top: 0.375rem">' +
             list.map(function (ds) {
-              return '<span class="chipwrap"><button type="button" class="chip" data-metric="ud:' + ds.id + '" aria-pressed="' + String(cur === "ud:" + ds.id) + '">' + escS(ds.name) + " " + badge() + '</button></span>';
+              return '<span class="chipwrap"><button type="button" class="chip" data-metric="ud:' + ds.id + '" aria-pressed="' + String(cur === "ud:" + ds.id) + '">' + '<span class="lg-grad" style="background:linear-gradient(90deg,' + UD_RAMP.join(",") + ')" aria-hidden="true"></span>' + escS(ds.name) + " " + badge() + '</button></span>';
             }).join("") + '</div></div>';
         };
         window.__udLegendExtra = function (key) {
@@ -11202,7 +11385,7 @@
           if (!list.length) return "";
           return '<div class="chipgroup"><h4>自分のデータ</h4><div class="chips" role="group" aria-label="重ね表示（自分のデータ）" style="margin-top: 0.375rem">' +
             list.map(function (ds) {
-              return '<button type="button" class="chip toggle" data-udtog="' + ds.id + '" aria-pressed="' + String(ds.mapShow) + '">' + escS(ds.name) + " " + badge() + '</button>';
+              return '<button type="button" class="chip toggle" data-udtog="' + ds.id + '" aria-pressed="' + String(ds.mapShow) + '">' + '<span class="ud-dot"></span>' + escS(ds.name) + " " + badge() + '</button>';
             }).join("") + '</div></div>';
         };
         window.__udLegendItems = function () {
@@ -12246,10 +12429,24 @@
       .ux-tile { text-align: left; background: var(--surface); border: 1px solid var(--frame); border-radius: 10px; padding: 0.55rem 0.65rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; font: inherit; color: inherit; width: 100%; }
       button.ux-tile:hover { border-color: #0017c1; }
       .ux-tile .tl { font-size: 0.8rem; font-weight: 700; color: var(--dim); }
-      .ux-tile .tv { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .ux-tile .tv { font-size: 1.5rem; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; color: var(--text); overflow-wrap: anywhere; }
       .ux-tile .tx { font-size: 0.82rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
       .ux-tile .tm { font-size: 0.75rem; color: #0017c1; font-weight: 600; margin-top: auto; }
       .ux-tile.off { cursor: default; opacity: 0.55; }
+      /* ---- tileunify-patch: 一言タイルの構成統一（大きな数字・傾向の色・視覚要素スロット） ---- */
+      .ux-tile .tv.good { color: #0017c1; }
+      .ux-tile .tv.bad { color: #8494ad; }
+      .ux-tile .tv .estchip { display: inline-block; vertical-align: 0.34em; margin-left: 0.35em; font-size: 0.72rem; font-weight: 700; line-height: 1; padding: 0.22em 0.45em; border: 1px solid currentColor; border-radius: 999px; color: var(--dim); }
+      .ux-tile.est .tv { opacity: 0.58; }
+      .ux-tile .tviz { display: block; height: 3.1rem; margin: 0.1rem 0; overflow: hidden; }
+      .ux-tile .tviz .ch-waffle { margin: 0; }
+      .ux-tile .tviz-strip, .ux-tile .tviz-div { display: block; padding-top: 0.5rem; }
+      .ux-tile .tviz-track { position: relative; display: block; height: 0.5rem; background: var(--border); border-radius: 999px; }
+      .ux-tile .tviz-tick { position: absolute; top: -0.14rem; bottom: -0.14rem; width: 1px; background: var(--dim); opacity: 0.55; }
+      .ux-tile .tviz-dot { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #0017c1; border: 2px solid var(--surface); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px #0017c1; }
+      .ux-tile .tviz-cap { display: block; font-size: 0.68rem; color: var(--dim); margin-top: 0.32rem; }
+      .ux-tile .tviz-fill { position: absolute; top: 0; bottom: 0; background: #2456e6; border-radius: 999px; }
+      .ux-tile .tviz-zero { position: absolute; top: -0.14rem; bottom: -0.14rem; left: 50%; width: 1px; background: var(--dim); }
       .ux-flash { animation: uxFlash 2.6s ease-out; }
       @keyframes uxFlash { 0%, 55% { background-color: rgba(0, 23, 193, 0.10); box-shadow: 0 0 0 2px rgba(0, 23, 193, 0.45); } 100% { background-color: transparent; box-shadow: none; } }
       @media (prefers-reduced-motion: reduce) { .ux-flash { animation: none; box-shadow: 0 0 0 2px rgba(0, 23, 193, 0.45); } }
@@ -12449,7 +12646,14 @@
             var pm = CMP_PEER.mean[pk] ? CMP_PEER.mean[pk][pb] : null;
             if (pm != null) { var pt = "同じ人口規模（" + CMP_BAND_LABELS[pb] + "）の自治体の平均は " + cd.fmt(pm); parts.push(pt); subs.push(pt); }
           }
-          return { id: id, label: cd.label, value: cd.fmt(v), line: parts.join("。") + "。", sub: subs.join("。") + (subs.length ? "。" : ""), src: cd.src, p: p };
+          var tcls = "";
+          var nhd = NH_DIR[id];
+          if (nhd && nhd.good !== "none") {
+            var nav = cd.nat ? cd.nat() : null;
+            if (nav != null && v !== nav) tcls = ((nhd.good === "high") === (v > nav)) ? "good" : "bad";
+            else if (p != null && p !== 50) tcls = ((nhd.good === "high") === (p > 50)) ? "good" : "bad";
+          }
+          return { id: id, label: cd.label, value: cd.fmt(v), line: parts.join("。") + "。", sub: subs.join("。") + (subs.length ? "。" : ""), src: cd.src, p: p, tcls: tcls };
         }
         // テーマの事実選び: 候補の中で「全国の真ん中（50パーセンタイル）から最も離れた」指標を採る
         function pickThemeFact(code, theme) {
@@ -12622,13 +12826,44 @@
           }
           return null;
         }
-        function tileHtml(lab, val, line, gotoKey) {
-          return '<button type="button" class="ux-tile" data-goto="' + esc(gotoKey) + '"><span class="tl">' + esc(lab) + "</span>" +
-            (val ? '<span class="tv">' + esc(val) + "</span>" + (typeof chTileWaffle === "function" ? chTileWaffle(val, lab) : "") : "") +
+        function tileVizHtml(val, p) {
+          // 視覚要素スロット（tileunify-patch）: 全タイルで同じ位置・同じ高さに置く。
+          // 割合はワッフル、増減率（符号つき%）はゼロ中心バー、その他の量は全国での位置の帯。
+          // 判定材料が無い場合は空スロットで高さだけそろえる。
+          var none = '<span class="tviz tviz-none" aria-hidden="true"></span>';
+          if (!val) return none;
+          var body = String(val).trim().replace(/^強さ\s*/, "");
+          var inner = "";
+          var m = /^([+-]?[\d.]+)%$/.exec(body);
+          if (m) {
+            var v = parseFloat(m[1]);
+            var isChg = body.charAt(0) === "+" || body.charAt(0) === "-";
+            if (!isChg && v >= 0 && v <= 100 && typeof chWaffle === "function") {
+              inner = chWaffle(v, "#2456e6", body);
+            } else if (isChg) {
+              var w = Math.min(50, Math.abs(v) / 2).toFixed(1);
+              var st = v < 0 ? "right:50%;width:" + w + "%" : "left:50%;width:" + w + "%";
+              inner = '<span class="tviz-div"><span class="tviz-track"><span class="tviz-fill" style="' + st + '"></span><span class="tviz-zero"></span></span><span class="tviz-cap">増減（真ん中が 0%）</span></span>';
+            }
+          }
+          if (!inner && p != null && isFinite(p)) {
+            var pp = Math.max(0, Math.min(100, p));
+            inner = '<span class="tviz-strip"><span class="tviz-track"><span class="tviz-tick" style="left:25%"></span><span class="tviz-tick" style="left:50%"></span><span class="tviz-tick" style="left:75%"></span><span class="tviz-dot" style="left:' + pp + '%"></span></span><span class="tviz-cap">全国での位置（左ほど小さい側）</span></span>';
+          }
+          return inner ? '<span class="tviz">' + inner + "</span>" : none;
+        }
+        function tileHtml(lab, val, line, gotoKey, opt) {
+          opt = opt || {};
+          var est = !!opt.est;
+          var vtxt = val ? String(val) : "";
+          if (est) vtxt = vtxt.replace(/（推計）$/, "");
+          var vhtml = vtxt ? '<span class="tv' + (opt.tcls ? " " + opt.tcls : "") + '">' + esc(vtxt) + (est ? '<span class="estchip">推計</span>' : "") + "</span>" : "";
+          return '<button type="button" class="ux-tile' + (est ? " est" : "") + '" data-goto="' + esc(gotoKey) + '"><span class="tl">' + esc(lab) + "</span>" +
+            vhtml + tileVizHtml(vtxt, opt.p) +
             '<span class="tx">' + esc(line) + '</span><span class="tm">詳しく見る ›</span></button>';
         }
         function tileOffHtml(lab, line) {
-          return '<div class="ux-tile off"><span class="tl">' + esc(lab) + '</span><span class="tx">' + esc(line) + "</span></div>";
+          return '<div class="ux-tile off"><span class="tl">' + esc(lab) + '</span><span class="tviz tviz-none" aria-hidden="true"></span><span class="tx">' + esc(line) + "</span></div>";
         }
 
         /* ---------- 一言の自動表示（自治体詳細） ---------- */
@@ -12677,7 +12912,7 @@
               var f = id === "shop" ? shopFact(code) : pickThemeFact(code, THEMES[id]);
               if (!f) return tileOffHtml(THEMES[id].label, "この分野のデータは、この町にはありませんでした。");
               if (f.src && srcs.indexOf(f.src) < 0) srcs.push(f.src);
-              return tileHtml(THEMES[id].label, f.value, f.line, id);
+              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, tcls: f.tcls });
             }).join("");
             var dbox = el("ux-say-domains");
             var dfs = domainFacts(code);
@@ -12692,7 +12927,7 @@
                 var line = "「" + nm + "」が最も強く当てはまります（対象 約" + fmtInt(d.best.n || 0) + "人）" + (d.best.s >= th ? "。当てはまりは「強い」水準です。" : "。");
                 var estD = typeof CARDS !== "undefined" && CARDS && CARDS.est && (CARDS.est[d.best.id] || []).indexOf(code) >= 0;
                 if (estD) line += "この町のカード値は推計です。";
-                return tileHtml(d.group.label, "強さ " + Math.round(d.best.s * 100) + "%" + (estD ? "（推計）" : ""), line, "domain");
+                return tileHtml(d.group.label, "強さ " + Math.round(d.best.s * 100) + "%" + (estD ? "（推計）" : ""), line, "domain", { est: estD });
               }).join("");
             }
             el("ux-say-src").textContent = srcs.length ? "出典: " + srcs.join(" / ") : "";
@@ -12762,7 +12997,12 @@
             var posGood = dspec.good === "high" ? p >= 50 : p < 50;
             if (natGood !== posGood) { var tw = "全国平均との比べ方と、都道府県どうしの比べ方では、向きが逆に見えることがあります"; parts.push(tw); subs.push(tw); }
           }
-          return { id: id, label: cd.label, value: cd.fmt(v), line: parts.join("。") + "。", sub: subs.join("。") + (subs.length ? "。" : ""), src: cd.src, p: p };
+          var tcls = "";
+          if (dspec && dspec.good !== "none") {
+            if (naV != null && v !== naV) tcls = ((dspec.good === "high") === (v > naV)) ? "good" : "bad";
+            else if (p != null && p !== 50) tcls = ((dspec.good === "high") === (p > 50)) ? "good" : "bad";
+          }
+          return { id: id, label: cd.label, value: cd.fmt(v), line: parts.join("。") + "。", sub: subs.join("。") + (subs.length ? "。" : ""), src: cd.src, p: p, tcls: tcls };
         }
         function pickPfThemeFact(pref, ids) {
           var best = null;
@@ -12859,11 +13099,11 @@
             pfSrcArr = ov.srcs.slice();
             var tilesBox = el("ux-pf-tiles");
             tilesBox.innerHTML = THEME_ORDER.map(function (id) {
-              if (id === "shop") return '<div class="ux-tile off" id="ux-pf-shop-tile"><span class="tl">買い物</span><span class="tx">集計しています…</span></div>';
+              if (id === "shop") return '<div class="ux-tile off" id="ux-pf-shop-tile"><span class="tl">買い物</span><span class="tviz tviz-none" aria-hidden="true"></span><span class="tx">集計しています…</span></div>';
               var f = pickPfThemeFact(pref, PF_THEMES[id]);
               if (!f) return tileOffHtml(THEMES[id].label, "この分野のデータは、この県にはありませんでした。");
               if (f.src && pfSrcArr.indexOf(f.src) < 0) pfSrcArr.push(f.src);
-              return tileHtml(THEMES[id].label, f.value, f.line, id);
+              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, tcls: f.tcls });
             }).join("");
             el("ux-pf-src").textContent = pfSrcArr.length ? "出典: " + pfSrcArr.join(" / ") : "";
             tilesBox.querySelectorAll("[data-goto]").forEach(function (t) {
@@ -12873,7 +13113,7 @@
               if (typeof pfCurrent === "undefined" || pfCurrent !== pref) return;
               var tile = el("ux-pf-shop-tile");
               if (!tile) return;
-              if (!f) { tile.innerHTML = '<span class="tl">買い物</span><span class="tx">この分野のデータは、この県にはありませんでした。</span>'; return; }
+              if (!f) { tile.innerHTML = '<span class="tl">買い物</span><span class="tviz tviz-none" aria-hidden="true"></span><span class="tx">この分野のデータは、この県にはありませんでした。</span>'; return; }
               var nb = document.createElement("div");
               nb.innerHTML = tileHtml("買い物", f.value, f.line, "shop");
               var btn = nb.firstChild;
@@ -13002,7 +13242,15 @@
         .dt-tabbar { display: none !important; }
         #dt-body .dt-tabpanel, #dt-body .dt-tabpanel[hidden] { display: block !important; }
       }
-    </style>
+          /* 詳細の出力バーを上部バーへ移設し常時表示（fix_patch） */
+      .dt-topbar .outbar { margin: 0; padding-top: 0.45rem; justify-content: flex-end; }
+      .dt-topbar .outbar .btn { white-space: nowrap; }
+      @media (max-width: 640px) {
+        .dt-topbar .outbar-label { display: none; }
+        .dt-topbar .outbar .btn { font-size: 0.82rem; padding: 0.34rem 0.55rem; }
+      }
+      @media print { .dt-topbar .outbar { display: none !important; } }
+</style>
     <script>
       // ================= 自治体詳細のタブ化（tab_patch） =================
       (function () {
@@ -13067,7 +13315,7 @@
           if (h.indexOf("時間帯別の足") >= 0) return "map";
           if (s.indexOf("主要な数値をテキストでコピー") >= 0) return "overview";
           if (s.indexOf("追加の指標") >= 0) return "life";
-          if (s.indexOf("塗り分け") >= 0 || s.indexOf("凡例と地図の注意") >= 0) return "map";
+          if (s.indexOf("塗り分け") >= 0 || s.indexOf("地図の注意") >= 0) return "map";
           if (n.classList.contains("notebox")) return "map";
           if (n.classList.contains("grid2")) return "map";
           if (zone === "map") return "map";
@@ -13544,5 +13792,38 @@
         else boot();
       })();
     </script>
+    <script>
+      // ============ 詳細の出力バーを上部バーへ移設（fix_patch_20261203） ============
+      // 一言パネル直下の出力バーは余白ゼロで隣接し「被って」見えたため、
+      // sticky な上部バー（.dt-topbar）内へ移して常時表示にする。
+      // ノードを移動するだけなので、ボタンID・イベントはそのまま生きる。
+      (function () {
+        "use strict";
+        function relocate() {
+          var view = document.getElementById("view-detail");
+          if (!view) return;
+          var top = view.querySelector(".dt-topbar");
+          if (!top) return;
+          // 詳細が再描画されるたびに新しい出力バーが作られるため、
+          // 上部バー側に残った古いバーは捨て、最新のものだけを移す
+          // （移した先のバーは再描画で消えないので、放置すると積み重なる）。
+          var fresh = null;
+          var bars = view.querySelectorAll(".outbar");
+          for (var i = 0; i < bars.length; i++) {
+            if (bars[i].parentElement !== top && bars[i].querySelector("#dtr-report-btn")) fresh = bars[i];
+          }
+          if (!fresh) return;
+          var olds = top.querySelectorAll(".outbar");
+          for (var j = 0; j < olds.length; j++) olds[j].remove();
+          top.appendChild(fresh);
+        }
+        var view0 = document.getElementById("view-detail");
+        if (view0 && typeof MutationObserver !== "undefined") {
+          new MutationObserver(function () { relocate(); }).observe(view0, { childList: true, subtree: true });
+        }
+        relocate();
+      })();
+    </script>
+    <!-- fix_patch_20261203 -->
 </body>
 </html>
