@@ -13,7 +13,7 @@
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #f4f6fb;
+        --bg: #f2f5fa;
         --surface: #ffffff;
         --text: #1a1d21;
         --dim: #4c5563;
@@ -24,9 +24,9 @@
         --radius: 12px;
         --note-bg: #fdf3e7;
         --note-text: #7c4a12;
-        --info-bg: #e7ebfc;
+        --info-bg: #e3ebfa;
         --info-text: #001078;
-        --sel-bg: #e2e8fa;
+        --sel-bg: #d9e6f8;
         --success: #1e6b3c;
         --danger: #b3261e;
       }
@@ -182,6 +182,30 @@
       dl.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 0.75rem; margin: 0.75rem 0 0; }
       dl.stats dt { font-size: 0.875rem; color: var(--dim); }
       dl.stats dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+      .bd-graphs { margin-top: 0.25rem; }
+      .bd-cap { font-size: 0.875rem; font-weight: 600; color: var(--dim); margin: 0.75rem 0 0.25rem; }
+      .bd-slope { width: 100%; height: auto; display: block; }
+      .bd-val { font-size: 12.5px; font-weight: 600; fill: var(--text); }
+      .bd-year { font-size: 11px; fill: var(--dim); }
+      .bd-rate { font-size: 11px; font-weight: 600; fill: var(--dim); }
+      .bd-band { display: flex; height: 1.625rem; border-radius: 6px; overflow: hidden; border: 1px solid var(--frame); }
+      .bd-seg { height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .bd-seg-kids { background: #2456e6; }
+      .bd-seg-work { background: #b9cdf5; }
+      .bd-seg-eld { background: #f0a35e; }
+      .bd-in { font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+      .bd-in-kids { color: #ffffff; }
+      .bd-in-work { color: #1a1d21; }
+      .bd-in-eld { color: #572f08; }
+      .bd-natrow { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.375rem; }
+      .bd-natlab { font-size: 0.8125rem; color: var(--dim); flex: 0 0 auto; }
+      .bd-band-nat { flex: 1; height: 0.875rem; opacity: 0.55; border: none; }
+      .bd-legend { font-size: 0.875rem; margin: 0.375rem 0 0; line-height: 1.7; }
+      .bd-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin: 0 0.3rem 0 0.6rem; vertical-align: -0.05rem; }
+      .bd-dot:first-child { margin-left: 0; }
+      .diag-sum-list { margin: 0.25rem 0 0; padding-left: 1.1rem; }
+      .diag-sum-list li { margin: 0.35rem 0; }
+      .diag-sum-list .sevb { margin-left: 0.5rem; }
       dl.kv { margin: 0.5rem 0 0; }
       dl.kv > div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0; }
       dl.kv > div + div { border-top: 1px solid var(--border); }
@@ -495,10 +519,37 @@
       <section id="view-overview">
         <h1 class="title app-band"><span class="app-icon-frame"><img class="app-icon" src="icons/header-icon.webp" alt="" width="56" height="56" /></span>くらしにゃっぷ PRO</h1>
 
+                <section class="panel" id="ux-town" style="margin-top: 0.75rem">
+          <h3 style="font-size: 1rem; margin: 0 0 0.5rem">まず、見たい町を選んでください</h3>
+          <div id="ux-last" hidden style="margin-bottom: 0.75rem"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end">
+            <label style="flex: 1 1 10rem"><span class="flabel">都道府県</span>
+              <select id="ux-pref" class="textin" style="margin-top: 0.35rem"><option value="">読み込み中…</option></select></label>
+            <label style="flex: 1 1 10rem"><span class="flabel">市区町村</span>
+              <select id="ux-muni" class="textin" style="margin-top: 0.35rem" disabled><option value="">市区町村を選ぶ</option></select></label>
+            <button type="button" class="btn primary" id="ux-go" disabled style="width: auto">この町の詳細を見る</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; margin-top: 0.75rem">
+            <label style="flex: 0 1 14rem"><span class="flabel">郵便番号から探す</span>
+              <input id="ux-postal" class="textin" style="margin-top: 0.35rem" inputmode="numeric" autocomplete="off" placeholder="例: 100-0001" /></label>
+            <button type="button" class="btn" id="ux-postal-btn" style="width: auto">探す</button>
+            <span class="note" id="ux-postal-msg" role="status"></span>
+          </div>
+          <p class="note" style="margin-top: 0.5rem">町を選ぶと、その町の詳細が直接開きます。地名や施設名で探したいときは、下の検索欄も使えます。</p>
+        </section>
+
         <div class="lens-tiles" role="group" aria-label="見る対象を選ぶ" id="lens-tiles">
           <button type="button" class="lens-tile" data-lens="all" aria-pressed="true"><span class="lt-name">全体</span><span class="lt-sub">すべての自治体</span><span class="lt-sel">選択中</span></button>
           <button type="button" class="lens-tile" data-lens="kids" aria-pressed="false"><span class="lt-name">子どもの課題</span><span class="lt-sub">子ども・子育て</span><span class="lt-sel">選択中</span></button>
           <button type="button" class="lens-tile" data-lens="elderly" aria-pressed="false"><span class="lt-name">高齢者の課題</span><span class="lt-sub">高齢者・介護</span><span class="lt-sel">選択中</span></button>
+        </div>
+
+        <div class="preset-row" style="margin-top: 0.75rem">
+          <span class="flabel">目的別の表示</span>
+          <div class="chips" style="margin-top: 0.375rem">
+            <button type="button" class="chip" id="hz-preset-btn" aria-pressed="false">防災・避難（ハザード＋避難所）</button>
+          </div>
+          <p class="note" id="hz-preset-note" style="font-size:0.875rem" hidden></p>
         </div>
 
         <section style="margin-top: 0.75rem">
@@ -610,6 +661,22 @@
           </div>
         </div>
         <h2 class="title" id="dt-name">—</h2>
+                <div class="outbar" id="ux-sharebar" style="margin-top: 0.5rem">
+          <span class="outbar-label">一言カード</span>
+          <label class="note" for="ux-card-theme" style="font-size: 0.875rem">テーマ</label>
+          <select id="ux-card-theme" class="textin" style="width: auto; margin: 0">
+            <option value="all">全体</option>
+            <option value="kids">子育て</option>
+            <option value="elderly">高齢者・介護</option>
+            <option value="shop">買い物</option>
+            <option value="move">移動・交通</option>
+            <option value="safe">安全・防災</option>
+            <option value="pop">人口・これから</option>
+          </select>
+          <button type="button" class="btn" id="ux-card-btn">カード画像を作る</button>
+          <span class="note" id="ux-card-msg" role="status"></span>
+        </div>
+        <div id="ux-card-result" hidden style="margin-top: 0.5rem"></div>
         <div id="dt-body"></div>
       </section>
 
@@ -1189,6 +1256,8 @@
         const cshelf = q("card-shelf"); if (cshelf) cshelf.innerHTML = "";
         const crbody = q("cr-body"); if (crbody) crbody.innerHTML = "";
         root.querySelectorAll("#lens-tiles .lens-tile").forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-lens") === "all" ? "true" : "false"));
+        const hzb = q("hz-preset-btn"); if (hzb) hzb.setAttribute("aria-pressed", "false");
+        const hzn = q("hz-preset-note"); if (hzn) { hzn.setAttribute("hidden", ""); hzn.textContent = ""; }
         for (const id of ["ov-metrics", "ov-legend", "ov-status", "ov-metric-note", "search-candidates", "dt-search-candidates", "selected-panel", "ranking", "ranking-more", "pref-filter", "ov-map", "dt-body", "dt-legend", "dt-crumbs", "pf-crumbs", "pf-body", "sel-bar-name", "sel-bar-meta", "cond-presets", "cond-env", "cond-fam", "cond-req", "cond-active", "cond-results", "ud-list", "ud-ledger-list", "ud-preview", "ud-mapping", "ud-ovtogs"]) {
           const el = q(id); if (el) el.innerHTML = "";
         }
@@ -1233,7 +1302,7 @@
       }
       const VERMILLION = ["#fbe9df", "#f6c39d", "#ee9260", "#dd5f31", "#b53418", "#7e2110"];
       // 候補スコア専用: キーカラー #0017c1 系の単一色相グラデーション（薄い青→濃い青、5段階）
-      const SCORE_BLUE = ["#e8f1fe", "#c5d7fb", "#7096f8", "#3460fb", "#0017c1"];
+      const SCORE_BLUE = ["#e8f1fe", "#b9cdf5", "#4a73e0", "#2456e6", "#0017c1"];
       const SNOW_BLUE = ["#eef3f6", "#cfdde6", "#9fbccd", "#6f96b3", "#476f8c", "#2e4f68"];
       // 全国平均（表示専用の併記値）: 同梱データから算出した、自治体単位の単純平均。
       // 公開用スコア・診断・カードの計算と同梱データそのものには使わない。
@@ -2209,6 +2278,93 @@
       GLOSSARY.wbSubjective = { t: "実感データ（主観的な満足度）について", b: "出典: 内閣府「満足度・生活の質に関する調査」（2026年版報告書は令和8年7月公表）。総合的な生活満足度（0〜10点）の全国平均は、2024年調査5.86、2025年調査5.79、2026年調査5.86です。\n公表範囲: 報告書で公表されるのは全国値と地域ブロック別（東京圏・三大都市圏・地方圏）の値までで、都道府県別の数値表は公表されていません。都道府県別の値は調査の個票データから算出できますが、個票データは申請に基づく提供で、現在はファイル転送サービスの障害のため送付が停止されています。\nこのアプリでの扱い: 都道府県レベルの実感データは未収録（欠損）として扱い、全国平均だけを参考値として示します。都道府県や自治体に全国平均を当てはめることはしません。" };
       GLOSSARY.tourismStay = GLOSSARY.tourismPoi;
       GLOSSARY.tourismVisit = GLOSSARY.tourismPoi;
+      // 一言要約（ux_patch・案E）: 専門用語を日常語で言い換えた一言を、説明の先頭に出す
+      const UX_GLOSS_S = {
+        mesh: "日本を約500m四方に区切った区画で、統計のいちばん小さい単位",
+        meshAssign: "境界をまたぐ区画は、中心がある自治体のものとして数えるルール",
+        gtfs: "バスの時刻表と停留所を表す、世界共通のデータの形式",
+        gtfsRt: "バスの今の位置や遅れを、リアルタイムで伝えるデータ",
+        gtfsBus: "時刻表データから実際に数えた、その停留所の便数と最終便",
+        secret: "人数が少ない地域で、誰のことか分からないよう値を伏せること",
+        merged: "小さな区画の値を、近くの区画に合わせて一緒に公表したもの",
+        percentile: "全国の自治体を並べたとき、上から何%の位置かを示す物差し",
+        haversine: "地球の丸みを考えて、2つの場所の直線距離を出す計算",
+        blank: "バス停と駅のどちらからも遠く、バスや電車が使いにくい地域",
+        blankShare: "町の区画のうち、バス停・駅から遠い区画の割合",
+        prefAvg: "県全体の数字を合計して割り直した、その県の平均",
+        blankKids: "バス停・駅から遠い地域に住む、5〜14歳の子どもの数",
+        coverage: "その町や指標について、データがどれだけ揃っているかの割合",
+        score: "調べに行く優先順位の目安にする、アプリ独自の90点満点の点数",
+        kids014: "0〜14歳の子どもの人数",
+        a04: "0〜4歳の子どもの人数（未就学児のおおよその数）",
+        schoolAge: "小・中学校に通う年齢（5〜14歳）の子どもの人数の目安",
+        pop2020: "2020年の実際の人口（国勢調査に基づく実績）",
+        pop2025: "2025年の人口の推計（実績ではなく見込みの数）",
+        elderlyRate: "住んでいる人のうち、65歳以上の人の割合",
+        hh6rate: "小学校に入る前の子がいる家庭の割合",
+        hh: "国勢調査で数えた、一般世帯の数",
+        nursMuni: "幼稚園や保育園などに通っている未就学児の数",
+        nonemprate: "働いている人がいない世帯の割合",
+        femrate: "女性のうち、働いている人の割合",
+        rentrate: "借家に住んでいる世帯の割合",
+        farnur: "保育所等まで1km以上離れた所に住む、0〜4歳の子の割合",
+        nurseryDist: "いちばん近くの保育所や児童館までの直線距離",
+        peddist: "町の中からいちばん近くの小児科までの距離の平均",
+        peddistMesh: "その区画からいちばん近くの小児科までの直線距離",
+        accyoung: "24歳以下の歩行者・自転車の交通事故の件数（3年分）",
+        spRate: "母子・父子世帯が、全体の世帯に占める割合",
+        enrollRate: "未就学児のうち、幼稚園や保育園などに通っている子の割合",
+        kidsChange: "子どもの数が2025年から2050年でどれだけ増減するかの見込み",
+        fillRate: "保育所等の定員に対して、実際に利用している子の割合",
+        waiting: "保育所等に申し込んでも、まだ入れていない子の数",
+        after17: "夕方5時以降に出るバスの本数（迎えの足の目安）",
+        slope: "その土地の坂の急さの目安（1km区画の最大の傾斜）",
+        schoolFar: "最寄りの学校まで2km以上ある所に住む、5〜14歳の子の割合",
+        nearestStop: "その区画からいちばん近くのバス停や駅までの直線距離",
+        modalShare: "通勤・通学で、車や電車など何を使うかの割合",
+        jukuOffices: "その町にある学習塾の事業所の数",
+        studentsTrend: "小・中学校の児童生徒数が、年ごとにどう変わってきたか",
+        kaso: "人口減少などにより、国が「過疎地域」として支援する指定",
+        did: "人口が密集している地区（市街地）の広がりと人口",
+        hoikuCap: "保育の定員に対して、実際に利用している子の割合（2024年度）",
+        kaigo: "65歳以上で、介護や支援が必要と認定された人の割合",
+        jinryu: "その町に昼と夜でどれだけ人が滞在しているか（2019年）",
+        jinryuMesh: "約1km四方の区画ごとに、昼と夜の人の滞在の多さ（2019年）",
+        gtfsTime: "バスの本数を、朝・昼・夕方などの時間帯ごとに数えたもの",
+        trafficCensus: "その町の道路を、平日にどれだけの車が通るか",
+        ipssAge: "社人研による、2035年・2050年の人口と高齢化率の推計",
+        landuse: "その区画の土地が、田畑・森林・宅地など何に使われているかの割合",
+        hazard: "洪水や土砂などで浸水・被災が想定される区画かどうか",
+        tsunami: "津波が来たときに、水に浸かると想定される区域と深さ",
+        stormSurge: "台風などの高潮で、水に浸かると想定される区域と深さ",
+        inlandFlood: "大雨で排水が追いつかず、水があふれると想定される区域と深さ",
+        floodRank: "浸水の深さを9段階で表した、災害共通の物差し",
+        shelterCare: "高齢者や障害のある人などを受け入れると明示された避難所",
+        schoolDistrict: "その区画が属する小学校区・中学校区",
+        osmShop: "地図データ（OpenStreetMap）に登録された店舗の数",
+        tourismPoi: "宿泊施設や観光スポットなどの地点の数（OpenStreetMap）",
+        tourismHotel: "その町にある旅館・ホテルの事業所の数",
+        tourismShare: "その町の産業のうち、宿泊・飲食が占める割合",
+        shelterFac: "災害のときに避難する場所として指定された施設",
+        medicalFac: "病院や診療所の場所と、診療科目・病床数",
+        welfareFac: "保育所や児童館などの福祉施設の場所",
+        fuelFac: "ガソリンスタンドの場所（2016年時点のデータ）",
+        lens: "入口で選ぶ「何の課題を見るか」の切り替え",
+        kadaiCard: "課題ごとに、当てはまる町を順位で探せる表示の単位",
+        cardStrength: "その課題にどれだけ当てはまるかを、対象の町の中の位置で表したもの",
+        cardTargetNum: "その課題に当てはまる地域に住む、対象年齢の人の数",
+        cardReason: "その町で、課題の計算にいちばん効いている条件を1行で示したもの",
+        cardYear: "課題の順位を、今・2035年・2050年で切り替えて見る機能",
+        cardLimitE: "カードEは、バス時刻表がある町だけが対象になるという注意",
+        cardLimitK6: "カードK6は、避難所の地点が登録された町だけが対象になるという注意",
+        cardLimitK4: "カードK4は、要介護認定率を割り当てられた町だけが対象になるという注意",
+        railway: "地図に重ねて表示する、鉄道路線の線",
+        busroute: "地図に重ねて表示する、バス路線の経路の線",
+        wbOverall: "収録データだけから作った、その町の暮らし向きを表す独自の物差し",
+        wbGap: "統計で見る「実態」と、住民が感じる「実感」のずれを見る考え方",
+        wbSubjective: "住民の満足度（実感）は都道府県別の公表値がない、という扱いの説明",
+      };
+      for (const k in UX_GLOSS_S) { if (GLOSSARY[k]) GLOSSARY[k].s = UX_GLOSS_S[k]; }
       // ラベル文字列から説明キーを引く（統計表・メッシュ詳細・診断の見出しで共用）
       function infoKeyForLabel(label) {
         const s = String(label);
@@ -2305,7 +2461,7 @@
         infoState.key = key; infoState.anchor = anchor; infoState.pinned = !!pinned;
         if (infoState.timer) { clearTimeout(infoState.timer); infoState.timer = null; }
         $("info-pop-title").textContent = g.t;
-        $("info-pop-body").innerHTML = esc(g.b).replace(/\n/g, "<br>");
+        $("info-pop-body").innerHTML = (g.s ? '<span style="display:block;margin-bottom:0.45rem;padding:0.45rem 0.6rem;background:var(--info-bg, #e7ebfc);border-left:4px solid #0017c1;font-weight:600">一言で言うと: ' + esc(g.s) + "</span>" : "") + esc(g.b).replace(/\n/g, "<br>");
         anchor.setAttribute("aria-expanded", "true");
         pop.hidden = false;
         placeInfoPop();
@@ -4200,6 +4356,171 @@
         const ik = infoKeyForLabel(label);
         return `<div><dt>${esc(label)}${ik ? infoBtn(ik, label) : ""}</dt><dd>${esc(value)}${avg ? `<br /><span class="avgnote">全国平均 ${esc(avg)}</span>` : ""}${extra || ""}</dd></div>`;
       }
+      // ---------------- 基本データのグラフ（UI改善: 人口スロープ＋年齢構成帯＋遷移） ----------------
+      let bdAnim = null;
+      function bdRate(a, b) { return a > 0 && b != null ? ((b - a) / a) * 100 : null; }
+      function bdRateTxt(a, b) { const r = bdRate(a, b); return r == null ? "" : `${r > 0 ? "+" : ""}${r.toFixed(1)}%`; }
+      function basicGraphsHtml(d, t) {
+        if (!t || !(t.pop2025 > 0) || t.elderlyRate == null) return "";
+        const rec = issRec(d.code);
+        const p50 = rec && rec.popChange != null ? Math.round(t.pop2025 * (1 + rec.popChange / 100)) : null;
+        const kids = Math.round((t.kids014 / t.pop2025) * 1000) / 10;
+        const eld = Math.round(t.elderlyRate * 10) / 10;
+        const work = Math.round((100 - kids - eld) * 10) / 10;
+        const eldCnt = Math.round(t.pop2025 * t.elderlyRate / 100);
+        const workCnt = Math.max(0, t.pop2025 - t.kids014 - eldCnt);
+        const nat = CMP_PEER.nat;
+        const natWork = Math.round((100 - nat.young - nat.elderly) * 10) / 10;
+        const vals = { p20: t.pop2020, p25: t.pop2025, p50, kids, work, eld };
+        const pts = p50 != null ? [t.pop2020, t.pop2025, p50] : [t.pop2020, t.pop2025];
+        const mn = Math.min(...pts), mx = Math.max(...pts);
+        const pad = Math.max((mx - mn) * 0.18, mx * 0.02, 1);
+        const scale = { min: mn - pad, max: mx + pad };
+        const yOf = (v) => 98 - ((v - scale.min) / (scale.max - scale.min)) * 74;
+        const y20 = yOf(t.pop2020), y25 = yOf(t.pop2025), y50 = p50 != null ? yOf(p50) : null;
+        const seg = (cls, v, plain) => `<div class="bd-seg bd-seg-${cls}" style="width:${v}%">${plain ? "" : `<span class="bd-in bd-in-${cls}"${v < 14 ? " hidden" : ""}>${v.toFixed(1)}%</span>`}</div>`;
+        return `<div class="bd-graphs" data-bdg='${JSON.stringify(vals)}' data-bdscale='${JSON.stringify(scale)}'>
+          <p class="bd-cap">人口の動き</p>
+          <svg class="bd-slope" viewBox="0 0 340 128" role="img" aria-label="人口の動き: 2020年${fmtInt(t.pop2020)}人、2025年${fmtInt(t.pop2025)}人${p50 != null ? `、2050年${fmtInt(p50)}人（推計）` : ""}">
+            <line class="bd-line-1" x1="48" y1="${y20}" x2="170" y2="${y25}" stroke="var(--accent)" stroke-width="2.5" />
+            ${p50 != null ? `<line class="bd-line-2" x1="170" y1="${y25}" x2="292" y2="${y50}" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.55" />` : ""}
+            <circle class="bd-pt-20" cx="48" cy="${y20}" r="4.5" fill="var(--accent)" />
+            <circle class="bd-pt-25" cx="170" cy="${y25}" r="4.5" fill="var(--accent)" />
+            ${p50 != null ? `<circle class="bd-pt-50" cx="292" cy="${y50}" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5" />` : ""}
+            <text class="bd-val bd-lb-20" x="48" y="${y20 - 9}" text-anchor="start">${fmtInt(t.pop2020)}人</text>
+            <text class="bd-val bd-lb-25" x="170" y="${y25 - 9}" text-anchor="middle">${fmtInt(t.pop2025)}人</text>
+            ${p50 != null ? `<text class="bd-val bd-lb-50" x="292" y="${y50 - 9}" text-anchor="end">${fmtInt(p50)}人</text>` : ""}
+            <text class="bd-rate bd-rt-1" x="109" y="${(y20 + y25) / 2 - 7}" text-anchor="middle">${bdRateTxt(t.pop2020, t.pop2025)}</text>
+            ${p50 != null ? `<text class="bd-rate bd-rt-2" x="231" y="${(y25 + y50) / 2 - 7}" text-anchor="middle">${bdRateTxt(t.pop2025, p50)}</text>` : ""}
+            <text class="bd-year" x="48" y="118" text-anchor="middle">2020年（実績）</text>
+            <text class="bd-year" x="170" y="118" text-anchor="middle">2025年（推計）</text>
+            ${p50 != null ? `<text class="bd-year" x="292" y="118" text-anchor="middle">2050年（推計）</text>` : ""}
+          </svg>
+          <p class="bd-cap">年齢の構成（2025年推計）</p>
+          <div class="bd-band" role="img" aria-label="年齢の構成: 子ども${kids.toFixed(1)}%、働く世代${work.toFixed(1)}%、高齢者${eld.toFixed(1)}%">
+            ${seg("kids", kids)}${seg("work", work)}${seg("eld", eld)}
+          </div>
+          <div class="bd-natrow"><span class="bd-natlab">全国平均</span><div class="bd-band bd-band-nat" aria-hidden="true">${seg("kids", nat.young, 1)}${seg("work", natWork, 1)}${seg("eld", nat.elderly, 1)}</div></div>
+          <p class="bd-legend"><span class="bd-dot" style="background:#2456e6"></span>子ども（0〜14歳） ${kids.toFixed(1)}%・${fmtInt(t.kids014)}人<span class="bd-dot" style="background:#b9cdf5"></span>働く世代（15〜64歳） ${work.toFixed(1)}%・約${fmtInt(workCnt)}人<span class="bd-dot" style="background:#f0a35e"></span>高齢者（65歳以上） ${eld.toFixed(1)}%・約${fmtInt(eldCnt)}人</p>
+          <p class="bd-legend" style="color:var(--dim)">全国平均: 子ども ${nat.young.toFixed(1)}% ・ 働く世代 ${natWork.toFixed(1)}% ・ 高齢者 ${nat.elderly.toFixed(1)}%${prefAvgNote(d.code, "elderly")}</p>
+        </div>`;
+      }
+      function applyBdState(box, s) {
+        const scale = JSON.parse(box.getAttribute("data-bdscale"));
+        const yOf = (v) => 98 - ((v - scale.min) / (scale.max - scale.min)) * 74;
+        const set = (sel, attrs, txt) => { const el = box.querySelector(sel); if (!el) return; for (const k in attrs) el.setAttribute(k, attrs[k]); if (txt != null) el.textContent = txt; };
+        const y20 = yOf(s.p20), y25 = yOf(s.p25);
+        set(".bd-pt-20", { cy: y20 }); set(".bd-pt-25", { cy: y25 });
+        set(".bd-line-1", { y1: y20, y2: y25 });
+        set(".bd-lb-20", { y: y20 - 9 }, `${fmtInt(Math.round(s.p20))}人`);
+        set(".bd-lb-25", { y: y25 - 9 }, `${fmtInt(Math.round(s.p25))}人`);
+        set(".bd-rt-1", { y: (y20 + y25) / 2 - 7 }, bdRateTxt(s.p20, s.p25));
+        if (s.p50 != null) {
+          const y50 = yOf(s.p50);
+          set(".bd-pt-50", { cy: y50 });
+          set(".bd-line-2", { y1: y25, y2: y50 });
+          set(".bd-lb-50", { y: y50 - 9 }, `${fmtInt(Math.round(s.p50))}人`);
+          set(".bd-rt-2", { y: (y25 + y50) / 2 - 7 }, bdRateTxt(s.p25, s.p50));
+        }
+        const segSet = (cls, v) => {
+          const segEl = box.querySelector(".bd-band:not(.bd-band-nat) .bd-seg-" + cls);
+          if (!segEl) return;
+          segEl.style.width = v + "%";
+          const inn = segEl.querySelector(".bd-in");
+          if (inn) { inn.textContent = v.toFixed(1) + "%"; inn.hidden = v < 14; }
+        };
+        segSet("kids", s.kids); segSet("work", s.work); segSet("eld", s.eld);
+      }
+      function lerpBd(a, b, k) {
+        const L = (x, y) => x + (y - x) * k;
+        return { p20: L(a.p20, b.p20), p25: L(a.p25, b.p25),
+                 p50: b.p50 == null ? null : L(a.p50 != null ? a.p50 : b.p25, b.p50),
+                 kids: L(a.kids, b.kids), work: L(a.work, b.work), eld: L(a.eld, b.eld) };
+      }
+      function initBasicGraphs() {
+        const box = document.querySelector("#dt-body .bd-graphs");
+        if (!box) return;
+        const to = JSON.parse(box.getAttribute("data-bdg"));
+        if (RM_COUNT || !window.requestAnimationFrame) { applyBdState(box, to); window.__bdPrevVals = to; bdAnim = null; return; }
+        const now = performance.now();
+        if (bdAnim && JSON.stringify(bdAnim.to) === JSON.stringify(to) && now - bdAnim.t0 < bdAnim.dur) {
+          // 再描画でDOMが差し替わっただけのときは、同じ遷移を新しいDOMで続ける
+        } else {
+          const prev = window.__bdPrevVals;
+          const from = prev ? { ...prev } : { p20: to.p25, p25: to.p25, p50: to.p50, kids: 0, work: 100, eld: 0 };
+          if (to.p50 != null && from.p50 == null) from.p50 = to.p25;
+          if (JSON.stringify(from) === JSON.stringify(to)) { applyBdState(box, to); window.__bdPrevVals = to; return; }
+          bdAnim = { from, to, t0: now, dur: 480 };
+          window.__bdPrevVals = to;
+        }
+        if (bdAnim.raf) cancelAnimationFrame(bdAnim.raf);
+        const step = () => {
+          if (!bdAnim) return;
+          if (!document.body.contains(box)) { bdAnim = null; return; }
+          const k = Math.min(1, (performance.now() - bdAnim.t0) / bdAnim.dur);
+          const e = 1 - Math.pow(1 - k, 3);
+          applyBdState(box, lerpBd(bdAnim.from, bdAnim.to, e));
+          if (k < 1) bdAnim.raf = requestAnimationFrame(step);
+          else { applyBdState(box, bdAnim.to); bdAnim = null; }
+        };
+        step();
+      }
+      // ---------------- 診断の要約（UI改善: 上位2件を折りたたみの外に常時表示） ----------------
+      function syncDiagSummary() {
+        const sum = $("dt-diag-sum");
+        const diag = $("dt-diag");
+        if (!sum || !diag) return;
+        const issues = diag.querySelectorAll(".diag-issue");
+        if (issues.length) {
+          const items = [];
+          issues.forEach((node, i) => {
+            if (i >= 2) return;
+            const strong = node.querySelector(".diag-head strong");
+            const sev = node.querySelector(".sevb");
+            let vol = "";
+            node.querySelectorAll(".diag-views > div").forEach((dv) => {
+              const dtEl = dv.querySelector("dt");
+              if (dtEl && dtEl.textContent === "ボリューム") { const dd = dv.querySelector("dd"); if (dd) vol = dd.textContent; }
+            });
+            items.push(`<li><strong>${esc(strong ? strong.textContent : "")}</strong>${sev ? `<span class="${sev.className}">${esc(sev.textContent)}</span>` : ""}${vol ? `<br /><span style="font-size:0.875rem">${esc(vol)}</span>` : ""}</li>`);
+          });
+          sum.innerHTML = `<ul class="diag-sum-list">${items.join("")}</ul>`;
+          return;
+        }
+        let fut = "";
+        diag.querySelectorAll(".diag-views > div").forEach((dv) => {
+          const dtEl = dv.querySelector("dt");
+          if (dtEl && dtEl.textContent === "将来リスク") { const dd = dv.querySelector("dd"); if (dd) fut = dd.textContent; }
+        });
+        sum.innerHTML = fut
+          ? `<p style="margin:0.25rem 0 0">目立つ条件の組み合わせは見つかりませんでした。</p><p style="margin:0.25rem 0 0; font-size:0.875rem">将来リスク: ${esc(fut.length > 110 ? fut.slice(0, 110) + "…" : fut)}</p>`
+          : `<p style="margin:0.25rem 0 0">目立つ条件の組み合わせは見つかりませんでした。詳しくは下のパネルと「目立つ指標」をご覧ください。</p>`;
+      }
+      // ---------------- 防災・避難プリセット（UI改善: 入口のプリセット行） ----------------
+      function setHazardPreset(on) {
+        window.__hazardPreset = !!on;
+        const btn = $("hz-preset-btn");
+        if (btn) btn.setAttribute("aria-pressed", String(!!on));
+        const note = $("hz-preset-note");
+        const hz = document.getElementById("gsi-hz");
+        if (on) {
+          if (hz && !hz.value) { hz.value = "flood2"; window.__hzTileByPreset = true; hz.dispatchEvent(new Event("change")); }
+          if (note) {
+            note.textContent = hz
+              ? "防災・避難の表示中です。地図に洪水のハザード（想定最大規模）を重ねています。自治体を開くと、避難所・避難場所と、要配慮者の受入を明示した避難所も地図に出ます。もう一度押すと解除します。"
+              : "防災・避難の表示中です。自治体を開くと、避難所・避難場所と、要配慮者の受入を明示した避難所が地図に出ます（ハザードの重ね表示はWeb版のみ）。もう一度押すと解除します。";
+            note.hidden = false;
+          }
+          const mv = $("ov-map");
+          if (mv) mv.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          if (hz && window.__hzTileByPreset) { hz.value = ""; hz.dispatchEvent(new Event("change")); }
+          window.__hzTileByPreset = false;
+          if (note) note.hidden = true;
+        }
+      }
+      { const hb = $("hz-preset-btn"); if (hb) hb.addEventListener("click", () => setHazardPreset(!window.__hazardPreset)); }
+
       function syncSelBar() {
         const bar = $("sel-bar");
         if (!bar) return;
@@ -5195,6 +5516,7 @@
         dtMetric = "blank";
         dtThreshold = 1000;
         dtShow = { schools: true, stations: true, stops: false, child: false, ped: false, hall: false, acc: false, roads: true, towns: true, shelter: false, sheltercare: false, medical: false, welfare: false, fuel: false, railway: true, busroute: false };
+        if (window.__hazardPreset) { dtShow.shelter = true; dtShow.sheltercare = true; }
         dtSelected = null;
         dtFacSel = null;
         dtLineSel = null;
@@ -5315,11 +5637,8 @@
           <section class="panel" style="margin-top:0.75rem">
             <h3>基本データ</h3>
             <p class="note">時点：人口・年齢は2020年実績と2025年推計（出典：国土数値情報「500mメッシュ別将来推計人口（令和6年版）」）</p>
+            ${basicGraphsHtml(d, t)}
             <dl class="stats">
-              ${statItem("人口（2020年実績）", `${fmtInt(t.pop2020)}人`)}
-              ${statItem("人口（2025年推計）", `${fmtInt(t.pop2025)}人`)}
-              ${statItem("子ども 0〜14歳（2025推計）", `${fmtInt(t.kids014)}人`)}
-              ${statItem("高齢化率（2025推計）", t.elderlyRate != null ? `${t.elderlyRate}%` : "データなし", t.elderlyRate != null ? avgPct1(NAT_AVG.elderlyRate) : null, prefAvgNote(d.code, "elderly"))}
               ${statItem(`空白メッシュ（${fmtInt(dtThreshold)}m）`, `${fmtInt(bs.meshes)}区画`)}
               ${statItem("学校（小・中）", `${t.elem + t.junior}校`)}
               ${statItem("駅", `${t.stations}駅`)}
@@ -5359,6 +5678,11 @@
           <summary>課題カードでの位置</summary>
           <div class="body"><div id="dt-cards"><p class="note" style="font-size:0.875rem">開くと、この自治体の課題カードでの位置を表示します。</p></div></div>
         </details>`;
+        html += `<section class="panel" id="dt-diag-sum-panel" style="margin-top:0.75rem">
+          <h3>想定される移動課題（要約）</h3>
+          <div id="dt-diag-sum"><p class="note" style="font-size:0.875rem"><span class="spin"></span>診断を計算しています…</p></div>
+          <p class="note" style="font-size:0.875rem">統計から導いた仮説です。全文（深刻度・ボリューム・潜在化・将来リスク・充足／解決のヒントの5つの視点）は、下の「想定される移動課題（自治体）」を開くと読めます。</p>
+        </section>`;
         html += `<details class="panel" id="dt-diag-panel" style="margin-top:0.75rem">
           <summary>想定される移動課題（自治体）</summary>
           <div class="body"><div id="dt-diag"></div><div id="dt-diag-card"></div></div>
@@ -5457,6 +5781,7 @@
         bindCopyButtons($("dt-body"));
         bindOutDetail();
         document.querySelectorAll("#dt-body .bigcard .val").forEach(countUpText);
+        initBasicGraphs();
         fillAddPanel();
         if (window.__rtGuide) window.__rtGuide(d);
         const dcp = $("dt-cards-panel");
@@ -7109,13 +7434,13 @@
       }
       function fillDiagnosis(code, el) {
         if (!el) return;
-        if (CALC && ISSUES) { el.innerHTML = diagnosisHtml(code); if (el.id === "sel-diag") syncSelTopIssue(code); return; }
+        if (CALC && ISSUES) { el.innerHTML = diagnosisHtml(code); if (el.id === "sel-diag") syncSelTopIssue(code); if (el.id === "dt-diag") syncDiagSummary(); return; }
         el.innerHTML = `<p class="note" style="font-size:0.875rem"><span class="spin"></span>診断を計算しています…</p>`;
         Promise.all([ensureCalc(), ensureIssues(), ensureExtra().catch(() => null)])
-          .then(() => { el.innerHTML = diagnosisHtml(code); if (el.id === "sel-diag") syncSelTopIssue(code); })
+          .then(() => { el.innerHTML = diagnosisHtml(code); if (el.id === "sel-diag") syncSelTopIssue(code); if (el.id === "dt-diag") syncDiagSummary(); })
           .catch(() => {
-            if (CALC) { try { el.innerHTML = diagnosisHtml(code); if (el.id === "sel-diag") syncSelTopIssue(code); return; } catch (e) { /* 失敗表示へ */ } }
-            el.innerHTML = `<p class="note" style="font-size:0.875rem">診断データの読み込みに失敗しました。</p>`;
+            if (CALC) { try { el.innerHTML = diagnosisHtml(code); if (el.id === "sel-diag") syncSelTopIssue(code); if (el.id === "dt-diag") syncDiagSummary(); return; } catch (e) { /* 失敗表示へ */ } }
+            el.innerHTML = `<p class="note" style="font-size:0.875rem">診断データの読み込みに失敗しました。</p>`; if (el.id === "dt-diag") { const s2 = $("dt-diag-sum"); if (s2) s2.innerHTML = el.innerHTML; }
           });
       }
       function meshDiagHtml(r) {
@@ -8371,7 +8696,8 @@
           "@keyframes poyoBreathe{0%,100%{transform:translateY(0) scale(1,1) rotate(0deg)}28%{transform:translateY(-.9px) scale(1.009,1.017) rotate(.3deg)}52%{transform:translateY(-.3px) scale(1.003,1.007) rotate(-.2deg)}76%{transform:translateY(-1.1px) scale(1.011,1.02) rotate(.16deg)}}",
           ".poyo-pose{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;opacity:0;transition:opacity .38s ease;pointer-events:none}",
           ".poyo-pose-front{opacity:1}",
-          ".poyo-pose-walk{height:94%;aspect-ratio:var(--poyo-walk-ar,1.15);background-repeat:no-repeat;background-size:600% 100%;background-position:0% 0}",
+          ".poyo-pose-walk{height:94%;aspect-ratio:var(--poyo-walk-ar,1.15)}",
+          ".poyo-walk-layer{position:absolute;inset:0;background-repeat:no-repeat;background-position:0% 0;opacity:0;transition-property:opacity;transition-timing-function:linear;pointer-events:none}",
           ".poyo-pose-lie{height:74%}",
           "#poyo-bubble{right:auto;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%)}",
           "#poyo-trail{position:fixed;inset:0;pointer-events:none;z-index:79;overflow:hidden}",
@@ -8380,16 +8706,20 @@
           "@keyframes poyoPawFade{0%{opacity:0}10%{opacity:.85}55%{opacity:.65}100%{opacity:0}}",
           ".poyo-paused .poyo-bob,.poyo-paused .poyo-breathe{animation-play-state:paused !important}",
           "body.printing-report #poyo-trail{display:none !important}",
-          "@media (prefers-reduced-motion: reduce){#poyo-cat .poyo-bob,.poyo-breathe{animation:none !important}.poyo-pose{transition:none}}"
+          "@media (prefers-reduced-motion: reduce){#poyo-cat .poyo-bob,.poyo-breathe{animation:none !important}.poyo-pose,.poyo-walk-layer{transition:none}}"
         ].join("\n");
 
         var INK = "#26221f", SW = 'fill="none" stroke="' + INK + '" stroke-linecap="round" stroke-linejoin="round"';
-        var POSE_SRC = {"front": "icons/cat-front.webp", "back": "icons/cat-back.webp", "groom": "icons/cat-groom.webp", "lie": "icons/cat-lie.webp", "walk": "icons/cat-walk.webp", "walkAR": "1.1500"};
+        var POSE_SRC = {"front": "icons/cat-front.webp", "back": "icons/cat-back.webp", "groom": "icons/cat-groom.webp", "lie": "icons/cat-lie.webp", "walk": "icons/cat-walk.webp", "walkAR": "1.1500", "walkFrames": 6};
         function poseImg(name) {
           return '<img class="poyo-pose poyo-pose-' + name + '" src="' + POSE_SRC[name] + '" alt="" draggable="false" />';
         }
         function poseWalk() {
-          return '<span class="poyo-pose poyo-pose-walk" style="--poyo-walk-ar:' + POSE_SRC.walkAR + ';background-image:url(' + POSE_SRC.walk + ')" aria-hidden="true"></span>';
+          var n = parseInt(POSE_SRC.walkFrames, 10) || 6;
+          var layer = 'background-image:url(' + POSE_SRC.walk + ');background-size:' + (n * 100) + '% 100%';
+          return '<span class="poyo-pose poyo-pose-walk" style="--poyo-walk-ar:' + POSE_SRC.walkAR + '" aria-hidden="true">' +
+            '<span class="poyo-walk-layer" style="' + layer + '"></span>' +
+            '<span class="poyo-walk-layer" style="' + layer + '"></span></span>';
         }
 
         var GUIDE = "・上のタイルで「全体／子どもの課題／高齢者の課題」を切り替える\n・検索で自治体名や郵便番号から探せる\n・「課題から探す」のカードを選ぶと、その課題が強い自治体のランキングが出る（逆引き）\n・ランキングの行や地図の自治体を押すと詳細へ行き来できる\n・言葉の横の「？」を押すと、用語の説明が出る";
@@ -8399,7 +8729,7 @@
         var ALIAS = { "スコア": "score", "高齢化率": "elderlyRate", "課題カード": "kadaiCard", "当てはまりの強さ": "cardStrength", "対象人数": "cardTargetNum", "レンズ": "lens", "充足度": "coverage", "待機児童": "waiting", "過疎": "kaso", "メッシュ": "mesh", "GTFS": "gtfs", "空白": "blank", "津波": "tsunami", "高潮": "stormSurge", "内水": "inlandFlood", "浸水深ランク": "floodRank", "要配慮者": "shelterCare", "ハザード": "hazard" };
 
         var root = null, stageEl = null, catBtn = null, flipEl = null, bobEl = null, panel = null, logEl = null, inputEl = null;
-        var bubbleEl = null, trailEl = null, walkEl = null;
+        var bubbleEl = null, trailEl = null, walkEl = null, walkLayers = null;
         var timer = null, greeted = false, shutTimer = null;
 
         function build() {
@@ -8435,6 +8765,7 @@
           flipEl = root.querySelector(".poyo-flip");
           bobEl = root.querySelector(".poyo-bob");
           walkEl = root.querySelector(".poyo-pose-walk");
+          walkLayers = walkEl ? walkEl.querySelectorAll(".poyo-walk-layer") : null;
           bubbleEl = root.querySelector("#poyo-bubble");
           if (stageEl && bubbleEl) stageEl.appendChild(bubbleEl);
           trailEl = document.getElementById("poyo-trail");
@@ -8444,6 +8775,7 @@
             document.body.appendChild(trailEl);
           }
           setPose("front");
+          measureRange();
           buildTime = Date.now();
           panel = root.querySelector("#poyo-panel");
           logEl = root.querySelector(".poyo-log");
@@ -8723,18 +9055,71 @@
         // 移動は requestAnimationFrame + translate3d のみ。歩行中だけループを回し、
         // 静止時は止める。ポーズ切替はクロスフェード、向き変更は後ろ姿をはさんでつなぐ。
         var PAW_SVG = '<svg viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><ellipse cx="20" cy="24" rx="9.5" ry="7.5"/><ellipse cx="7" cy="15" rx="3.7" ry="4.8" transform="rotate(-16 7 15)"/><ellipse cx="14" cy="9" rx="4" ry="5.2" transform="rotate(-5 14 9)"/><ellipse cx="22.5" cy="8" rx="4" ry="5.2" transform="rotate(4 22.5 8)"/><ellipse cx="30.5" cy="10.5" rx="3.8" ry="5" transform="rotate(14 30.5 10.5)"/></svg>';
-        var walk = { mode: "idle", x: 0, dir: -1, raf: 0, seg: null, stepAcc: 0, dist: 0, frame: -1, alt: 1, turnTimer: null, hiddenAt: 0 };
-        // 歩行サイクル: 6コマで1ストライド60px（1歩30px＝足跡の間隔と一致、1コマ10px）
-        var STRIDE_PX = 60, FRAME_PX = STRIDE_PX / 6;
-        function setWalkFrame(f) {
-          if (walkEl) walkEl.style.backgroundPosition = (f * 20) + "% 0";
+        var walk = { mode: "idle", x: 0, dir: -1, raf: 0, seg: null, frame: -1, front: 0, cycT0: 0, pawHalf: 0, alt: 1, turnTimer: null, hiddenAt: 0 };
+        // 歩行サイクル: 距離連動ではなく時間ベースで再生する。
+        // 6コマ素材では1コマ100ms＝サイクル0.6秒（10コマ/秒）。コマが増えた素材では
+        // 1コマ70ms（12コマで0.84秒）。切替にはコマ間隔の約35%のクロスフェードを入れ、
+        // 2枚のレイヤーを交互に表に出して段差を消す（opacityのみ・追加ループなし）。
+        var WALK_N = parseInt(POSE_SRC.walkFrames, 10) || 6;
+        var FRAME_MS = WALK_N >= 10 ? 70 : 100;
+        var CYCLE_MS = FRAME_MS * WALK_N;
+        var FADE_MS = Math.round(FRAME_MS * 0.35);
+        function framePos(f) { return WALK_N > 1 ? (f * 100 / (WALK_N - 1)) : 0; }
+        function resetWalkCycle() {
+          walk.cycT0 = performance.now();
+          walk.pawHalf = 0;
+          walk.frame = 0;
+          walk.front = 0;
+          if (walkLayers && walkLayers.length === 2) {
+            for (var i = 0; i < 2; i++) {
+              walkLayers[i].style.transitionDuration = FADE_MS + "ms";
+              walkLayers[i].style.backgroundPosition = framePos(0) + "% 0";
+              walkLayers[i].style.opacity = i === 0 ? "1" : "0";
+            }
+          }
+        }
+        function showWalkFrame(f) {
+          walk.frame = f;
+          if (!walkLayers || walkLayers.length !== 2) return;
+          var back = 1 - walk.front;
+          walkLayers[back].style.backgroundPosition = framePos(f) + "% 0";
+          walkLayers[back].style.opacity = "1";
+          walkLayers[walk.front].style.opacity = "0";
+          walk.front = back;
         }
         function stopTimer() { if (timer) { clearTimeout(timer); timer = null; } }
         function anim(el, frames, dur) {
           if (!el || !el.animate || RM) return null;
           try { return el.animate(frames, { duration: dur, easing: "ease-in-out" }); } catch (e) { return null; }
         }
-        function minX() { return -Math.max(0, window.innerWidth - 190); }
+        // 歩行範囲は「定数＋innerWidth」ではなく実測で決める。
+        // transform 0 のときの猫ボタン矩形（ホーム位置）と visualViewport 幅から、
+        // 全身＋EDGE_PX の余白が常時ビューポート内に収まる stageX の範囲を求める。
+        // ズームや WebView 等で innerWidth と実際の表示領域がずれても、矩形実測が自己補正する。
+        var EDGE_PX = 12;
+        var walkLo = null, walkHi = 0;
+        function measureRange() {
+          if (!catBtn) return;
+          var r = catBtn.getBoundingClientRect();
+          if (!r.width) return;
+          var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth;
+          var homeL = r.left - walk.x, homeR = r.right - walk.x;
+          walkHi = Math.min(0, Math.round(vw - EDGE_PX - homeR));
+          walkLo = Math.round(-(homeL - EDGE_PX));
+          if (walkLo > walkHi) walkLo = walkHi;
+        }
+        function minX() {
+          if (walkLo === null) measureRange();
+          return walkLo !== null ? walkLo : -Math.max(0, window.innerWidth - 190);
+        }
+        function maxX() {
+          if (walkLo === null) measureRange();
+          return walkLo !== null ? walkHi : 0;
+        }
+        function clampWalkX(x) {
+          var lo = minX(), hi = maxX();
+          return x < lo ? lo : (x > hi ? hi : x);
+        }
         function setPose(name) {
           if (!stageEl) return;
           var imgs = stageEl.querySelectorAll(".poyo-pose");
@@ -8776,26 +9161,32 @@
           if (t >= 1) t = 1;
           if (t < 0) t = 0;
           var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-          var x = s.x0 + (s.x1 - s.x0) * e;
-          var dx = Math.abs(x - walk.x);
-          walk.stepAcc += dx;
-          walk.dist += dx;
+          // 最終ガード: 補間結果を毎フレーム歩行範囲に収める（範囲外には絶対に出さない）
+          var x = clampWalkX(s.x0 + (s.x1 - s.x0) * e);
           walk.x = x;
           stageEl.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
-          // コマ送り: 移動距離に連動して6コマを順に表示（手足が実際に動く）
-          var fr = Math.floor(walk.dist / FRAME_PX) % 6;
-          if (fr !== walk.frame) { walk.frame = fr; setWalkFrame(fr); }
-          // コマに合わせた小さな上下動（1ストライドに2回の山、振幅1.7px）
-          var ph = (walk.dist % STRIDE_PX) / STRIDE_PX;
-          if (bobEl) bobEl.style.transform = "translate3d(0," + (-Math.abs(Math.sin(ph * Math.PI * 2)) * 1.7).toFixed(2) + "px,0)";
-          if (walk.stepAcc > 30) { walk.stepAcc = 0; spawnPaw(); }
+          // コマ送り: 時間ベースのサイクルで再生し、切替はクロスフェードでつなぐ
+          var el = ts - walk.cycT0;
+          if (el < 0) el = 0;
+          var cyc = el / CYCLE_MS;
+          var phase = cyc - Math.floor(cyc);
+          var fr = Math.floor(phase * WALK_N);
+          if (fr >= WALK_N) fr = WALK_N - 1;
+          if (fr !== walk.frame) showWalkFrame(fr);
+          // コマに合わせた小さな上下動（1サイクルに2回の山、振幅1.7px）
+          if (bobEl) bobEl.style.transform = "translate3d(0," + (-Math.abs(Math.sin(phase * Math.PI * 2)) * 1.7).toFixed(2) + "px,0)";
+          // 足跡はサイクルの着地タイミング（1サイクル2回）に同期して現在位置に出す
+          var half = Math.floor(cyc * 2);
+          if (half !== walk.pawHalf) { walk.pawHalf = half; spawnPaw(); }
           if (t < 1) walk.raf = requestAnimationFrame(walkFrame);
           else { walk.seg = null; arrive(); }
         }
         function startSeg(x1) {
+          x1 = clampWalkX(x1);
           var dist = Math.abs(x1 - walk.x);
           walk.seg = { x0: walk.x, x1: x1, t0: performance.now(), dur: Math.max(1600, dist / 30 * 1000) };
           walk.mode = "walk";
+          resetWalkCycle();
           walk.raf = requestAnimationFrame(walkFrame);
         }
         function turnTo(pose, done) {
@@ -8810,14 +9201,13 @@
           }, 460);
         }
         function startWalk() {
-          var lo = minX(), cur = walk.x, x1 = cur;
+          measureRange();
+          var lo = minX(), hi = maxX(), cur = walk.x, x1 = cur;
           for (var i = 0; i < 6 && Math.abs(x1 - cur) < 150; i++) {
-            x1 = Math.round(lo + Math.random() * (0 - lo));
+            x1 = Math.round(lo + Math.random() * (hi - lo));
           }
           if (Math.abs(x1 - cur) < 60) { scheduleNext(); return; }
           walk.dir = x1 < cur ? -1 : 1;
-          walk.dist = 0;
-          walk.frame = -1;
           turnTo("walk", function () { startSeg(x1); });
         }
         function arrive() {
@@ -8876,6 +9266,7 @@
             root.classList.remove("poyo-paused");
             if (walk.mode === "walk" && walk.seg) {
               walk.seg.t0 += performance.now() - walk.hiddenAt;
+              walk.cycT0 += performance.now() - walk.hiddenAt;
               walk.raf = requestAnimationFrame(walkFrame);
             } else if (walk.mode === "turn" || walk.mode === "pose") {
               walk.mode = "idle";
@@ -8887,15 +9278,23 @@
             }
           }
         });
-        window.addEventListener("resize", function () {
+        // リサイズ・回転・ズーム（visualViewport）では範囲を実測し直し、
+        // 現在位置と進行中セグメントの両端を新しい範囲へ収め直す。
+        function clampToRange() {
           if (!stageEl) return;
-          var lo = minX();
-          if (walk.x < lo) {
-            walk.x = lo;
-            stageEl.style.transform = "translate3d(" + lo + "px,0,0)";
-            if (walk.seg) { walk.seg.x0 = lo; if (walk.seg.x1 < lo) walk.seg.x1 = lo; }
+          measureRange();
+          var c = clampWalkX(walk.x);
+          if (c !== walk.x) {
+            walk.x = c;
+            stageEl.style.transform = "translate3d(" + c + "px,0,0)";
           }
-        });
+          if (walk.seg) {
+            walk.seg.x0 = clampWalkX(walk.seg.x0);
+            walk.seg.x1 = clampWalkX(walk.seg.x1);
+          }
+        }
+        window.addEventListener("resize", clampToRange);
+        if (window.visualViewport) window.visualViewport.addEventListener("resize", clampToRange);
 
         // 「はじめに」に再表示ボタンを追加
         (function addShowBtn() {
@@ -9756,6 +10155,345 @@
         }
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
         else init();
+      })();
+    </script>
+    <script>
+      // ================= 使い勝手改善（ux_patch）: 案A・案F・案C =================
+      // 案A: 入口の2段階選択と郵便番号からの詳細直行
+      // 案F: 前回見た町の端末内保持（localStorage のみ。外部送信はしない）
+      // 案C: 事実ベースの一言カード（全体／テーマ別）の画像生成と共有
+      (function () {
+        "use strict";
+        var LS_KEY = "kurashinyappu:lastMuni:v1";
+        function el(id) { return document.getElementById(id); }
+        function appReady() {
+          return !!(window.__appBooted && typeof ROW !== "undefined" && ROW && ROW.size > 0 &&
+            typeof META !== "undefined" && META && META.rows && typeof openDetail === "function");
+        }
+
+        /* ---------- 案A: 都道府県→市区町村の2段階選択＋郵便番号 ---------- */
+        function initTownPicker() {
+          var prefSel = el("ux-pref"), muniSel = el("ux-muni"), goBtn = el("ux-go");
+          if (!prefSel || prefSel.options.length > 1) return;
+          var prefs = (typeof prefList === "function") ? prefList() : [];
+          prefSel.innerHTML = '<option value="">都道府県を選ぶ</option>' + prefs.map(function (p) {
+            return '<option value="' + esc(p) + '">' + esc(p) + "</option>";
+          }).join("");
+          prefSel.addEventListener("change", function () {
+            var pref = prefSel.value;
+            muniSel.innerHTML = '<option value="">市区町村を選ぶ</option>';
+            muniSel.disabled = !pref;
+            goBtn.disabled = true;
+            if (!pref) return;
+            muniSel.innerHTML += META.rows.filter(function (r) { return r[2] === pref; }).map(function (r) {
+              return '<option value="' + r[0] + '">' + esc(r[1]) + "</option>";
+            }).join("");
+          });
+          muniSel.addEventListener("change", function () { goBtn.disabled = !muniSel.value; });
+          goBtn.addEventListener("click", function () { if (muniSel.value) openDetail(muniSel.value); });
+          var pIn = el("ux-postal"), pBtn = el("ux-postal-btn"), pMsg = el("ux-postal-msg");
+          function postalGo() {
+            var digits = (pIn.value || "").replace(/[^0-9]/g, "");
+            if (!/^\d{7}$/.test(digits)) { pMsg.textContent = "郵便番号は7桁で入力してください（ハイフン可）。"; return; }
+            pMsg.textContent = "調べています…";
+            ensureExtra().then(function () {
+              var code = postalLookup(digits);
+              if (code && ROW.get(code)) { pMsg.textContent = ""; openDetail(code); }
+              else pMsg.textContent = "〒" + digits.slice(0, 3) + "-" + digits.slice(3) + " に対応する自治体が見つかりませんでした。";
+            }).catch(function () { pMsg.textContent = "郵便番号の対応表を読み込めませんでした。"; });
+          }
+          if (pBtn) pBtn.addEventListener("click", postalGo);
+          if (pIn) pIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); postalGo(); } });
+        }
+
+        /* ---------- 案F: 前回見た町 ---------- */
+        function lastGet() { try { var c = localStorage.getItem(LS_KEY); return c && ROW.get(c) ? c : null; } catch (e) { return null; } }
+        function lastSet(c) { try { localStorage.setItem(LS_KEY, c); } catch (e) {} }
+        function lastClear() { try { localStorage.removeItem(LS_KEY); } catch (e) {} }
+        function renderLast() {
+          var box = el("ux-last");
+          if (!box) return;
+          var code = appReady() ? lastGet() : null;
+          if (!code) { box.hidden = true; box.innerHTML = ""; return; }
+          var r = ROW.get(code);
+          box.hidden = false;
+          box.innerHTML = '<span class="flabel" style="margin-right: 0.5rem">前回見た町</span>' +
+            '<button type="button" class="btn primary" id="ux-last-open" style="width: auto; margin-right: 0.5rem">' + esc(r[2]) + " " + esc(r[1]) + " を見る</button>" +
+            '<button type="button" class="btn" id="ux-last-clear" style="width: auto">記録を消す</button>' +
+            '<span class="note" style="margin-left: 0.5rem">この端末の中だけの記録です（外部には送信されません）</span>';
+          el("ux-last-open").addEventListener("click", function () { openDetail(code); });
+          el("ux-last-clear").addEventListener("click", function () { lastClear(); renderLast(); });
+        }
+        var lastSeenCode = null;
+        setInterval(function () {
+          var dv = el("view-detail");
+          if (dv && !dv.hidden && typeof dt !== "undefined" && dt && dt.code && dt.code !== lastSeenCode) {
+            lastSeenCode = dt.code;
+            lastSet(dt.code);
+            var cr = el("ux-card-result");
+            if (cr) { cr.hidden = true; cr.innerHTML = ""; }
+            var cm = el("ux-card-msg");
+            if (cm) cm.textContent = "";
+          }
+        }, 1000);
+
+        /* ---------- 案C: 一言カード ---------- */
+        function pct1(v) { return v.toFixed(1) + "%"; }
+        function chg1(v) { return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; }
+        function cmpGet(key) { var d = CMP_DEFS.find(function (x) { return x.key === key; }); return d.get; }
+        // 候補指標: get はアプリ本体の集計（CMP_DEFS / PREF_AVG_DEFS / indVal）をそのまま使う
+        var CANDS = {
+          fill: { label: "保育所等の定員充足率", get: function (c) { return cmpGet("fill")(c); }, fmt: pct1, nat: function () { return NAT_AVG.fillRate; }, src: "こども家庭庁「保育所等関連状況取りまとめ（令和7年4月1日）」" },
+          enroll: { label: "通園率（未就学児）", get: function (c) { return indVal(c, "enrollRate"); }, fmt: pct1, nat: function () { return NAT_AVG.enrollRate; }, src: "国勢調査 地域メッシュ統計（令和2年）" },
+          nurseryFar: { label: "保育所等まで1km以上の0〜4歳の割合", get: function (c) { return indVal(c, "nurseryFar"); }, fmt: pct1, nat: null, src: "国土数値情報（福祉施設・将来推計人口）" },
+          ped: { label: "小児科までの平均距離", get: function (c) { return cmpGet("ped")(c); }, fmt: function (v) { return fmtDist(v); }, nat: function () { return NAT_AVG.pedDist; }, src: "国土数値情報 医療機関（2020年度版）" },
+          waiting: { label: "待機児童数", get: function (c) { return indVal(c, "waiting"); }, fmt: function (v) { return fmtInt(v) + "人"; }, nat: null, src: "こども家庭庁「保育所等関連状況取りまとめ（令和7年4月1日）」" },
+          elderly: { label: "高齢化率", get: function (c) { return cmpGet("elderly")(c); }, fmt: pct1, nat: function () { return NAT_AVG.elderlyRate; }, src: "国土数値情報「500mメッシュ別将来推計人口（令和6年版）」2025年推計" },
+          kaigo: { label: "要介護・要支援認定率", get: function (c) { return PREF_AVG_DEFS.kaigo.get(c); }, fmt: pct1, nat: function () { return NAT_AVG.kaigoRate; }, src: "厚生労働省「介護保険事業状況報告（令和6年度年報）」" },
+          blank: { label: "空白メッシュの割合（バス停・駅から1,000m以上）", get: function (c) { return cmpGet("blank")(c); }, fmt: pct1, nat: function () { return NAT_AVG.blankShare; }, src: "国土数値情報（将来推計人口・バス停・駅）" },
+          car: { label: "自動車分担率（通勤・通学）", get: function (c) { return cmpGet("car")(c); }, fmt: pct1, nat: function () { return NAT_AVG.modalCar; }, src: "国勢調査（令和2年）利用交通手段集計" },
+          schoolfar: { label: "学校まで2km以上の子どもの割合", get: function (c) { return cmpGet("schoolfar")(c); }, fmt: pct1, nat: null, src: "国土数値情報（学校・将来推計人口）" },
+          blankKids: { label: "空白に住む子どもの割合（5〜14歳）", get: function (c) { return indVal(c, "blankKidsShare"); }, fmt: pct1, nat: null, src: "国土数値情報（将来推計人口・バス停・駅）" },
+          a17: { label: "17時以降のバスが乏しいメッシュの割合", get: function (c) { return indVal(c, "a17zero"); }, fmt: pct1, nat: null, src: "GTFSデータリポジトリ（バス時刻表）" },
+          acc: { label: "子ども1万人あたりの若年層（24歳以下）の歩行・自転車事故（3年合計）", get: function (c) { return indVal(c, "accPer"); }, fmt: function (v) { return v.toFixed(1) + "件"; }, nat: null, src: "警察庁 交通事故オープンデータ（2023〜2025年）" },
+          slope: { label: "最大傾斜（坂道の目安・自治体の平均）", get: function (c) { return indVal(c, "slope"); }, fmt: function (v) { return v.toFixed(1) + "度"; }, nat: null, src: "国土数値情報 標高・傾斜度メッシュ" },
+          kidsChange: { label: "子ども人口の変化率（2025→2050年）", get: function (c) { return PREF_AVG_DEFS.kidsChange.get(c); }, fmt: chg1, nat: function () { return NAT_AVG.kidsChange; }, src: "国土数値情報「500mメッシュ別将来推計人口（令和6年版）」" },
+          popChange: { label: "人口の変化率（2025→2050年）", get: function (c) { return indVal(c, "popChange"); }, fmt: chg1, nat: null, src: "国土数値情報「500mメッシュ別将来推計人口（令和6年版）」" },
+          young: { label: "年少人口割合（0〜14歳）", get: function (c) { return cmpGet("young")(c); }, fmt: pct1, nat: null, src: "国土数値情報「500mメッシュ別将来推計人口（令和6年版）」2025年推計" },
+        };
+        // テーマ分類: アプリ内の「暮らしの実態指標」の6分類と入口レンズを土台に、日常語へ置き換えたもの
+        var THEMES = {
+          kids: { label: "子育て", cands: ["fill", "enroll", "nurseryFar", "ped", "waiting"] },
+          elderly: { label: "高齢者・介護", cands: ["elderly", "kaigo"] },
+          shop: { label: "買い物", special: "shop" },
+          move: { label: "移動・交通", cands: ["blank", "car", "schoolfar", "blankKids", "a17"] },
+          safe: { label: "安全・防災", cands: ["acc", "slope"] },
+          pop: { label: "人口・これから", cands: ["kidsChange", "popChange", "young"] },
+        };
+        var distCache = {};
+        function distOf(id, get) {
+          if (distCache[id]) return distCache[id];
+          var vals = [];
+          META.rows.forEach(function (r) { var v = get(r[0]); if (v != null && isFinite(v)) vals.push(v); });
+          vals.sort(function (a, b) { return a - b; });
+          distCache[id] = vals;
+          return vals;
+        }
+        function pctile(vals, v) {
+          if (!vals.length || v == null) return null;
+          var lo = 0, hi = vals.length;
+          while (lo < hi) { var mid = (lo + hi) >> 1; if (vals[mid] < v) lo = mid + 1; else hi = mid; }
+          var below = lo, eq = 0;
+          while (below + eq < vals.length && vals[below + eq] === v) eq++;
+          return Math.round(((below + eq / 2) / vals.length) * 100);
+        }
+        // 1指標分の「事実の一言」を組み立てる（値は本体の表示と同じ集計から取る）
+        function factOf(id, code) {
+          var cd = CANDS[id];
+          if (!cd) return null;
+          var v = cd.get(code);
+          if (v == null || !isFinite(v)) return null;
+          var row = ROW.get(code);
+          var p = pctile(distOf(id, cd.get), v);
+          var rk = (typeof prefRankOf === "function") ? prefRankOf(row[2], cd.get, v) : null;
+          var parts = [cd.label + "は " + cd.fmt(v)];
+          var subs = [];
+          if (rk) { parts.push(row[2] + "の" + rk.n + "自治体の中で " + rk.rank + "位"); subs.push(row[2] + "の" + rk.n + "自治体の中で " + rk.rank + "位"); }
+          if (cd.nat) { var na = cd.nat(); if (na != null) { parts.push("全国平均は " + cd.fmt(na)); subs.push("全国平均は " + cd.fmt(na)); } }
+          else if (p != null) { var ps = p >= 50 ? "全国の自治体の中で上位 " + Math.max(1, 100 - p) + "%" : "全国の自治体の中で下位 " + Math.max(1, p) + "%"; parts.push(ps); subs.push(ps); }
+          return { id: id, label: cd.label, value: cd.fmt(v), line: parts.join("。") + "。", sub: subs.join("。") + (subs.length ? "。" : ""), src: cd.src, p: p };
+        }
+        // テーマの事実選び: 候補の中で「全国の真ん中（50パーセンタイル）から最も離れた」指標を採る
+        function pickThemeFact(code, theme) {
+          var best = null;
+          theme.cands.forEach(function (id) {
+            var f = factOf(id, code);
+            if (!f || f.p == null) return;
+            var dev = Math.abs(f.p - 50);
+            if (!best || dev > best.dev) best = { fact: f, dev: dev };
+          });
+          return best ? best.fact : null;
+        }
+        // 買い物テーマ: 詳細画面の「買い物施設の密度」と同じ集計（ADD_MESH.osm × 詳細メッシュ）をそのまま使う
+        function shopFact(code) {
+          if (typeof dt === "undefined" || !dt || dt.code !== code || !dt.meshes || !dt.meshes.length) return null;
+          if (typeof ADD_MESH === "undefined" || !ADD_MESH || !ADD_MESH.osm) return null;
+          var sup = 0, conv = 0, chem = 0, groc = 0, withShop = 0;
+          dt.meshes.forEach(function (r) {
+            var o = ADD_MESH.osm[String(r[0])];
+            if (o) { sup += o[0]; conv += o[1]; chem += o[2]; groc += o[3]; if (o[0] + o[1] + o[2] + o[3] > 0) withShop++; }
+          });
+          var total = dt.meshes.length;
+          var share = (withShop / total) * 100;
+          return {
+            id: "shop", label: "店舗のある区画の割合", value: share.toFixed(1) + "%",
+            line: "店舗のある区画は全体の " + share.toFixed(1) + "%（" + fmtInt(withShop) + "／" + fmtInt(total) + "区画）。店舗数は スーパー系 " + fmtInt(sup) + " ・ コンビニ " + fmtInt(conv) + " ・ 薬局系 " + fmtInt(chem) + " ・ 食料品小売等 " + fmtInt(groc) + "。",
+            src: "OpenStreetMap（Geofabrik抽出）の店舗集計 © OpenStreetMap contributors",
+          };
+        }
+        function overallFacts(code) {
+          var row = ROW.get(code);
+          var lines = [];
+          var young = factOf("young", code);
+          var SRC_ALL = "国土数値情報「500mメッシュ別将来推計人口（令和6年版）」";
+          lines.push({ label: "人口（2025年推計）", value: fmtInt(row[6]) + "人", sub: "2020年実績は " + fmtInt(row[5]) + "人", src: SRC_ALL });
+          lines.push({ label: "子ども 0〜14歳（2025年推計）", value: fmtInt(row[7]) + "人", sub: young ? "年少人口割合は " + young.value : "", src: SRC_ALL });
+          var e = factOf("elderly", code); if (e) { e.src = SRC_ALL; lines.push(e); }
+          var k = factOf("kidsChange", code); if (k) { k.src = SRC_ALL; lines.push(k); }
+          return lines;
+        }
+
+        /* ---------- カード描画 ---------- */
+        function wrapText(ctx, text, maxW) {
+          var out = [], cur = "";
+          for (var i = 0; i < text.length; i++) {
+            var ch = text[i];
+            if (ctx.measureText(cur + ch).width > maxW && cur) { out.push(cur); cur = ch; }
+            else cur += ch;
+          }
+          if (cur) out.push(cur);
+          return out;
+        }
+        function drawCard(code, themeId, facts) {
+          var row = ROW.get(code);
+          var W = 1200, H = themeId === "all" ? 700 : 630;
+          var cv = document.createElement("canvas");
+          cv.width = W; cv.height = H;
+          var ctx = cv.getContext("2d");
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = "#0017c1"; ctx.fillRect(0, 0, W, 96);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 36px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+          ctx.fillText("くらしにゃっぷ", 48, 62);
+          var themeLabel = themeId === "all" ? "全体" : THEMES[themeId].label;
+          ctx.font = "600 26px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+          var tw = ctx.measureText(themeLabel).width;
+          ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 2;
+          ctx.strokeRect(W - 48 - tw - 36, 26, tw + 36, 46);
+          ctx.fillText(themeLabel, W - 48 - tw - 18, 60);
+          ctx.fillStyle = "#1a1a1c";
+          ctx.font = "700 46px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+          ctx.fillText(row[2] + " " + row[1], 48, 168);
+          ctx.font = "400 24px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+          ctx.fillStyle = "#555f6e";
+          ctx.fillText(themeId === "all" ? "この町のいま（一言カード）" : "テーマ「" + themeLabel + "」の一言カード", 48, 208);
+          var y = 258;
+          if (themeId === "all") {
+            var colsX = [48, 624], rowsY = [248, 436];
+            facts.slice(0, 4).forEach(function (f, i) {
+              var x = colsX[i % 2], yy = rowsY[(i / 2) | 0];
+              ctx.fillStyle = "#555f6e";
+              ctx.font = "600 24px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+              ctx.fillText(f.label, x, yy);
+              ctx.fillStyle = "#1a1a1c";
+              ctx.font = "700 42px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+              ctx.fillText(f.value, x, yy + 54);
+              if (f.sub) {
+                ctx.fillStyle = "#555f6e";
+                ctx.font = "400 22px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+                wrapText(ctx, f.sub, 528).slice(0, 2).forEach(function (ln, j) { ctx.fillText(ln, x, yy + 88 + j * 30); });
+              }
+            });
+          } else {
+            var f = facts[0];
+            ctx.fillStyle = "#555f6e";
+            ctx.font = "600 26px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+            wrapText(ctx, f.label, W - 96).forEach(function (ln, i) { ctx.fillText(ln, 48, y + i * 36); });
+            y += 36;
+            ctx.fillStyle = "#0017c1";
+            ctx.font = "700 84px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+            ctx.fillText(f.value, 48, y + 78);
+            y += 118;
+            ctx.fillStyle = "#1a1a1c";
+            ctx.font = "400 28px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+            wrapText(ctx, f.line, W - 96).forEach(function (ln, i) { ctx.fillText(ln, 48, y + i * 40); });
+          }
+          var srcs = [];
+          facts.forEach(function (f) { if (f.src && srcs.indexOf(f.src) < 0) srcs.push(f.src); });
+          ctx.fillStyle = "#555f6e";
+          ctx.font = "400 20px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+          var foot = wrapText(ctx, "出典: " + srcs.join(" / "), W - 96);
+          foot.forEach(function (ln, i) { ctx.fillText(ln, 48, H - 78 + i * 26); });
+          var now = new Date();
+          ctx.fillText("くらしにゃっぷ（統計地図化アプリ）で作成 ・ " + now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日", 48, H - 24);
+          return cv;
+        }
+
+        var cardBlob = null, cardFile = null, cardUrl = null;
+        function wireCard() {
+          var btn = el("ux-card-btn");
+          if (!btn || btn.dataset.uxWired) return;
+          btn.dataset.uxWired = "1";
+          btn.addEventListener("click", function () {
+            var msg = el("ux-card-msg"), res = el("ux-card-result");
+            if (typeof dt === "undefined" || !dt || !dt.code) { msg.textContent = "自治体の詳細を開いてからお使いください。"; return; }
+            var code = dt.code;
+            var themeId = el("ux-card-theme").value;
+            btn.disabled = true;
+            msg.textContent = "カードを作っています…";
+            var jobs = [];
+            if (typeof ensureCalc === "function") jobs.push(ensureCalc().catch(function () {}));
+            if (typeof ensureIssues === "function") jobs.push(ensureIssues().catch(function () {}));
+            if (typeof ensureAddCity === "function") jobs.push(ensureAddCity().catch(function () {}));
+            if (themeId === "shop" && typeof ensureAddMesh === "function") jobs.push(ensureAddMesh().catch(function () {}));
+            Promise.all(jobs).then(function () {
+              var facts = null, themeLabel = "全体";
+              if (themeId === "all") facts = overallFacts(code);
+              else if (themeId === "shop") { var sf = shopFact(code); facts = sf ? [sf] : null; themeLabel = THEMES.shop.label; }
+              else { var tf = pickThemeFact(code, THEMES[themeId]); facts = tf ? [tf] : null; themeLabel = THEMES[themeId].label; }
+              btn.disabled = false;
+              if (!facts || !facts.length) { msg.textContent = "このテーマで使えるデータが、この町にはありませんでした。"; return; }
+              var cv = drawCard(code, themeId, facts);
+              window.__uxLastCard = { code: code, theme: themeId, themeLabel: themeLabel, facts: facts };
+              cv.toBlob(function (blob) {
+                if (!blob) { msg.textContent = "画像の生成に失敗しました。"; return; }
+                cardBlob = blob;
+                if (cardUrl) URL.revokeObjectURL(cardUrl);
+                cardUrl = URL.createObjectURL(blob);
+                try { cardFile = new File([blob], "kurashinyappu-card.png", { type: "image/png" }); } catch (e) { cardFile = null; }
+                msg.textContent = "";
+                res.hidden = false;
+                res.innerHTML = '<img src="' + cardUrl + '" alt="一言カードのプレビュー" style="max-width: 100%; border: 1px solid #c9d4f2; border-radius: 8px" />' +
+                  '<div style="margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem">' +
+                  '<button type="button" class="btn primary" id="ux-card-share" style="width: auto">共有する</button>' +
+                  '<button type="button" class="btn" id="ux-card-save" style="width: auto">画像を保存する</button>' +
+                  '<button type="button" class="btn" id="ux-card-close" style="width: auto">閉じる</button></div>' +
+                  '<p class="note" style="margin-top: 0.35rem">数値はアプリに収録した公的統計の値です。共有は、あなたの操作でOSの共有機能を呼ぶだけで、アプリから自動で送信することはありません。</p>';
+                el("ux-card-save").addEventListener("click", function () {
+                  var a = document.createElement("a");
+                  a.href = cardUrl; a.download = "kurashinyappu-card.png"; a.click();
+                });
+                el("ux-card-close").addEventListener("click", function () { res.hidden = true; });
+                el("ux-card-share").addEventListener("click", function () {
+                  if (cardFile && navigator.canShare && navigator.canShare({ files: [cardFile] })) {
+                    navigator.share({ files: [cardFile], title: "くらしにゃっぷ 一言カード" }).catch(function () {});
+                  } else if (navigator.share && cardUrl) {
+                    navigator.share({ title: "くらしにゃっぷ 一言カード", url: location.href }).catch(function () {});
+                  } else {
+                    var a = document.createElement("a");
+                    a.href = cardUrl; a.download = "kurashinyappu-card.png"; a.click();
+                  }
+                });
+                res.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              }, "image/png");
+            }).catch(function () {
+              btn.disabled = false;
+              msg.textContent = "データの読み込みに失敗しました。もう一度お試しください。";
+            });
+          });
+        }
+
+        /* ---------- 起動待ち ---------- */
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries++;
+          if (appReady()) {
+            clearInterval(timer);
+            initTownPicker();
+            renderLast();
+            wireCard();
+          } else if (tries > 240) clearInterval(timer);
+        }, 500);
       })();
     </script>
     <script>
