@@ -2,7 +2,7 @@
 // くらしにゃっぷ PRO Service Worker
 // シェルとアイコンは先読みし、データパックは取得したものをキャッシュする。
 // パックのファイル名には内容ハッシュが入っているため、キャッシュファーストでよい。
-const VERSION = "kurashinyappu-pro-v1-942d77a0";
+const VERSION = "kurashinyappu-pro-v1-f169dcb5";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png", "./icons/header-icon.webp"];
@@ -19,26 +19,36 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.includes("/packs/")) {
+  // secaudit-patch (SEC-05): キャッシュに入れるのは正常な応答（res.ok）のときだけにする。
+  // エラー応答（404/5xx等）を保存すると壊れた内容がキャッシュに定着してしまうため。
+  // また packs/manifest.json はハッシュ付きファイル名ではないので、
+  // キャッシュファーストの対象は .gz のパック本体だけに絞る。
+  if (url.pathname.includes("/packs/") && url.pathname.endsWith(".gz")) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(VERSION).then((c) => c.put(req, copy));
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(VERSION).then((c) => c.put(req, copy));
+      }
       return res;
     })));
     return;
   }
   if (req.mode === "navigate" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/")) {
     e.respondWith(fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(VERSION).then((c) => c.put("./index.html", copy));
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(VERSION).then((c) => c.put("./index.html", copy));
+      }
       return res;
     }).catch(() => caches.match("./index.html")));
     return;
   }
   e.respondWith(caches.match(req).then((hit) => {
     const net = fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(VERSION).then((c) => c.put(req, copy));
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(VERSION).then((c) => c.put(req, copy));
+      }
       return res;
     }).catch(() => hit);
     return hit || net;
