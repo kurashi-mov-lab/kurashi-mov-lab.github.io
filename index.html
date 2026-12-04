@@ -2,7 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eTAQgCpTUmtT4WZj0WtG24RK4XscIpmWEfCMexoEaJs=' 'sha256-jWy2Ykq9dAcWu0h7Hzw46PQ/v/oGnDNyn+56LjWNbdQ=' 'sha256-wndQnS5iRLUr9TaRnVM2T4JXbfn1ry7Y8fte/yy7bEY=' 'sha256-rfSHOMDbnXPibBzg+qI2/gYHlc15SEN9i+ix3AD7Xf0=' 'sha256-nSwp2Ji+2Qu58xgA1opzF5NekQrdMumc9w1QFAYkK74=' 'sha256-j+V5GKNsu2y2zrKuJEYUUxwWUUuQQEfR4MCFpn9r/sM=' 'sha256-sbD/ci+V8nW2jZWtY/5HhHSj7S5Z//cXrv63ZpRp4NQ=' 'sha256-WvEvxb9+/kvYiX0JHKq1QhRvu04jvu+lZOcJHxZ+ofI=' 'sha256-xTDDDmgB0tp2tcJYDDdkKFjrOyKuwcqyEvN0YHqaus4=' 'sha256-rPsWYt06P0Xkh70lqkCyRt8WbpwwRCVtBBEa278GOJE=' 'sha256-8BaTpGV45rxxFZqu0bbl++yO8uA5YTxGF8uoXLCShuM=' 'sha256-aZOEufNCgi9wt/dSvE6nHtws1zwsjcBLlccM0dTtZKQ=' 'sha256-+ZD68+PI0yOPXkXMfuzeq6VZmki0mjj8qESwgQc6W6I=' 'sha256-temPgi8uJ3/IESA4MvI8d0gkoY8Mig/nxRc81J6UIHY=' 'sha256-dlOR8DkxOKqOlxjMybzDLqhQ96xIb6gltcZiGR4Snws='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://disaportaldata.gsi.go.jp; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eTAQgCpTUmtT4WZj0WtG24RK4XscIpmWEfCMexoEaJs=' 'sha256-jWy2Ykq9dAcWu0h7Hzw46PQ/v/oGnDNyn+56LjWNbdQ=' 'sha256-AWYeWZuMNBbLrrlYlwERIWBC1GxFRXxC3/XSNODt+y0=' 'sha256-JKxY+A90P974odn5mTiN0LmVKyEgTbYBWU/C7KPWnHM=' 'sha256-nSwp2Ji+2Qu58xgA1opzF5NekQrdMumc9w1QFAYkK74=' 'sha256-zQ8fZA/ig1gS1195oKUEO4eizFoAj2z6TR6jjXdbJm0=' 'sha256-sbD/ci+V8nW2jZWtY/5HhHSj7S5Z//cXrv63ZpRp4NQ=' 'sha256-WvEvxb9+/kvYiX0JHKq1QhRvu04jvu+lZOcJHxZ+ofI=' 'sha256-xTDDDmgB0tp2tcJYDDdkKFjrOyKuwcqyEvN0YHqaus4=' 'sha256-ANvpiOWGDtZww/kGSyMU+f/TfIFVAYCw4FYWvy9wazE=' 'sha256-8BaTpGV45rxxFZqu0bbl++yO8uA5YTxGF8uoXLCShuM=' 'sha256-aZOEufNCgi9wt/dSvE6nHtws1zwsjcBLlccM0dTtZKQ=' 'sha256-+ZD68+PI0yOPXkXMfuzeq6VZmki0mjj8qESwgQc6W6I=' 'sha256-temPgi8uJ3/IESA4MvI8d0gkoY8Mig/nxRc81J6UIHY=' 'sha256-dlOR8DkxOKqOlxjMybzDLqhQ96xIb6gltcZiGR4Snws='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://disaportaldata.gsi.go.jp; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, nofollow" />
@@ -718,7 +718,7 @@
       #dt-name:focus, #pf-name:focus, h1.app-band:focus { outline: none; }
       /* 2. 文字拡大200%・320px リフロー時の横はみ出し */
       @media (max-width: 640px) {
-        body .app-name, body .app-tagline { white-space: normal; }
+        body .app-name, body .app-tagline { white-space: normal; overflow-wrap: anywhere; } /* a11y-amend-4 */
       }
       body .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       body .cards .card { min-width: 0; }
@@ -747,6 +747,128 @@
         body .bigcard .val, body .card .val { white-space: normal; overflow-wrap: anywhere; }
         body .bigcard .lab, body .bigcard .sub, body .card .lab, body dl.diag-views dt, body dl.diag-views dd, body dl.kv dt, body dl.kv dd { overflow-wrap: anywhere; }
       }
+    </style>
+
+    <style id="design2-style">
+      /* ===== design2-patch (2026-12-04): 確定デザイン＋見せ方改善 ===== */
+      :root {
+        --zone-good: #1E7D32; --zone-mid: #E8A100; --zone-mid-ink: #8A6100; --zone-bad: #C62828;
+        --zone-good-bg: #F1F8F1; --zone-mid-bg: #FDF9E8; --zone-bad-bg: #FEF5ED;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --zone-good-bg: #1C2A1C; --zone-mid-bg: #2A2410; --zone-bad-bg: #2C1E14; }
+      }
+      /* A2: 操作ボタンは角丸8px（チップはピル型のまま） */
+      .btn { border-radius: 8px; }
+      /* A1: 一言タイルの縦型物差し＋C′案 */
+      body .ux-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+      .ux-tile.vtile { flex-direction: row; flex-wrap: wrap; column-gap: 0.6rem; }
+      .ux-tile.vtile.bg-good { background: var(--zone-good-bg); }
+      .ux-tile.vtile.bg-mid { background: var(--zone-mid-bg); }
+      .ux-tile.vtile.bg-bad { background: var(--zone-bad-bg); }
+      .ux-tile .vt-main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+      body .ux-tile.vtile .tv { font-size: 2.625rem; line-height: 1.2; color: var(--text); }
+      body .ux-tile.vtile .tv.good, body .ux-tile.vtile .tv.bad { color: var(--text); }
+      .ux-tile.vtile .tv.vword { font-size: 1.9rem; white-space: nowrap; }
+      .ux-tile.vtile .ttag { font-size: 0.78rem; vertical-align: 0.62em; }
+      body .ux-tile.vtile .ttag-good, body .ux-tile.vtile .ttag-bad { color: var(--dim); }
+      .ux-tile .tviz-devv { display: flex; flex-direction: column; align-items: center; width: 2.2rem; flex: 0 0 auto; padding-top: 0.1rem; }
+      .ux-tile .tviz-vlab { font-size: 0.68rem; color: var(--dim); white-space: nowrap; line-height: 1.3; }
+      .ux-tile .tviz-vtrack { position: relative; width: 0.5rem; flex: 1 1 auto; min-height: 5.6rem; background: var(--border); border-radius: 999px; margin: 0.28rem 0; }
+      .ux-tile .tviz-vtick { position: absolute; left: -0.14rem; right: -0.14rem; height: 1px; background: var(--dim); opacity: 0.55; }
+      .ux-tile .tviz-vzero { position: absolute; left: -0.32rem; right: -0.32rem; height: 1px; background: var(--dim); }
+      .ux-tile .tviz-vdot { position: absolute; left: 50%; width: 0.95rem; height: 0.95rem; border-radius: 50%; border: 2px solid var(--surface); transform: translate(-50%, -50%); }
+      .ux-tile .tviz-vdot-pf { position: absolute; left: 50%; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--surface); border: 2px solid var(--frame); transform: translate(-50%, -50%); box-sizing: border-box; }
+      .ux-tile .tviz-vdot.z-good { background: var(--zone-good); box-shadow: 0 0 0 1px var(--zone-good); }
+      .ux-tile .tviz-vdot.z-mid { background: var(--zone-mid); box-shadow: 0 0 0 1px var(--zone-mid); }
+      .ux-tile .tviz-vdot.z-bad { background: var(--zone-bad); box-shadow: 0 0 0 1px var(--zone-bad); }
+      .ux-tile .tviz-vdot-pf.z-good { border-color: var(--zone-good); }
+      .ux-tile .tviz-vdot-pf.z-mid { border-color: var(--zone-mid); }
+      .ux-tile .tviz-vdot-pf.z-bad { border-color: var(--zone-bad); }
+      .ux-tile .tviz-capv { flex: 1 1 100%; font-size: 0.68rem; color: var(--dim); margin-top: 0.1rem; }
+      .tviz-legend .lg-dot { background: var(--text); }
+      .tviz-legend .lg-dot.lg-pf { background: var(--surface); border-color: var(--text); }
+      /* A3: 階層の段差表示（案3） */
+      .stairs-nav { display: block; margin-top: 0.4rem; }
+      .stairs { position: relative; }
+      .stairs::before { content: ""; position: absolute; left: 0.95rem; top: 0.6rem; bottom: 0.6rem; width: 3px; background: var(--frame); opacity: 0.4; border-radius: 999px; }
+      .stairs .srow { position: relative; display: flex; align-items: center; gap: 0.6rem; background: var(--surface); border: 1px solid var(--frame); border-radius: 10px; padding: 0.45rem 0.7rem; min-height: 2.75rem; margin-top: 0.45rem; font: inherit; font-size: 1rem; text-align: left; width: auto; }
+      .stairs button.srow { cursor: pointer; color: var(--text); }
+      .stairs .srow .slvl { flex: 0 0 auto; font-size: 0.7rem; font-weight: 700; color: var(--dim); border: 1px solid var(--frame); border-radius: 999px; padding: 0.1em 0.6em; background: var(--bg); }
+      .stairs .srow .sname { font-size: 1rem; font-weight: 600; }
+      .stairs button.srow .sname { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+      .stairs .srow .sback { margin-left: auto; font-size: 0.78rem; color: var(--dim); white-space: nowrap; }
+      .stairs .srow.lv0 { margin-left: 0; }
+      .stairs .srow.lv1 { margin-left: 1.6rem; }
+      .stairs .srow.lv2 { margin-left: 3.2rem; }
+      .stairs .srow.lv3 { margin-left: 4.8rem; }
+      .stairs .srow.now { border: 2px solid var(--accent); background: var(--info-bg); }
+      .stairs .srow.now .sname { font-weight: 800; color: var(--text); text-decoration: none; }
+      .stairs .srow.now .slvl { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+      .stairs .srow .snow { flex: 0 0 auto; font-size: 0.7rem; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 0.12em 0.6em; }
+      .stairs .srow.todo { border-style: dashed; color: var(--dim); background: transparent; }
+      .stairs .srow.todo .sname { font-weight: 400; color: var(--dim); }
+      /* A4: 課題リストのミニスケール（モック11） */
+      /* 「よく当てはまる」バッジはピル型チップ（1行・折り返しなし）。
+         nowrap が無いと、自治体名が折り返す行では行末の残り幅に合わせて
+         バッジ幅が絞られ、文字が複数行に割れて円形に崩れる（2026-12-04 実機で発見）。 */
+      .strong-badge { white-space: nowrap; }
+      .crow .mid { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 0.4rem; }
+      .crow .side { flex: 0 0 auto; text-align: right; }
+      .mgauge { position: relative; display: inline-block; flex: 1 1 auto; min-width: 7rem; height: 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(90deg, var(--zone-good-bg) 0%, var(--zone-good-bg) 40%, var(--zone-mid-bg) 40%, var(--zone-mid-bg) 60%, var(--zone-bad-bg) 60%, var(--zone-bad-bg) 100%); }
+      .mgauge::before, .mgauge::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--frame); opacity: 0.5; }
+      .mgauge::before { left: 40%; }
+      .mgauge::after { left: 60%; }
+      .mgauge .mdot { position: absolute; top: 50%; width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 2px solid var(--surface); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,0.18); }
+      .mgauge .mdot.z-good { background: var(--zone-good); }
+      .mgauge .mdot.z-mid { background: var(--zone-mid); }
+      .mgauge .mdot.z-bad { background: var(--zone-bad); }
+      .mg-cap { font-size: 0.7rem; color: var(--dim); white-space: nowrap; flex: 0 0 auto; }
+      @media (max-width: 600px) {
+        .crow { flex-wrap: wrap; }
+        .crow .mid { order: 5; flex: 1 1 100%; margin-left: 3.35rem; }
+        .crow .side { margin-left: auto; }
+        .mgauge { min-width: 0; }
+        /* A4-B: 課題リストのパターンB（縦積み。2026-12-04 けぴ採用、モック badge_layout 08b）:
+           スマホ幅では 名前／バッジ＋対象人数／根拠内訳／スケール＋詳細ボタン の順に積む。
+           対象は .mid を持つ行（crRowHtml の全カード共通行）だけで、プリセット行は現行のまま。
+           .main を display:contents にし、子要素を .crow のフレックス子として並べ替える。
+           積み重ねる各行の左端は順位の列（2rem＋gap 0.75rem = 2.75rem）に揃える。 */
+        .crow:has(> .mid) { row-gap: 0.35rem; }
+        .crow:has(> .mid) .main { display: contents; }
+        .crow:has(> .mid) .nm { order: 1; flex: 1 1 calc(100% - 2.75rem); min-width: 0; }
+        .crow:has(> .mid) .strong-badge { order: 2; flex: 0 0 auto; margin-left: 2.75rem; }
+        .crow:has(> .mid) .side { order: 3; flex: 0 0 auto; margin-left: 0; text-align: left; }
+        .crow:not(:has(.strong-badge)):has(> .mid) .side { margin-left: 2.75rem; }
+        .crow:has(> .mid) .main .meta { order: 4; flex: 1 1 100%; margin-left: 2.75rem; }
+        .crow:has(> .mid) .mid { order: 5; flex: 1 1 auto; min-width: 0; margin-left: 2.75rem; align-self: center; }
+        .crow:has(> .mid) .btn { order: 6; flex: 0 0 auto; padding: 0.3rem 0.8rem; }
+      }
+      /* B6: 診断要約の左帯／目立つ指標のミニスケール */
+      .diag-sum-list li.dsum-high { border-left: 0.3rem solid var(--zone-bad); background: var(--zone-bad-bg); padding-left: 0.5rem; }
+      .diag-sum-list li.dsum-mid { border-left: 0.3rem solid var(--zone-mid); background: var(--zone-mid-bg); padding-left: 0.5rem; }
+      .diag-sum-list li.dsum-low { border-left: 0.3rem solid var(--zone-good); background: var(--zone-good-bg); padding-left: 0.5rem; }
+      dl.kv .mgauge { flex: 0 0 6.5rem; min-width: 6.5rem; margin-left: 0.5rem; vertical-align: middle; }
+      /* B7: 深刻度バッジを信号機系に */
+      .sevb { border: 1px solid currentColor; }
+      .sevb.sev-high { background: var(--zone-bad-bg); color: var(--zone-bad); }
+      .sevb.sev-mid { background: var(--zone-mid-bg); color: var(--zone-mid-ink); }
+      .sevb.sev-low { background: var(--zone-good-bg); color: var(--zone-good); }
+      /* B8: ランキングの比例バー */
+      .rowbtn.rb { flex-wrap: wrap; }
+      .rbar { flex: 1 1 100%; order: 9; height: 0.3rem; background: var(--border); border-radius: 999px; overflow: hidden; }
+      .rbar > span { display: block; height: 100%; background: var(--accent); }
+      .rowbtn .rbar { margin-left: 2.5rem; flex-basis: calc(100% - 2.5rem); }
+      /* B10: 0件チップを淡く */
+      .chip.toggle.zero { opacity: 0.55; }
+      /* B11: カード棚の対象自治体数 */
+      .kadai-card .kc-count { font-size: 0.8rem; color: var(--dim); line-height: 1.5; }
+      /* B12: 県内カード行の割合バー */
+      .dtcard-row { flex-wrap: wrap; }
+      .dtcard-row .rbar { margin-left: 0; }
+      /* B13: スコア内訳のバー */
+      .sb-bar { display: block; width: 6.5rem; height: 0.35rem; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 0.2rem; margin-left: auto; }
+      .sb-bar > span { display: block; height: 100%; background: var(--accent); }
     </style>
 </head>
   <body>
@@ -968,12 +1090,12 @@
       <section id="view-detail" hidden>
         <div class="dt-topbar">
           <button type="button" class="backbtn" id="dt-back">← 全国の俯瞰に戻る</button>
-          <nav class="crumbs" id="dt-crumbs" aria-label="現在地"></nav>
           <div style="padding: 0 0.25rem 0.375rem">
             <input id="dt-search" class="textin" style="margin-top: 0" placeholder="別の自治体・施設名・郵便番号で探す" autocomplete="off" aria-label="別の自治体・施設名・郵便番号で探す" />
             <div id="dt-search-candidates"></div>
           </div>
         </div>
+        <nav class="stairs-nav" id="dt-crumbs" aria-label="現在地"></nav>
         <h2 class="title" id="dt-name" tabindex="-1">—</h2>
         <div id="nh-meta" class="nh-metaband" hidden></div>
                 <section class="panel" id="ux-say" style="margin-top: 0.75rem">
@@ -996,7 +1118,7 @@
           <div id="ux-say-all" style="margin-top: 0.4rem"><p class="note"><span class="spin"></span>一言を読み込んでいます…</p></div>
           <h4 class="ux-zone">分野ごとの一言</h4>
           <div class="ux-tiles" id="ux-say-tiles"></div>
-          <p class="note tviz-legend"><span class="lg-dot"></span>全国での位置<span class="lg-dot lg-pf"></span>県内での位置（タイルの物差しは偏差値換算＝順位からの換算で、真ん中が50。向きは課題の深刻度で統一し、右へ行くほど深刻度が高くなります。県内の位置は分野ごとの一言で、値のある自治体が県内に20以上ある指標でのみ出します）</p>
+          <p class="note tviz-legend"><span class="lg-dot"></span>全国での位置<span class="lg-dot lg-pf"></span>県内での位置（タイルの物差しは偏差値換算＝順位からの換算で、真ん中が50。向きは課題の深刻度で統一し、下へ行くほど深刻度が高くなります。マーカーとタイルの地の色は位置の帯で変わります（緑=小さい側、黄=中間、赤=大きい側）。県内の位置は分野ごとの一言で、値のある自治体が県内に20以上ある指標でのみ出します）</p>
           <h4 class="ux-zone">課題の領域（この町に当てはまるもの）</h4>
           <div class="ux-tiles" id="ux-say-domains"></div>
           <p class="note" id="ux-say-src" style="margin-top: 0.4rem"></p>
@@ -1023,8 +1145,8 @@
       <section id="view-prefecture" hidden>
         <div class="dt-topbar">
           <button type="button" class="backbtn" id="pf-back">← 全国の俯瞰に戻る</button>
-          <nav class="crumbs" id="pf-crumbs" aria-label="現在地"></nav>
         </div>
+        <nav class="stairs-nav" id="pf-crumbs" aria-label="現在地"></nav>
         <h2 class="title" id="pf-name" tabindex="-1">—</h2>
                 <section class="panel" id="ux-pfsay" style="margin-top: 0.75rem">
           <h3 style="margin: 0; font-size: 1rem">この県の特徴（一言）</h3>
@@ -1601,7 +1723,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               <li>主要道路: 国土数値情報 道路データ（国土交通省、2024年度版）を加工して作成（CC BY 4.0）。高速自動車国道等・国道・都道府県道のみで、市区町村道などの生活道路は含みません。形状は表示用に簡略化しています。県境付近では、振り分けの都合で隣県の道路が一部混入・欠落する場合があります。</li>
               <li>町名: 位置参照情報（国土交通省、令和7年版）の大字・町丁目レベルの代表点です。代表点は区域の代表位置であり、境界ではありません。</li>
               <li>郵便番号と自治体の対応: 日本郵便「郵便番号データ」（2026年10月30日更新分）から作成した対応表（120,725件）を同梱しています。複数の自治体にまたがる郵便番号（134件）は、最も多く含まれる自治体に寄せています。郵便番号からは自治体までが分かり、町域までは特定しません。</li>
-              <li>検索の索引: 学校42,896件・駅9,680件・保育所等／児童館54,465件の名称と地点を、同梱データ（学校はP29（2023年度版）、駅はN02-24、保育所等・児童館はP14）から索引化しています。</li>
+              <li>検索の索引: 学校29,344件・駅9,680件・保育所等／児童館54,465件の名称と地点を、同梱データ（学校はP29（2023年度版）、駅はN02-24、保育所等・児童館はP14）から索引化しています。</li>
               <li>条件のしきい値と診断の全国位置: 全国の自治体分布から計算した四分位（上位・下位25%）と10%ごとの区切り値を同梱し、実行時に照合しています。17時以降のバスの自治体集計は、GTFS節のメッシュ別便数から「人口のあるメッシュのうち最寄り停留所の17時以降の便が0本のメッシュの割合」として計算しています。</li>
               <li>交通分担率: 総務省 令和2年国勢調査 従業地・通学地による人口・就業状態等集計「利用交通手段の種類数・利用交通手段，常住地又は従業地・通学地別通勤者・通学者数（15歳以上）」（統計表ID 0003454513、e-Stat APIで取得）。常住地ベースの通勤・通学者（15歳以上）について、利用交通手段の種類数による排他区分（徒歩のみ／自家用車のみ等）の人数から分担率を算出しています。複数手段の併用は「2種類」「3種類以上」にまとめるため、手段別の合計は100%になります。「その他」は「その他のみ＋2種類利用＋3種類以上利用」の合算です。全市区町村を収録し、浜松市の新区は市全体の値を引き継いでいます。</li>
               <li>学習塾の事業所数: 総務省・経済産業省 令和3年経済センサス‐活動調査「産業(小分類)別全事業所数－全国、都道府県、市区町村」（統計表ID 0004005687、e-Stat APIで取得）。産業小分類823「学習塾」の事業所数です。原典にセルがない自治体（事業所数が0か、秘匿のため非公表かは判別できません）は未収録として表示します。</li>
@@ -1702,8 +1824,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
     <!-- ================= 同梱データ（gzip + Base64） ================= -->
         <script>
       // データパック対応表（チャンクID -> ハッシュ付きファイル名）
-      window.__PACK_FILES = {"chunk-meta":"chunk-meta.2ad181d1.gz","chunk-bounds":"chunk-bounds.62a57494.gz","chunk-gtfs":"chunk-gtfs.eade7c79.gz","chunk-gtfsrt":"chunk-gtfsrt.3f9dcd10.gz","chunk-det-01":"chunk-det-01.ebbc30ba.gz","chunk-det-02":"chunk-det-02.c665f871.gz","chunk-det-03":"chunk-det-03.521b676d.gz","chunk-det-04":"chunk-det-04.d7e8c8ed.gz","chunk-det-05":"chunk-det-05.7a209020.gz","chunk-det-06":"chunk-det-06.305d06ab.gz","chunk-det-07":"chunk-det-07.5529dc86.gz","chunk-det-08":"chunk-det-08.850b7bf0.gz","chunk-det-09":"chunk-det-09.d4505515.gz","chunk-det-10":"chunk-det-10.79a48381.gz","chunk-det-11":"chunk-det-11.935ef158.gz","chunk-det-12":"chunk-det-12.b30a510b.gz","chunk-det-13":"chunk-det-13.ed02c5de.gz","chunk-det-14":"chunk-det-14.bc977135.gz","chunk-det-15":"chunk-det-15.54820bd1.gz","chunk-det-16":"chunk-det-16.f1c150cd.gz","chunk-det-17":"chunk-det-17.fc74fe47.gz","chunk-det-18":"chunk-det-18.78dca622.gz","chunk-det-19":"chunk-det-19.cf2fb3e5.gz","chunk-det-20":"chunk-det-20.91bd4742.gz","chunk-det-21":"chunk-det-21.01bd0132.gz","chunk-det-22":"chunk-det-22.987794a4.gz","chunk-det-23":"chunk-det-23.e1775e42.gz","chunk-det-24":"chunk-det-24.f085bb4f.gz","chunk-det-25":"chunk-det-25.e8a3029d.gz","chunk-det-26":"chunk-det-26.16fff75b.gz","chunk-det-27":"chunk-det-27.abdb9669.gz","chunk-det-28":"chunk-det-28.539cf1de.gz","chunk-det-29":"chunk-det-29.4d89a55a.gz","chunk-det-30":"chunk-det-30.1ff324bb.gz","chunk-det-31":"chunk-det-31.6625f10d.gz","chunk-det-32":"chunk-det-32.2f2625dd.gz","chunk-det-33":"chunk-det-33.874686de.gz","chunk-det-34":"chunk-det-34.d5997b9b.gz","chunk-det-35":"chunk-det-35.68b4846d.gz","chunk-det-36":"chunk-det-36.b2459afc.gz","chunk-det-37":"chunk-det-37.0087d13a.gz","chunk-det-38":"chunk-det-38.dd6ee390.gz","chunk-det-39":"chunk-det-39.d389fb43.gz","chunk-det-40":"chunk-det-40.41520b66.gz","chunk-det-41":"chunk-det-41.36c00bbc.gz","chunk-det-42":"chunk-det-42.b5084128.gz","chunk-det-43":"chunk-det-43.70cd2549.gz","chunk-det-44":"chunk-det-44.a1b29fdf.gz","chunk-det-45":"chunk-det-45.08b6230e.gz","chunk-det-46":"chunk-det-46.87abe487.gz","chunk-det-47":"chunk-det-47.b4dbfb79.gz","chunk-rich-01":"chunk-rich-01.29067896.gz","chunk-rich-02":"chunk-rich-02.68611ae3.gz","chunk-rich-03":"chunk-rich-03.0bb2325b.gz","chunk-rich-04":"chunk-rich-04.894250d7.gz","chunk-rich-05":"chunk-rich-05.9c257b4d.gz","chunk-rich-06":"chunk-rich-06.d4548b13.gz","chunk-rich-07":"chunk-rich-07.4eccec3b.gz","chunk-rich-08":"chunk-rich-08.eb9e272c.gz","chunk-rich-09":"chunk-rich-09.6b80d52f.gz","chunk-rich-10":"chunk-rich-10.afe96d5b.gz","chunk-rich-11":"chunk-rich-11.d45dc412.gz","chunk-rich-12":"chunk-rich-12.a9f53dcb.gz","chunk-rich-13":"chunk-rich-13.ec0a14e9.gz","chunk-rich-14":"chunk-rich-14.ff939eed.gz","chunk-rich-15":"chunk-rich-15.fe028b46.gz","chunk-rich-16":"chunk-rich-16.eb83aaa8.gz","chunk-rich-17":"chunk-rich-17.e327e9de.gz","chunk-rich-18":"chunk-rich-18.cfc62967.gz","chunk-rich-19":"chunk-rich-19.14ac206c.gz","chunk-rich-20":"chunk-rich-20.b1376756.gz","chunk-rich-21":"chunk-rich-21.74ddadd3.gz","chunk-rich-22":"chunk-rich-22.4cbadbbe.gz","chunk-rich-23":"chunk-rich-23.ffd3a409.gz","chunk-rich-24":"chunk-rich-24.9ac27b4d.gz","chunk-rich-25":"chunk-rich-25.9c4fdb33.gz","chunk-rich-26":"chunk-rich-26.426fba20.gz","chunk-rich-27":"chunk-rich-27.248e0f82.gz","chunk-rich-28":"chunk-rich-28.1ed08016.gz","chunk-rich-29":"chunk-rich-29.79a052e1.gz","chunk-rich-30":"chunk-rich-30.a43ddc32.gz","chunk-rich-31":"chunk-rich-31.db3ef478.gz","chunk-rich-32":"chunk-rich-32.f14f141f.gz","chunk-rich-33":"chunk-rich-33.f3f3d9b9.gz","chunk-rich-34":"chunk-rich-34.2c1e1de6.gz","chunk-rich-35":"chunk-rich-35.2915f4b2.gz","chunk-rich-36":"chunk-rich-36.f96bf2f6.gz","chunk-rich-37":"chunk-rich-37.05f8de1f.gz","chunk-rich-38":"chunk-rich-38.7504041d.gz","chunk-rich-39":"chunk-rich-39.bfddd6ae.gz","chunk-rich-40":"chunk-rich-40.53aec985.gz","chunk-rich-41":"chunk-rich-41.6fbf5ea2.gz","chunk-rich-42":"chunk-rich-42.10d3eacc.gz","chunk-rich-43":"chunk-rich-43.86406a34.gz","chunk-rich-44":"chunk-rich-44.36755db8.gz","chunk-rich-45":"chunk-rich-45.6aab7fe9.gz","chunk-rich-46":"chunk-rich-46.fd13f654.gz","chunk-rich-47":"chunk-rich-47.e39dcdfa.gz","chunk-calc":"chunk-calc.27639443.gz","chunk-extra":"chunk-extra.9eea510c.gz","chunk-issues":"chunk-issues.7ec073c3.gz","chunk-pro-overview":"chunk-pro-overview.5da58281.gz","chunk-pro-01":"chunk-pro-01.8aed0afe.gz","chunk-pro-02":"chunk-pro-02.a42dac0f.gz","chunk-pro-03":"chunk-pro-03.9d5033dd.gz","chunk-pro-04":"chunk-pro-04.69dfc9b3.gz","chunk-pro-05":"chunk-pro-05.217c377c.gz","chunk-pro-06":"chunk-pro-06.5039aca1.gz","chunk-pro-07":"chunk-pro-07.a99195fa.gz","chunk-pro-08":"chunk-pro-08.a18994b6.gz","chunk-pro-09":"chunk-pro-09.a8010b24.gz","chunk-pro-10":"chunk-pro-10.bfc226b9.gz","chunk-pro-11":"chunk-pro-11.981e9ecb.gz","chunk-pro-12":"chunk-pro-12.cb157199.gz","chunk-pro-13":"chunk-pro-13.c238e33b.gz","chunk-pro-14":"chunk-pro-14.fd409eee.gz","chunk-pro-15":"chunk-pro-15.40c5f7cb.gz","chunk-pro-16":"chunk-pro-16.fac206e4.gz","chunk-pro-17":"chunk-pro-17.660b0511.gz","chunk-pro-18":"chunk-pro-18.e7b8cd29.gz","chunk-pro-19":"chunk-pro-19.cf46d223.gz","chunk-pro-20":"chunk-pro-20.82c88d3a.gz","chunk-pro-21":"chunk-pro-21.8f53269e.gz","chunk-pro-22":"chunk-pro-22.d7345166.gz","chunk-pro-23":"chunk-pro-23.cef39a84.gz","chunk-pro-24":"chunk-pro-24.118fb905.gz","chunk-pro-25":"chunk-pro-25.a25de5e1.gz","chunk-pro-26":"chunk-pro-26.676be6c6.gz","chunk-pro-27":"chunk-pro-27.bb9ffdf4.gz","chunk-pro-28":"chunk-pro-28.c77671c9.gz","chunk-pro-29":"chunk-pro-29.fc942b51.gz","chunk-pro-30":"chunk-pro-30.d64a300d.gz","chunk-pro-31":"chunk-pro-31.d714215f.gz","chunk-pro-32":"chunk-pro-32.b502b936.gz","chunk-pro-33":"chunk-pro-33.fc8904a4.gz","chunk-pro-34":"chunk-pro-34.fce14522.gz","chunk-pro-35":"chunk-pro-35.0042a7c3.gz","chunk-pro-36":"chunk-pro-36.f590db1d.gz","chunk-pro-37":"chunk-pro-37.8d3fd1f0.gz","chunk-pro-38":"chunk-pro-38.c9cdd630.gz","chunk-pro-39":"chunk-pro-39.9d3ac101.gz","chunk-pro-40":"chunk-pro-40.feb5b962.gz","chunk-pro-41":"chunk-pro-41.68cbb882.gz","chunk-pro-42":"chunk-pro-42.9017c44d.gz","chunk-pro-43":"chunk-pro-43.ada77d0a.gz","chunk-pro-44":"chunk-pro-44.2ae90d82.gz","chunk-pro-45":"chunk-pro-45.81ddc8a1.gz","chunk-pro-46":"chunk-pro-46.3fbf392c.gz","chunk-pro-47":"chunk-pro-47.9b35129f.gz","chunk-add-city":"chunk-add-city.82439dbe.gz","chunk-add-sheltercare":"chunk-add-sheltercare.9a8f1a3a.gz","chunk-add-mesh":"chunk-add-mesh.f4bcc439.gz","chunk-add-school":"chunk-add-school.f08b4407.gz","chunk-add-landuse":"chunk-add-landuse.dda3db28.gz","chunk-add-welfare":"chunk-add-welfare.0c9f4f3d.gz","chunk-addfac-01":"chunk-addfac-01.048373fd.gz","chunk-addfac-02":"chunk-addfac-02.9283c477.gz","chunk-addfac-03":"chunk-addfac-03.ef74b4f6.gz","chunk-addfac-04":"chunk-addfac-04.200371d7.gz","chunk-addfac-05":"chunk-addfac-05.cb2a730d.gz","chunk-addfac-06":"chunk-addfac-06.ce82bd75.gz","chunk-addfac-07":"chunk-addfac-07.c4ff3d35.gz","chunk-addfac-08":"chunk-addfac-08.c0530c1f.gz","chunk-addfac-09":"chunk-addfac-09.a795d6ce.gz","chunk-addfac-10":"chunk-addfac-10.a5b30a04.gz","chunk-addfac-11":"chunk-addfac-11.9346a5e5.gz","chunk-addfac-12":"chunk-addfac-12.3d88d94a.gz","chunk-addfac-13":"chunk-addfac-13.e3c887bb.gz","chunk-addfac-14":"chunk-addfac-14.ace1b32d.gz","chunk-addfac-15":"chunk-addfac-15.bd8f4d00.gz","chunk-addfac-16":"chunk-addfac-16.1d19eb04.gz","chunk-addfac-17":"chunk-addfac-17.a72ecb85.gz","chunk-addfac-18":"chunk-addfac-18.ed016a8b.gz","chunk-addfac-19":"chunk-addfac-19.3b603693.gz","chunk-addfac-20":"chunk-addfac-20.b38d2c42.gz","chunk-addfac-21":"chunk-addfac-21.70d7c378.gz","chunk-addfac-22":"chunk-addfac-22.01d76dc3.gz","chunk-addfac-23":"chunk-addfac-23.2a10a690.gz","chunk-addfac-24":"chunk-addfac-24.eae18aa5.gz","chunk-addfac-25":"chunk-addfac-25.84b86b49.gz","chunk-addfac-26":"chunk-addfac-26.fb915f65.gz","chunk-addfac-27":"chunk-addfac-27.070f5c0b.gz","chunk-addfac-28":"chunk-addfac-28.0308eb38.gz","chunk-addfac-29":"chunk-addfac-29.8dd4a06a.gz","chunk-addfac-30":"chunk-addfac-30.65f25f5e.gz","chunk-addfac-31":"chunk-addfac-31.708213b5.gz","chunk-addfac-32":"chunk-addfac-32.c70b2304.gz","chunk-addfac-33":"chunk-addfac-33.3afeb850.gz","chunk-addfac-34":"chunk-addfac-34.de2b02e2.gz","chunk-addfac-35":"chunk-addfac-35.c1e5b116.gz","chunk-addfac-36":"chunk-addfac-36.5731ae5f.gz","chunk-addfac-37":"chunk-addfac-37.7d6acc3a.gz","chunk-addfac-38":"chunk-addfac-38.010f8a0e.gz","chunk-addfac-39":"chunk-addfac-39.dedf91c6.gz","chunk-addfac-40":"chunk-addfac-40.7d4a09cb.gz","chunk-addfac-41":"chunk-addfac-41.b6e55541.gz","chunk-addfac-42":"chunk-addfac-42.a6a17fee.gz","chunk-addfac-43":"chunk-addfac-43.1aa2f010.gz","chunk-addfac-44":"chunk-addfac-44.ff84442a.gz","chunk-addfac-45":"chunk-addfac-45.0e05920c.gz","chunk-addfac-46":"chunk-addfac-46.387a4567.gz","chunk-addfac-47":"chunk-addfac-47.730e0973.gz","chunk-cards":"chunk-cards.2678b680.gz","chunk-bus-01":"chunk-bus-01.0d4efe51.gz","chunk-bus-02":"chunk-bus-02.a6a9d374.gz","chunk-bus-03":"chunk-bus-03.d53894b4.gz","chunk-bus-04":"chunk-bus-04.8699fffe.gz","chunk-bus-05":"chunk-bus-05.4f9bfdcf.gz","chunk-bus-06":"chunk-bus-06.96cfe318.gz","chunk-bus-07":"chunk-bus-07.9d39293a.gz","chunk-bus-08":"chunk-bus-08.7cf42015.gz","chunk-bus-09":"chunk-bus-09.6d1a490e.gz","chunk-bus-10":"chunk-bus-10.2165e654.gz","chunk-bus-11":"chunk-bus-11.0e244071.gz","chunk-bus-12":"chunk-bus-12.6c108f00.gz","chunk-bus-13":"chunk-bus-13.d3d9d0c0.gz","chunk-bus-14":"chunk-bus-14.dd699bd4.gz","chunk-bus-15":"chunk-bus-15.96e39029.gz","chunk-bus-16":"chunk-bus-16.1a9d2eee.gz","chunk-bus-17":"chunk-bus-17.e5dc51f2.gz","chunk-bus-18":"chunk-bus-18.d7c77ead.gz","chunk-bus-19":"chunk-bus-19.2518b0b6.gz","chunk-bus-20":"chunk-bus-20.b85d6b82.gz","chunk-bus-21":"chunk-bus-21.68d2e8be.gz","chunk-bus-22":"chunk-bus-22.2777275e.gz","chunk-bus-23":"chunk-bus-23.bd33b061.gz","chunk-bus-24":"chunk-bus-24.f29ad208.gz","chunk-bus-25":"chunk-bus-25.23a2cb08.gz","chunk-bus-26":"chunk-bus-26.1790e6c0.gz","chunk-bus-27":"chunk-bus-27.91e8822c.gz","chunk-bus-28":"chunk-bus-28.f3b63d88.gz","chunk-bus-29":"chunk-bus-29.4bd37ff0.gz","chunk-bus-30":"chunk-bus-30.42960322.gz","chunk-bus-33":"chunk-bus-33.03abd585.gz","chunk-bus-34":"chunk-bus-34.8667278a.gz","chunk-bus-36":"chunk-bus-36.1e6efebb.gz","chunk-bus-37":"chunk-bus-37.2c2edcc7.gz","chunk-bus-38":"chunk-bus-38.9c8c8c88.gz","chunk-bus-39":"chunk-bus-39.88cce696.gz","chunk-bus-40":"chunk-bus-40.d0bee1d9.gz","chunk-bus-41":"chunk-bus-41.6dfbe30b.gz","chunk-bus-42":"chunk-bus-42.0589c7dd.gz","chunk-bus-43":"chunk-bus-43.02967dd1.gz","chunk-bus-44":"chunk-bus-44.9e236778.gz","chunk-bus-47":"chunk-bus-47.10cf3e63.gz","chunk-rail-01":"chunk-rail-01.b8d486a3.gz","chunk-rail-02":"chunk-rail-02.926d65aa.gz","chunk-rail-03":"chunk-rail-03.d5237425.gz","chunk-rail-04":"chunk-rail-04.95aa4567.gz","chunk-rail-05":"chunk-rail-05.d6f196bf.gz","chunk-rail-06":"chunk-rail-06.de14f0af.gz","chunk-rail-07":"chunk-rail-07.6c36b8bd.gz","chunk-rail-08":"chunk-rail-08.a8359fff.gz","chunk-rail-09":"chunk-rail-09.ee994eb6.gz","chunk-rail-10":"chunk-rail-10.bfa061a5.gz","chunk-rail-11":"chunk-rail-11.534149fe.gz","chunk-rail-12":"chunk-rail-12.577ae479.gz","chunk-rail-13":"chunk-rail-13.067d1ffc.gz","chunk-rail-14":"chunk-rail-14.1f20323c.gz","chunk-rail-15":"chunk-rail-15.f32503dc.gz","chunk-rail-16":"chunk-rail-16.efe8a77e.gz","chunk-rail-17":"chunk-rail-17.f3da723c.gz","chunk-rail-18":"chunk-rail-18.257dba3a.gz","chunk-rail-19":"chunk-rail-19.92058bb3.gz","chunk-rail-20":"chunk-rail-20.bc9fa8ed.gz","chunk-rail-21":"chunk-rail-21.09a9b3bf.gz","chunk-rail-22":"chunk-rail-22.317cd53c.gz","chunk-rail-23":"chunk-rail-23.e86006a6.gz","chunk-rail-24":"chunk-rail-24.38506758.gz","chunk-rail-25":"chunk-rail-25.8858a074.gz","chunk-rail-26":"chunk-rail-26.a449ee1e.gz","chunk-rail-27":"chunk-rail-27.a2e254d1.gz","chunk-rail-28":"chunk-rail-28.17daf047.gz","chunk-rail-29":"chunk-rail-29.2b17bf1a.gz","chunk-rail-30":"chunk-rail-30.5439f180.gz","chunk-rail-31":"chunk-rail-31.a75c71d4.gz","chunk-rail-32":"chunk-rail-32.87b01932.gz","chunk-rail-33":"chunk-rail-33.a16ef8f6.gz","chunk-rail-34":"chunk-rail-34.d9417d2a.gz","chunk-rail-35":"chunk-rail-35.6614f829.gz","chunk-rail-36":"chunk-rail-36.39f4cf7a.gz","chunk-rail-37":"chunk-rail-37.89d6b4f9.gz","chunk-rail-38":"chunk-rail-38.cfca7d11.gz","chunk-rail-39":"chunk-rail-39.56ab1589.gz","chunk-rail-40":"chunk-rail-40.39d98e14.gz","chunk-rail-41":"chunk-rail-41.93b7b50c.gz","chunk-rail-42":"chunk-rail-42.be872771.gz","chunk-rail-43":"chunk-rail-43.54970482.gz","chunk-rail-44":"chunk-rail-44.a30c6b91.gz","chunk-rail-45":"chunk-rail-45.4f6f1db8.gz","chunk-rail-46":"chunk-rail-46.4a34a086.gz","chunk-rail-47":"chunk-rail-47.2105db08.gz","chunk-rail-overview":"chunk-rail-overview.f5cf5708.gz"};
-      window.__PACK_INTEGRITY = {"chunk-meta":"2ad181d1da79e64001cb0628001033f83540d7861cfc42686be4a31f27297100","chunk-bounds":"62a57494ed3a01f8fce1295c0dc56fd5f5eeb149f05a917140f7e941a09cc6fc","chunk-gtfs":"eade7c794b081954073b29cce1934f3ec38558d41f4225d4fb18a7b68b69061e","chunk-gtfsrt":"3f9dcd10be6883885fb4fffbc653235761a90d2049ad3c0bc1a0a6a35a67c2ab","chunk-det-01":"ebbc30ba4d4a9f5ac3ee42d40f775ae624017de642b40c93e39164cc9b3f7e78","chunk-det-02":"c665f871932a74fc0259faea11a3405b7a132660a4c2c90dc891287dadde336a","chunk-det-03":"521b676d9b339476d467f20859cb8f04417fe6883ef86226dd81667c75630ab8","chunk-det-04":"d7e8c8ed7d2e8d225a56be0d2a3b7ee9b3bd8c0a5f03296257c6765c37a72c49","chunk-det-05":"7a2090206b006b67c859f5ac7565944686abe5e9adc1e0110d353728918853b5","chunk-det-06":"305d06ab22d6e101ed0e2e064a3ab55f7f7f22f40e08038884b59a20c8b5cbd0","chunk-det-07":"5529dc86821936e8a0bac03446ee0de8bfc6a02e4ddb0e2dfdada8be5e63b2e9","chunk-det-08":"850b7bf0dea26761cfd088d6c850c9a68df2aee7d6e748dc5062a84130d7ec6b","chunk-det-09":"d4505515e31c8e767df4462d4b2c74e5ddae857e42721d9abfdab1baac1da6ad","chunk-det-10":"79a48381b0f741dc6afc65744f819b131dcc85cd8b2f591716941eadc0e8e26c","chunk-det-11":"935ef158b8703bd4989098f4bb24a0754ab4c2356b521e98eca180768efb3e02","chunk-det-12":"b30a510b17e4918bfad75796a0be5eb767fc18e89938a5a19b1cfb453fcf2def","chunk-det-13":"ed02c5deb0d576400ed3b597d68fc7b915780e15337cf1699347c70778e8c15f","chunk-det-14":"bc977135253c90b2a473d1fbc77a2a89ee43c762a638eef8a6757b1e7a8ef6c2","chunk-det-15":"54820bd1629dc83af0dc4675018fceedf905199456291254331759aa80b0b808","chunk-det-16":"f1c150cdbc9c0d230f7829054b971cb2f3e60e0ef656722d27ef8ef8b3ee1039","chunk-det-17":"fc74fe4732f12198c626210967c2304b5371a067fdcf854d3f0d45b87c56d95f","chunk-det-18":"78dca6229cc0eb72ab7cf49a388ff7644fa3a7501fd436fc196dd8082181f55c","chunk-det-19":"cf2fb3e519c90c688543b31963eb683c0ffdfc67a5006f88c4ff86d73c69856a","chunk-det-20":"91bd47428907277e178947f24a10ce248a5e3d391da4fc101cb8488fe2630f67","chunk-det-21":"01bd013279d7a0113eb947b7056a8a5bad51a8165d227f33c8f122757b93d56a","chunk-det-22":"987794a421937d745d01f6b788328c4488c5ad548c72ee32992de579e10834d4","chunk-det-23":"e1775e42246df889c62f6f6373fa148127720993ddd1dc42f8c7141fba979226","chunk-det-24":"f085bb4f7933871ea81cbda863a97b0b7cc252272f5c75a272ed1502a101b936","chunk-det-25":"e8a3029d0df2e05efe06563588bc8e365b4115246dade062b20a42e3f34dbd7f","chunk-det-26":"16fff75be02e8bd093e630e406ac8ebb6178ccf66cf6bb9a978fe595c411a819","chunk-det-27":"abdb9669de57dc471f3b178ec43368674efc6c2cd084b040f24f44aebdd7efa7","chunk-det-28":"539cf1de9db1d343d7396010208a5f367e035b582bd83a5d2dfda30abb78beb7","chunk-det-29":"4d89a55a49a7a9ff637bdf7cbb0c0f2280e253af4794a45563c5f2b121f34e2e","chunk-det-30":"1ff324bba7fd88326ced2de8a63e0f0cd3db174399d2df5bd0989cd8dfc09472","chunk-det-31":"6625f10d27e8de1693a6107729904c88f7ad9af6c4c9c0c7d3372f9bb44fd3e9","chunk-det-32":"2f2625ddcd05c6750c854d503b79024b03ed227b9b3079f5f6b45d1307971fa2","chunk-det-33":"874686de1286c9a3a2ebdc609df847a184e4d0829de6926f426bfe0b15fb18cb","chunk-det-34":"d5997b9b9445fa84754d65691e0415e14bd5c683d5209fab1391205f761c64be","chunk-det-35":"68b4846dcf79dd2519ec7e864dc0f7a97a93193f7da1ebab9ef8b89990bab6a5","chunk-det-36":"b2459afc257d8152424931256af2719dcc35d3d80e32a284c88c3b9c69c8f4e7","chunk-det-37":"0087d13a8d6f02872a46b1a9247f72acf729e7c7c678f7aab0d0602b69b397f3","chunk-det-38":"dd6ee39094a80393264bafa9da6e010b018da032eb1786572815693cef07feb0","chunk-det-39":"d389fb439a9403215d314d8cb8f2645239ba5bb39baa54cefd3eebce7f7e05ef","chunk-det-40":"41520b6602ef72edcf2f2749ba38f9dd01205007af51b654ea16752057febca3","chunk-det-41":"36c00bbcc9cd06791ec05d17b5b88e291292969e281f448fbd21443d8b1ba635","chunk-det-42":"b508412862ea0c0859de8add59f1388440211dd6f0a6368743b5e28d9b3a26c2","chunk-det-43":"70cd254916382df4b7c1b2837966ca1c4a131cd6deac799a3dfd3e639b7d48fd","chunk-det-44":"a1b29fdf3b9ac07ed1fc45e02e668e32b596fc8e6a4f347d1d4553538249a1c3","chunk-det-45":"08b6230e548a54b985a1d879b12c7d7633f4398a4ec6c1282cdb108accae55db","chunk-det-46":"87abe48734a4368e39cb2b59853951980f391233a2ec44407eb1253aa43b34fe","chunk-det-47":"b4dbfb790a4d220956c885208cb66011cc8ab76577ee53b9a31185e7842b765e","chunk-rich-01":"2906789642e207950cae2e6f70a137171f171bdc901372e97ddfb77b48ec32fe","chunk-rich-02":"68611ae3982d1bac302f4df77239d86de31a2e0a227dc2b6d6a0d6a27868d1ff","chunk-rich-03":"0bb2325bd939d591e25f81bc3d92b8918c8544cf0ba56d7f3d57c1a2e43f725e","chunk-rich-04":"894250d7f41f57d605269004745da29b2b4b3c92ac6500d59753caeb04cc9dd7","chunk-rich-05":"9c257b4d48a58e5852d5d4bdb6de12f7cfa0acee0bdb05e0dced9c3f1e37d375","chunk-rich-06":"d4548b13f6be0a2410e9b3297e50cd850ee12b26d35b41affaeb2d9dbd2520ba","chunk-rich-07":"4eccec3ba946dd98be3174a6fc4ae811f9e2abec43d1ce247d2f3ff0cf5e3f87","chunk-rich-08":"eb9e272c01368e018fdc3a7eefb0193d86ae164400f90070cbd9a79a0e61c9e7","chunk-rich-09":"6b80d52fee283dc6ec8e0f6f3b9af6bd54e44d5cfcf1066d85a0212a86b9723f","chunk-rich-10":"afe96d5b05c08186a593f1189f7c13f6b1322d9993c9f78adb9161e456ca96af","chunk-rich-11":"d45dc41278a1806a2763943ebbb8f141bc18f1c905431c248486744c443761ad","chunk-rich-12":"a9f53dcbe373bbb51ee4ad6a108d8613ca66cfb92214078a7c440fabfd2b3d06","chunk-rich-13":"ec0a14e921ba9d7c1bf4784d95ab7843ac4990e266508bc2a2f865a425d966d1","chunk-rich-14":"ff939eed9afa519335b80ceca299928167d5a95bb291635cacf5f9421f64bb94","chunk-rich-15":"fe028b46baef52dbc07cbd6560ed641c0ef46db483eb88a6fcf992afa1b2c6b4","chunk-rich-16":"eb83aaa86d0df7cada21acab803259cb3f749a8f65b0192b859a630b65a657d5","chunk-rich-17":"e327e9de4d1670cf5b5043e136a550c73d7ac89589cd6c151c8f1ca1135e7fc1","chunk-rich-18":"cfc629674bf931f9ebbe219081aa2b04a32c5d11ca92966152bacbebc408a7ec","chunk-rich-19":"14ac206c62f55b9d87ddfa60cf8211e5f1b33ed141dd794f06739d320419b776","chunk-rich-20":"b1376756c7b8f446dca21644d1369964c85eaac9d99e1ed94698f4c7acf6e6b6","chunk-rich-21":"74ddadd3c899a53f102a3fcd44285ea8f529bbd6f642815fbb61bb6edbb32157","chunk-rich-22":"4cbadbbe71e36c8bd169bc12d46a48ba1c1ae21b94502b25e285f435870154f9","chunk-rich-23":"ffd3a4095591df61d799616b26cabb23ba697519b23071ed7cbd7fe784215a9c","chunk-rich-24":"9ac27b4d271dd313173683c984acb2315d98fa8281e4cce7f39c37b8e4f94489","chunk-rich-25":"9c4fdb33d981d5d40ddc538e8c4aedb86e1a3cd8397d5e071ad6fb34484a5358","chunk-rich-26":"426fba204a2f084f4aac8b35335762393da57515a7878917e600ec8d9911d48a","chunk-rich-27":"248e0f825d6fdda54d21a21f3ebdce005bda33b3aade9e2e878cb7368774c5a5","chunk-rich-28":"1ed08016d8ae1ea2a712f578ae089ddb5299ebed2ed3e1c558e7498d5332bc29","chunk-rich-29":"79a052e10a508c35d3bba729ea08617e49fb37bd2e14f1383381cae83be49e43","chunk-rich-30":"a43ddc325a11cc5e6e634a46faac7c881aae02de67917083dc9e714a1c371305","chunk-rich-31":"db3ef478c8d9bfc7c08d968b6b07741c52ac1ec80ae3175b469b4d201502d28d","chunk-rich-32":"f14f141f7b50497f930f42168272e27a9059d808068b87690e1bf9e42da7b196","chunk-rich-33":"f3f3d9b918b1be085b0669857e7cc34fec6c456156363d1db7bb310e2a36c6d5","chunk-rich-34":"2c1e1de67945981ae502c1b0fcda31d5c57e2dc9892eacf3aa861cf81b262a80","chunk-rich-35":"2915f4b2393768b4bd840284a4037acac3be630622389002d8c39f3adfb020ac","chunk-rich-36":"f96bf2f6255d749ef14beac7a0d0d6620c40160f7f983e13dd6f4b46de00956e","chunk-rich-37":"05f8de1f7bbfc1cb1c8ed93e5523001b4792aeec1c1a8182795918e792e4eda8","chunk-rich-38":"7504041d963c4b33e0a26a456a2b76ec2c658cecaa3302b40813a3d04eff8ab9","chunk-rich-39":"bfddd6ae277b745beb99ebcc8e64ff3124605d4a54a7cda888ed9adcb0d00fdd","chunk-rich-40":"53aec985b7154bb2b14c38851bdf4eb2ffeddf13ad29e05a78c14abfc342ae34","chunk-rich-41":"6fbf5ea2908af2da6c6ea7f24bbc469ca7897509e1d8c2c9b9d3cc6ff5fc7cf5","chunk-rich-42":"10d3eaccb0b24fb6acbef31983cd7252203fc7465a56c88dc121212fe1d15e07","chunk-rich-43":"86406a344107e1b222b6b3794bec2b2b84ae979945481465fea1ef03384548aa","chunk-rich-44":"36755db842efac66159b2736ccaca7ab9b393332406f4a0a6d375ce5daa87d70","chunk-rich-45":"6aab7fe911f71537cc3175bb7aa815543bf1554bc7f9c74e95f854a22edf81d7","chunk-rich-46":"fd13f654c3b3854f1afca587e4eb5f4727d3982850bbaf3c11bae2a1f68b5809","chunk-rich-47":"e39dcdfa8b438d90a85ff9000df72d7d6a05b8483f2f002f0786b4ba54d5740c","chunk-calc":"2763944397d879584ac4e732a7d09ddbbd4cf06fe3a970e420e14947aaaa42c4","chunk-extra":"9eea510c7dc8bc30f82f90c2ea11775f10f341ef59c8b30da7262a7a4b6aaf88","chunk-issues":"7ec073c3b3c5516f657e9d28c6e92efcb1bd232c2c90db119d4e742419402a61","chunk-pro-overview":"5da58281f406e097109c920830d99808c15e2339214aa3ec9579f4aa50b26928","chunk-pro-01":"8aed0afeaa33f9489588d6df677ff0fd1758b24a01a21413a231ecf84e6cbcc0","chunk-pro-02":"a42dac0fc845706a85e7f656b88ad2a3c931e06bf63fc8568ac7ecb9e6628f6a","chunk-pro-03":"9d5033ddef09a491c2aa48874885f0cd00f41cf6290bd914adbd96430a1dc4dc","chunk-pro-04":"69dfc9b353919de08884d84a61d9592da52925839f2e85c8f6033ff4471da340","chunk-pro-05":"217c377cadbff5812a25344383893385898bbdb7b534d98b511dc2156239fe8b","chunk-pro-06":"5039aca1991e8213d9b216fa92d683f8425843b6219376d13c278ef476c1c6f0","chunk-pro-07":"a99195faf526b912cf9dc6d9adc44f850ad87f969c86f3c96999622b7451b90d","chunk-pro-08":"a18994b6780fc92473c2e692e2a7ad0db6d2a6f605969c6313b4badaea1254c5","chunk-pro-09":"a8010b24f239fd863c647d8ea9f0c8cd438a4c8f6835fb6670596137f07427db","chunk-pro-10":"bfc226b95b473dee3489d584c8a703229063e8328851eb488a7a53b44c0ac0eb","chunk-pro-11":"981e9ecb7cd3fc743e670e1fcbb632227baa12134f443fc219e652e9d08fad1c","chunk-pro-12":"cb1571999141e393d5865e4a09fd7cd432e4c9be88db00a7c88c6a8ba2f8f1b1","chunk-pro-13":"c238e33bf9f6456ae2dc29381d17ebb385e556eb4c7b1369899beb7ddcc1c944","chunk-pro-14":"fd409eee9c4226d8268a754bfcf23f30818680efc1caba6b413eb818de0551b3","chunk-pro-15":"40c5f7cb681961fe712416cbdabc78887d26b28db95729ae09ec4dd25a9322b1","chunk-pro-16":"fac206e452a4723c550d6e042430223b83107f081e5f3e748fca0ca980ecba84","chunk-pro-17":"660b05114b7bd1b25a643cfe6902e38f87b17f82d016bb8471a87cbb10ceb203","chunk-pro-18":"e7b8cd29c444735d43f251f12285e04e4cac93425c6fa54adee2f6ea2e6fe9ed","chunk-pro-19":"cf46d22301a73eaeb66a3bf24e13b4686370735e16d705754fe8bc65faf06aa1","chunk-pro-20":"82c88d3adfc8289adee9a46e3e9f7bda93c07e7d8f7e1c854a1e190cab83413a","chunk-pro-21":"8f53269ef69a0ccb33263ef702ff1f4ce2ce5e7da88428aca4a2a43aa051d6e4","chunk-pro-22":"d7345166e304e93a38255d007ab8fdd3e0539f9486aaaaa3269f0217bf627d82","chunk-pro-23":"cef39a84cc8558b7f03f2db30b9e1d34055c7e184a1edf9e1b392169a47eab07","chunk-pro-24":"118fb9058cc4f02daef57b549efb3e7e476c1c72cdd767d2c0aa81a7db842fc1","chunk-pro-25":"a25de5e1908085e4586d9051805bb9373a2c393ef5fde0695e63db3159000219","chunk-pro-26":"676be6c6a031164111c9af7b5efd1a2dbfccbf8e37479fe8afc4f9adcccee66a","chunk-pro-27":"bb9ffdf49f4cc0de67cc16545a243308510cff647812782deb2e8826ab0fbc75","chunk-pro-28":"c77671c978df029589e82cf3d7adac90b36a10ea7720eaee7d803bccd451a617","chunk-pro-29":"fc942b5199f1935f11e3f6f9bd284a6b87f85d0efb03d029a426e734edb0b795","chunk-pro-30":"d64a300df749674f49b95d3c06cfaaccac52ba9540d4a46ea46be91a39b5d9a3","chunk-pro-31":"d714215f120292600adb40dae6af30fc3e3a6d038372aa8c1e5d93e2c8cfe987","chunk-pro-32":"b502b93609ab51a7281c3bad29bf465f04b9a97647cdc10bcb1ad91d516adc2e","chunk-pro-33":"fc8904a4a7a4f07f19f8702d9cb4c2d6878035080b36537a20347abf9723702e","chunk-pro-34":"fce1452219f7c76bdb9c74bbfc4d8a0ef9a229c19fcfb67d8d42091e05c9dd81","chunk-pro-35":"0042a7c38f805cfc38cd230e5d28da023efb03d37757cfa58c76c0b8f29d546a","chunk-pro-36":"f590db1d5662f38460d10c36b55c0e20a67d500ae1c5277bca56c254f2e46908","chunk-pro-37":"8d3fd1f094a41f1497db2fee37110ff7a5fa9734326869a0339f3f69b6e1aaa5","chunk-pro-38":"c9cdd6301df6af3be3b40b73c5b0af4cd36e4181cb1ca79d28235b4dbfd431cd","chunk-pro-39":"9d3ac1016b9d39e2d37a7e1ec8a85764ded7c733519d3d422066334644d3d915","chunk-pro-40":"feb5b962978d85f515f726233dce461db1c44601405c489f14a91b122533292b","chunk-pro-41":"68cbb882b18fad37a73cbe43dd8609085f46b9e7f64a938744b637d5e976c0f9","chunk-pro-42":"9017c44df3116b491beb3364a370ac098ff37c4c84e0abc49b6fbac1a1342134","chunk-pro-43":"ada77d0a9880bc0d1e87e3ec5ebc571f73b9670e1aea06dc2d6b40fd733697aa","chunk-pro-44":"2ae90d8263d6cfbc8b5116a7b89ea450c7cf2514d8fcd6ea510556f80672fd4b","chunk-pro-45":"81ddc8a196a44776e3b582876b5b7f004a0bc4e5140edc26803086af419b83a8","chunk-pro-46":"3fbf392c2bebf24c55842c635ec8282a6a0ba391542eb689199a4d73648e3948","chunk-pro-47":"9b35129f66f11fa9e7146ea1ebd40bc9fc706e9294a5441730b67214560ba7e7","chunk-add-city":"82439dbeaf1f3606e95ae939ec3578211fffd61351a496d4f48d9acd8eca4f50","chunk-add-sheltercare":"9a8f1a3ad01e5f1599413ce10a8ed6277e65f862c476b6fc0c4aa32f07ec9b06","chunk-add-mesh":"f4bcc439668724027414f4477393418573e00e9948465cd05ead96b167b42e1d","chunk-add-school":"f08b4407aa21824e3e2b31a92450845dc902aeb8da0407187eafed6b108686e8","chunk-add-landuse":"dda3db285d4743b1bf61e2e4b2e6b63872eceb193137446e220ba993e6319500","chunk-add-welfare":"0c9f4f3d6960361353b82efbb2c72baecac902742389b354c34138d5b5003bc4","chunk-addfac-01":"048373fdb7c48a9b4376a0629e228a45235cc1d62bc9aa223806da05383443e8","chunk-addfac-02":"9283c4776fdfd9f4fdbce2dfc6c07c22954afa0e740397b0fa9838bc027a9b0a","chunk-addfac-03":"ef74b4f63557ccbd9e919817513236dc3e3d434b3996fd869ad48f1cefea8f3f","chunk-addfac-04":"200371d7011ec2cc6a9b9e246aca0d72be8e19a91cc538379150fe306df1a28b","chunk-addfac-05":"cb2a730dd35e6bc2b39c1258f4bda91354aeac7f7608893a61e2f63306a4a745","chunk-addfac-06":"ce82bd758e53681acfe73205dccf78a15578553718119bfc0d6bb3f3aa73bcbf","chunk-addfac-07":"c4ff3d35a8c8280afc59b9f9077f6bde34bbc11e3ab7c2ed7c4370878cfa08b2","chunk-addfac-08":"c0530c1f1c28e8c0fad2a3549c680324af9cd975135de812ee3cfe0f96fb4429","chunk-addfac-09":"a795d6ce212317f6b62d84ceb3f3652277d094bd9378278a3a8d1d9969f2a27a","chunk-addfac-10":"a5b30a0424f852fc24556fc550788a2c8f8de19fe024857c101e1ae602302bfa","chunk-addfac-11":"9346a5e58322cdec202cb84b5cc7e3428dd9db5530019d982c32cf67aa0ecb30","chunk-addfac-12":"3d88d94a4cfdfb66017260efdba26d093a23e4feec3e8d6ad755e693fbdcfcf7","chunk-addfac-13":"e3c887bbdb7a19f24a97fef4748a71e215b9ab05d6eb8df5f3d65ab308030b66","chunk-addfac-14":"ace1b32d085bf8d1f7e8ff94163de965d8bac2258afa85367f1a16cde409d508","chunk-addfac-15":"bd8f4d00be6ab88efbe85155d70086f3d17657eccdfb7a10382fcf5a46aa5450","chunk-addfac-16":"1d19eb04d600f8a4a5208a00806f8f054844811bb2205c21a8bead027e44a7dc","chunk-addfac-17":"a72ecb856641d2f0aeda584964db616ded1528a5c887286465101c190f5c8e8b","chunk-addfac-18":"ed016a8bf5fef1529bdb931040239fd3027755c97ea1b3fc3d3727775cc0ee83","chunk-addfac-19":"3b603693d2b34b42a5ffbeb3aca0505919d568527dd4eee65f281556fc199398","chunk-addfac-20":"b38d2c42175ac35ecf8caca1edf455f48f3583191dd80606a6a96081b82a283f","chunk-addfac-21":"70d7c3784433bbce23a8682a1eab52c5ee1aa21045a0dfbd808b074d539875cf","chunk-addfac-22":"01d76dc319b6b41b1897d6d76f76516194afcb133232b3a8eab0e6590ef6bd67","chunk-addfac-23":"2a10a690db89f01bb78c11fcccd8dcf463117b5f2285371e61b6c9ca90ad2239","chunk-addfac-24":"eae18aa5e23ac5fe2710822b63c273ed109a82586feed0e74ac98913b630074d","chunk-addfac-25":"84b86b49e5aeaafe27b447afe5fce756b935e9094da6b4d2da0f44a9450e2f6c","chunk-addfac-26":"fb915f650cd75eaea071f38af57235ba6ffb933d3b42c8f813af35d8f27f94cf","chunk-addfac-27":"070f5c0b3eed82a17b77742775e657ab2d895cc2d20d524a5cde25a906072c61","chunk-addfac-28":"0308eb3840a8ef8bc6fd532ab906f649ffdfc61d01f91c80e738de63d118164a","chunk-addfac-29":"8dd4a06a8f33dbffc2f6819ce5a186a32ae022acc8c8a68bd57aebb8c1996313","chunk-addfac-30":"65f25f5e5143fe4a461cf4e946662a90d97787b892095dac22495093e615b79e","chunk-addfac-31":"708213b5e34f1c96e30d613148eb2690e3b7c57ca00e08f536d19cf3a0674f24","chunk-addfac-32":"c70b23040da17166aefc502a610c178f84f65f5453089c955395f43df90df531","chunk-addfac-33":"3afeb85016412070834b23f568e066ee2d203c0ca7d0cbafc06e363b7cd5f33f","chunk-addfac-34":"de2b02e2fbbf5c77977133a0e1163a053ed7df63b58591b9fc240a3c2c683e48","chunk-addfac-35":"c1e5b116df10d87e0d7782f577adc19f2d9705a0b86e0d9a9543553a32d9990b","chunk-addfac-36":"5731ae5fb5fd29760a8c5f77d67d836e765e6bf83fb044ba269649a2a182ca99","chunk-addfac-37":"7d6acc3af54bc51e778b7543f2a9952673919dbe2a2143f248408f08406410ad","chunk-addfac-38":"010f8a0ef0335106ad31e644f038b54553df569899f49d95bd30598c52674de1","chunk-addfac-39":"dedf91c6c66d33715553f7287931ea7ac62cd0b95fed1a530562acc13bac71f1","chunk-addfac-40":"7d4a09cb3c4363b0e0f9e2b9540084490899adb4652a173329638b4736190f88","chunk-addfac-41":"b6e55541f287bbdde8c98eaef87427a17be936a9cef0818db5f26b603f512de1","chunk-addfac-42":"a6a17feed9424e74cbd5166ca7e0dca85f841321142c1cb5d7c85e55ad031181","chunk-addfac-43":"1aa2f010167019476d1e69afb3a11ec60646632afeaef42f277c4219945d2837","chunk-addfac-44":"ff84442afe84def003bf18887ce4694dd00a708fee38a0dba9754da8055a0fe1","chunk-addfac-45":"0e05920c2c4ed81c6240c993ef2d089ce69d60f887b27476f1c7a65411f31b3f","chunk-addfac-46":"387a456762de023d20e859382aa8e85a27b16faf3d9040ab5424218a5a786a7b","chunk-addfac-47":"730e0973d5b8033c222ff9552517aa96f831feb5b9760a8046d0b1b35a3dbf5f","chunk-cards":"2678b680405acffae9a49efc1c7b6a9f3ed1a5ee9dbefb56fc35cb6fdac649b6","chunk-bus-01":"0d4efe51726618180fcdc0c0a2a156981ff96d0255ffb279453fa817bf8391ef","chunk-bus-02":"a6a9d374cef3c88312ed530bd2550a9132abd1b312a930cb56d5255b9c19e7f6","chunk-bus-03":"d53894b445b915b4f036a5f09553d4b6ae3386f4360bad38bcad68907ebd5e9a","chunk-bus-04":"8699fffee866da7bf5457977d27669971cf30642244e5a9d0025da259df6c661","chunk-bus-05":"4f9bfdcfade8618ff01d6a6f2a2248899bdebada5a4b0aeece08bb2a9de533d3","chunk-bus-06":"96cfe318b456098d49b40f644a7c041d96d21786f723f67bd4d3d8f2274fa641","chunk-bus-07":"9d39293ac7999b073c39ca18114caf19bae88f8f1b3be55bc127c42f567bdd82","chunk-bus-08":"7cf420153cf170ced4e47f68ae7ee4bab35906ab8851cfefa784df19e935050f","chunk-bus-09":"6d1a490ed6eccfd7a4c7b18c9f024d0102544a061c29da5a53fed9c2cd1e0401","chunk-bus-10":"2165e654417fa74ee139603328ef68bcd5f1bf27a4c4346efb1b1c0d8a0a9c9e","chunk-bus-11":"0e2440718d28e4604d255a86b583a6f00c0b63dc4e7f31e258570146ccf46a74","chunk-bus-12":"6c108f009ad9bf905e55cc003446930e5a2e08a493fba2633ace6ec84c829658","chunk-bus-13":"d3d9d0c0706a2bb159b0d4b17a33b3ee6806c92b2aa444e0a77419d4aa6c1990","chunk-bus-14":"dd699bd49ee37bb3276b5bc53c65ea632ca682ff74e9eb0bcc7462ec6bdf2a85","chunk-bus-15":"96e39029b465a56647f7b7271da0b74fc6cc10ae3f8b8284d7ec49354fc8db8b","chunk-bus-16":"1a9d2eee4074baee16c9ffb72841f314d104bbe46be41f4f18cd26ebd11444bc","chunk-bus-17":"e5dc51f26c0d27b810c0df73124d3f7fbc0df9a916d02a6ee868075e117e5d90","chunk-bus-18":"d7c77ead894e96ac4bd2f880402afdcc117d9f397be8e4fb7abcea285deb596f","chunk-bus-19":"2518b0b690b4707f79b6c13d7d8c6a7b159f01bb0df1153e7d435dddec1254b5","chunk-bus-20":"b85d6b824316b9ecb86098d3568883ec6c4754ae3711ff98937e37a67ae41fc8","chunk-bus-21":"68d2e8be09dbe2d35cf9c914a2639f4a816ac16cc7368a12b060c2572b3f78f4","chunk-bus-22":"2777275e11e2d9e6f2c273126fe5cfbdd365232a7a9ffe5325e568799e8433b6","chunk-bus-23":"bd33b0613504abc5e52aa944774ddd70413f008bc8cb475765be7b8e85dab56d","chunk-bus-24":"f29ad2083d1eee1d442a38409cd30cd40bfde30630fd8e0ad35cf8bb7dacfe51","chunk-bus-25":"23a2cb08b90747d9402db0b520497554febd2b0d960d76eccf379ca58a8b6072","chunk-bus-26":"1790e6c0eac5b3459470994a1091f6229676fb3f14069c55b128846448b8d17d","chunk-bus-27":"91e8822c224ef3f780e8d9056527086c24f1ca16861370ed0b1fb15172878f15","chunk-bus-28":"f3b63d880dff896a04b92db266e3dd976b4e5eb49772f6161e9f818a38f34655","chunk-bus-29":"4bd37ff09dd85eed33aec7dbc3b0b1197a7c35d4864696c77c6fdd94e83c50eb","chunk-bus-30":"4296032221f27c5bdde011ffba4c7c5ac9279377297dee2470522b5ed10dd8cf","chunk-bus-33":"03abd585db68c4e839837f4d63e7af41b82afd5c972570d22e0076c42b947497","chunk-bus-34":"8667278a318cd54becedd859e42c498fb8cbe520ca11313e100fd44d35bb2b81","chunk-bus-36":"1e6efebb1cb30c2e6d40355fe9e4dba578980578115c5e778776afa69bc284c7","chunk-bus-37":"2c2edcc7ef02ba3dd6cb72b2ad2309e2d15704b60578c23e1c99a13a815c7d2b","chunk-bus-38":"9c8c8c8803202e00d1d6b4eec26283a0795367e85c27f5247b02012f4e3fd0d0","chunk-bus-39":"88cce696c6e3595f387dcac5b6cf98b200ac943dabe43b8d187a4593c282d92a","chunk-bus-40":"d0bee1d938fbf3477213e3976042f6cb29d6035b80381c3f0154d3c408021322","chunk-bus-41":"6dfbe30b90cdc430b859382bf747f01e418e79572f92d41f394b7419c37ecb24","chunk-bus-42":"0589c7dd9b2bd76c7a87bafb5368f7cb47d848b78c1ccdaf842ede3414916b48","chunk-bus-43":"02967dd190bc3c575ad731e4568ed73a5f0f976146317b92afd58b4ffcdf3e5b","chunk-bus-44":"9e236778ed920511e8db47b432bd23fdd0e427d0ca880976f1983b6b4e0bdc54","chunk-bus-47":"10cf3e6330fd61bae876c8c4142a78e0d56b437d463c5dfa101a8af5f44ecad4","chunk-rail-01":"b8d486a38adeac1e4cb1c7b799f50382ff239bdd6811d47a5d81d89326b21ba8","chunk-rail-02":"926d65aaa9dd304b2ebe4e72793e9c5e8cf46f273633f00af10e79c86f8cc1e2","chunk-rail-03":"d52374256b3b648fbb2c3eb25f36db9a22716f7298eeb29ea2d1a22331431b0a","chunk-rail-04":"95aa456762e80fc6c59d6d25dbcb62f8e7958659604ff759451b4f6ac9221bd3","chunk-rail-05":"d6f196bfeaa3357eaf7048674ac64d9b04817d91afcf77444f696e1b430ccd1b","chunk-rail-06":"de14f0af3094efbd6816e0b7f0d2931e40dbbc001d9d41d9bc70ed9f0639daa4","chunk-rail-07":"6c36b8bda0ac2c588a8cafa30ccbb2b1d6d5fa42b470a66f89cb7ce742e81b65","chunk-rail-08":"a8359fff6023aeac95cb5cc2e9810130ab44a0748df4b27dab36682fb19efe65","chunk-rail-09":"ee994eb6e5d8a5b760bc5dc02d82402f6237f1a0506e03fa1447265d186fca0b","chunk-rail-10":"bfa061a5e68e40a673edb451518c293a4b4ba95ccc868d163448479571850847","chunk-rail-11":"534149feca8760cada97ff9e0c58d47f6884ef0d4f6c652346dcf1851473eadc","chunk-rail-12":"577ae479958739b47b8c1c1a81d354fba2e66f38f2902064f1bdb2c8b86cbbd7","chunk-rail-13":"067d1ffca0e18a2c3d3fea8b1d29d2a6482e278410c1083f63d06811e2846eaa","chunk-rail-14":"1f20323c755a7128c8fd6536c0f8cea192f945bcf284153db2bb5acfaab7b28a","chunk-rail-15":"f32503dc29824e6fe2bdd92e2d03806583f172f9a73f8a16f581b85fa78bf5a4","chunk-rail-16":"efe8a77edb7015a0f1c28c16a8a8f8bb22f5c25453eacde5c13692ed8c035cb2","chunk-rail-17":"f3da723c7cc4a2e306e27a32aabdae3255d9b75c3fbfbd58bf2604de98e7ed33","chunk-rail-18":"257dba3a647966edb11ff3238691bc7bdddc0d78d7c23e2d9f0b62a13a661945","chunk-rail-19":"92058bb3cbfe877b9513dc1fb4d5194db1bc56b9b618dfbc184720cf3cac2093","chunk-rail-20":"bc9fa8ed51fc23b27def556c667df4c3759a9c798a4f7cb5b0aa9127b2aea220","chunk-rail-21":"09a9b3bf3add2add9e0cb5a0a7837dd8c67e48ec48146cbe15e3a5de9ab2aa5b","chunk-rail-22":"317cd53cf6c12cb289ee3e3eabe58b06e04055fdd8eaa8e7df20b8c7974baf66","chunk-rail-23":"e86006a6fb737dfe35df1d6c46dd43ac110a633410474eb999dd83d6562ab45f","chunk-rail-24":"385067580ab21268ad22e0cb9e1d890f1a697511b8edd03447aecd11a33c3d48","chunk-rail-25":"8858a0745d3195d34d964d9fd8e11d2c30fbfa6c2b0d9f79be9208bb55864e08","chunk-rail-26":"a449ee1e85293d34700cbb64f410e095c6df2d6db7313ac697a7f6a3f90363b1","chunk-rail-27":"a2e254d12dd5e30efb28de533e833fdb0a168d91370693101f8c79855b7a96a7","chunk-rail-28":"17daf0476a105230d83afeb44c23c18dbd7e50bd3ca6a46ba2746c6996d8bfc3","chunk-rail-29":"2b17bf1a2ed384440c4b5e424a54f8863b01dda699449d95eca3b29008bf1790","chunk-rail-30":"5439f1807d20026690db4eb876038a5e8a28f2483e9e361a376d21cf97cda50d","chunk-rail-31":"a75c71d4f03a4863b27575cbe194124b63cbda204f3b10036b5903d6b9f158cb","chunk-rail-32":"87b019329924141dfa44df03baa1c09efa28a852dc6df7eddf2e27e28c958c46","chunk-rail-33":"a16ef8f66a9fe6ee648d5240af0cfb649cb7b6148ddce72e8caa6e770637806c","chunk-rail-34":"d9417d2af37f86455b41ebc92b6cee77b8b7dc48f0c7c1c095f1d70836262305","chunk-rail-35":"6614f82935b4a9653f2d757134bbd5134065b48eca12fcef40bd11bdfbc38de7","chunk-rail-36":"39f4cf7abbcac99d9b6897544a990a4d61f9e9a42e1adf7eadd1c7edb01cda19","chunk-rail-37":"89d6b4f9e941889437445645255f1934da799b4c4484f9d39c2efeb3b7bff71d","chunk-rail-38":"cfca7d11dbbccfedecdcc4de3a56bb6606d421428d553a8c0f68b8a9fc0e2052","chunk-rail-39":"56ab158949252450c78d4d44d6cf1aef16cb51df9634bf4094f6053cbeee371b","chunk-rail-40":"39d98e14f16dd320359d68b3f84b959f5ccd464010aac23e6ffc1a7d553ca56d","chunk-rail-41":"93b7b50caf20091abef289ea882a6a2d23bcb4587d369caf929473eb5466eb65","chunk-rail-42":"be8727715c34f623a9992cb6cab1b42ba9a3a6e6fe763ad5350a7f6b84b8b2e0","chunk-rail-43":"5497048202d0accda18af9a972fa1842fef64d245d4fd255cdb62df291494bb4","chunk-rail-44":"a30c6b915d1da4690f5c19b7647c612fd61117e2ea5897856e9cc88b80532506","chunk-rail-45":"4f6f1db87a5b31c0b3ba4105e3e18384f5a39ac3e6968b613f2564ee62cea9f8","chunk-rail-46":"4a34a086b36495dfaccbb93a0bf1f56b84425c6589817e46e17348fa15f1653e","chunk-rail-47":"2105db08bca6c41c47143df8ac0edca0ddf86e0d4cc7ad34aa3dde1ee7020972","chunk-rail-overview":"f5cf570860ceeb7233956680c31f34eb9c5f3bb997793d5d2b9fca9ee10cc60b"};
+      window.__PACK_FILES = {"chunk-meta":"chunk-meta.2ad181d1.gz","chunk-bounds":"chunk-bounds.62a57494.gz","chunk-gtfs":"chunk-gtfs.eade7c79.gz","chunk-gtfsrt":"chunk-gtfsrt.3f9dcd10.gz","chunk-det-01":"chunk-det-01.36a43df3.gz","chunk-det-02":"chunk-det-02.57284ec0.gz","chunk-det-03":"chunk-det-03.58951cb1.gz","chunk-det-04":"chunk-det-04.e2f96274.gz","chunk-det-05":"chunk-det-05.80477890.gz","chunk-det-06":"chunk-det-06.b4e8aadd.gz","chunk-det-07":"chunk-det-07.3c5c2dd0.gz","chunk-det-08":"chunk-det-08.1fb2a32f.gz","chunk-det-09":"chunk-det-09.97583ebf.gz","chunk-det-10":"chunk-det-10.b6fea492.gz","chunk-det-11":"chunk-det-11.fbf1b454.gz","chunk-det-12":"chunk-det-12.e48c5108.gz","chunk-det-13":"chunk-det-13.f699f244.gz","chunk-det-14":"chunk-det-14.8324f8ae.gz","chunk-det-15":"chunk-det-15.0d85cbf9.gz","chunk-det-16":"chunk-det-16.2abdbc96.gz","chunk-det-17":"chunk-det-17.06bb1a72.gz","chunk-det-18":"chunk-det-18.1514475c.gz","chunk-det-19":"chunk-det-19.c0fc7bd9.gz","chunk-det-20":"chunk-det-20.6930289a.gz","chunk-det-21":"chunk-det-21.13516b1f.gz","chunk-det-22":"chunk-det-22.c2f11eb3.gz","chunk-det-23":"chunk-det-23.8a6c08ee.gz","chunk-det-24":"chunk-det-24.ff5c2b09.gz","chunk-det-25":"chunk-det-25.d72da197.gz","chunk-det-26":"chunk-det-26.7ea1267c.gz","chunk-det-27":"chunk-det-27.00b98795.gz","chunk-det-28":"chunk-det-28.ee334549.gz","chunk-det-29":"chunk-det-29.66d214fc.gz","chunk-det-30":"chunk-det-30.f4a637a2.gz","chunk-det-31":"chunk-det-31.ab80c66a.gz","chunk-det-32":"chunk-det-32.467720d2.gz","chunk-det-33":"chunk-det-33.2bd5d7e3.gz","chunk-det-34":"chunk-det-34.46dc0261.gz","chunk-det-35":"chunk-det-35.4345373f.gz","chunk-det-36":"chunk-det-36.6b3cdf5b.gz","chunk-det-37":"chunk-det-37.45f52f23.gz","chunk-det-38":"chunk-det-38.8af1b1d4.gz","chunk-det-39":"chunk-det-39.058aa098.gz","chunk-det-40":"chunk-det-40.65a5e986.gz","chunk-det-41":"chunk-det-41.d936c2bf.gz","chunk-det-42":"chunk-det-42.51b1f2e2.gz","chunk-det-43":"chunk-det-43.b67f1adc.gz","chunk-det-44":"chunk-det-44.f6369a6c.gz","chunk-det-45":"chunk-det-45.8049aed3.gz","chunk-det-46":"chunk-det-46.8ffb8a2a.gz","chunk-det-47":"chunk-det-47.d044df31.gz","chunk-rich-01":"chunk-rich-01.29067896.gz","chunk-rich-02":"chunk-rich-02.68611ae3.gz","chunk-rich-03":"chunk-rich-03.0bb2325b.gz","chunk-rich-04":"chunk-rich-04.894250d7.gz","chunk-rich-05":"chunk-rich-05.9c257b4d.gz","chunk-rich-06":"chunk-rich-06.d4548b13.gz","chunk-rich-07":"chunk-rich-07.4eccec3b.gz","chunk-rich-08":"chunk-rich-08.eb9e272c.gz","chunk-rich-09":"chunk-rich-09.6b80d52f.gz","chunk-rich-10":"chunk-rich-10.afe96d5b.gz","chunk-rich-11":"chunk-rich-11.d45dc412.gz","chunk-rich-12":"chunk-rich-12.a9f53dcb.gz","chunk-rich-13":"chunk-rich-13.ec0a14e9.gz","chunk-rich-14":"chunk-rich-14.ff939eed.gz","chunk-rich-15":"chunk-rich-15.fe028b46.gz","chunk-rich-16":"chunk-rich-16.eb83aaa8.gz","chunk-rich-17":"chunk-rich-17.e327e9de.gz","chunk-rich-18":"chunk-rich-18.cfc62967.gz","chunk-rich-19":"chunk-rich-19.14ac206c.gz","chunk-rich-20":"chunk-rich-20.b1376756.gz","chunk-rich-21":"chunk-rich-21.74ddadd3.gz","chunk-rich-22":"chunk-rich-22.4cbadbbe.gz","chunk-rich-23":"chunk-rich-23.ffd3a409.gz","chunk-rich-24":"chunk-rich-24.9ac27b4d.gz","chunk-rich-25":"chunk-rich-25.9c4fdb33.gz","chunk-rich-26":"chunk-rich-26.426fba20.gz","chunk-rich-27":"chunk-rich-27.248e0f82.gz","chunk-rich-28":"chunk-rich-28.1ed08016.gz","chunk-rich-29":"chunk-rich-29.79a052e1.gz","chunk-rich-30":"chunk-rich-30.a43ddc32.gz","chunk-rich-31":"chunk-rich-31.db3ef478.gz","chunk-rich-32":"chunk-rich-32.f14f141f.gz","chunk-rich-33":"chunk-rich-33.f3f3d9b9.gz","chunk-rich-34":"chunk-rich-34.2c1e1de6.gz","chunk-rich-35":"chunk-rich-35.2915f4b2.gz","chunk-rich-36":"chunk-rich-36.f96bf2f6.gz","chunk-rich-37":"chunk-rich-37.05f8de1f.gz","chunk-rich-38":"chunk-rich-38.7504041d.gz","chunk-rich-39":"chunk-rich-39.bfddd6ae.gz","chunk-rich-40":"chunk-rich-40.53aec985.gz","chunk-rich-41":"chunk-rich-41.6fbf5ea2.gz","chunk-rich-42":"chunk-rich-42.10d3eacc.gz","chunk-rich-43":"chunk-rich-43.86406a34.gz","chunk-rich-44":"chunk-rich-44.36755db8.gz","chunk-rich-45":"chunk-rich-45.6aab7fe9.gz","chunk-rich-46":"chunk-rich-46.fd13f654.gz","chunk-rich-47":"chunk-rich-47.e39dcdfa.gz","chunk-calc":"chunk-calc.27639443.gz","chunk-extra":"chunk-extra.21d5941b.gz","chunk-issues":"chunk-issues.7ec073c3.gz","chunk-pro-overview":"chunk-pro-overview.5da58281.gz","chunk-pro-01":"chunk-pro-01.8aed0afe.gz","chunk-pro-02":"chunk-pro-02.a42dac0f.gz","chunk-pro-03":"chunk-pro-03.9d5033dd.gz","chunk-pro-04":"chunk-pro-04.69dfc9b3.gz","chunk-pro-05":"chunk-pro-05.217c377c.gz","chunk-pro-06":"chunk-pro-06.5039aca1.gz","chunk-pro-07":"chunk-pro-07.a99195fa.gz","chunk-pro-08":"chunk-pro-08.a18994b6.gz","chunk-pro-09":"chunk-pro-09.a8010b24.gz","chunk-pro-10":"chunk-pro-10.bfc226b9.gz","chunk-pro-11":"chunk-pro-11.981e9ecb.gz","chunk-pro-12":"chunk-pro-12.cb157199.gz","chunk-pro-13":"chunk-pro-13.c238e33b.gz","chunk-pro-14":"chunk-pro-14.fd409eee.gz","chunk-pro-15":"chunk-pro-15.40c5f7cb.gz","chunk-pro-16":"chunk-pro-16.fac206e4.gz","chunk-pro-17":"chunk-pro-17.660b0511.gz","chunk-pro-18":"chunk-pro-18.e7b8cd29.gz","chunk-pro-19":"chunk-pro-19.cf46d223.gz","chunk-pro-20":"chunk-pro-20.82c88d3a.gz","chunk-pro-21":"chunk-pro-21.8f53269e.gz","chunk-pro-22":"chunk-pro-22.d7345166.gz","chunk-pro-23":"chunk-pro-23.cef39a84.gz","chunk-pro-24":"chunk-pro-24.118fb905.gz","chunk-pro-25":"chunk-pro-25.a25de5e1.gz","chunk-pro-26":"chunk-pro-26.676be6c6.gz","chunk-pro-27":"chunk-pro-27.bb9ffdf4.gz","chunk-pro-28":"chunk-pro-28.c77671c9.gz","chunk-pro-29":"chunk-pro-29.fc942b51.gz","chunk-pro-30":"chunk-pro-30.d64a300d.gz","chunk-pro-31":"chunk-pro-31.d714215f.gz","chunk-pro-32":"chunk-pro-32.b502b936.gz","chunk-pro-33":"chunk-pro-33.fc8904a4.gz","chunk-pro-34":"chunk-pro-34.fce14522.gz","chunk-pro-35":"chunk-pro-35.0042a7c3.gz","chunk-pro-36":"chunk-pro-36.f590db1d.gz","chunk-pro-37":"chunk-pro-37.8d3fd1f0.gz","chunk-pro-38":"chunk-pro-38.c9cdd630.gz","chunk-pro-39":"chunk-pro-39.9d3ac101.gz","chunk-pro-40":"chunk-pro-40.feb5b962.gz","chunk-pro-41":"chunk-pro-41.68cbb882.gz","chunk-pro-42":"chunk-pro-42.9017c44d.gz","chunk-pro-43":"chunk-pro-43.ada77d0a.gz","chunk-pro-44":"chunk-pro-44.2ae90d82.gz","chunk-pro-45":"chunk-pro-45.81ddc8a1.gz","chunk-pro-46":"chunk-pro-46.3fbf392c.gz","chunk-pro-47":"chunk-pro-47.9b35129f.gz","chunk-add-city":"chunk-add-city.82439dbe.gz","chunk-add-sheltercare":"chunk-add-sheltercare.9a8f1a3a.gz","chunk-add-mesh":"chunk-add-mesh.f4bcc439.gz","chunk-add-school":"chunk-add-school.f08b4407.gz","chunk-add-landuse":"chunk-add-landuse.dda3db28.gz","chunk-add-welfare":"chunk-add-welfare.0c9f4f3d.gz","chunk-addfac-01":"chunk-addfac-01.048373fd.gz","chunk-addfac-02":"chunk-addfac-02.9283c477.gz","chunk-addfac-03":"chunk-addfac-03.ef74b4f6.gz","chunk-addfac-04":"chunk-addfac-04.200371d7.gz","chunk-addfac-05":"chunk-addfac-05.cb2a730d.gz","chunk-addfac-06":"chunk-addfac-06.ce82bd75.gz","chunk-addfac-07":"chunk-addfac-07.c4ff3d35.gz","chunk-addfac-08":"chunk-addfac-08.c0530c1f.gz","chunk-addfac-09":"chunk-addfac-09.a795d6ce.gz","chunk-addfac-10":"chunk-addfac-10.a5b30a04.gz","chunk-addfac-11":"chunk-addfac-11.9346a5e5.gz","chunk-addfac-12":"chunk-addfac-12.3d88d94a.gz","chunk-addfac-13":"chunk-addfac-13.e3c887bb.gz","chunk-addfac-14":"chunk-addfac-14.ace1b32d.gz","chunk-addfac-15":"chunk-addfac-15.bd8f4d00.gz","chunk-addfac-16":"chunk-addfac-16.1d19eb04.gz","chunk-addfac-17":"chunk-addfac-17.a72ecb85.gz","chunk-addfac-18":"chunk-addfac-18.ed016a8b.gz","chunk-addfac-19":"chunk-addfac-19.3b603693.gz","chunk-addfac-20":"chunk-addfac-20.b38d2c42.gz","chunk-addfac-21":"chunk-addfac-21.70d7c378.gz","chunk-addfac-22":"chunk-addfac-22.01d76dc3.gz","chunk-addfac-23":"chunk-addfac-23.2a10a690.gz","chunk-addfac-24":"chunk-addfac-24.eae18aa5.gz","chunk-addfac-25":"chunk-addfac-25.84b86b49.gz","chunk-addfac-26":"chunk-addfac-26.fb915f65.gz","chunk-addfac-27":"chunk-addfac-27.070f5c0b.gz","chunk-addfac-28":"chunk-addfac-28.0308eb38.gz","chunk-addfac-29":"chunk-addfac-29.8dd4a06a.gz","chunk-addfac-30":"chunk-addfac-30.65f25f5e.gz","chunk-addfac-31":"chunk-addfac-31.708213b5.gz","chunk-addfac-32":"chunk-addfac-32.c70b2304.gz","chunk-addfac-33":"chunk-addfac-33.3afeb850.gz","chunk-addfac-34":"chunk-addfac-34.de2b02e2.gz","chunk-addfac-35":"chunk-addfac-35.c1e5b116.gz","chunk-addfac-36":"chunk-addfac-36.5731ae5f.gz","chunk-addfac-37":"chunk-addfac-37.7d6acc3a.gz","chunk-addfac-38":"chunk-addfac-38.010f8a0e.gz","chunk-addfac-39":"chunk-addfac-39.dedf91c6.gz","chunk-addfac-40":"chunk-addfac-40.7d4a09cb.gz","chunk-addfac-41":"chunk-addfac-41.b6e55541.gz","chunk-addfac-42":"chunk-addfac-42.a6a17fee.gz","chunk-addfac-43":"chunk-addfac-43.1aa2f010.gz","chunk-addfac-44":"chunk-addfac-44.ff84442a.gz","chunk-addfac-45":"chunk-addfac-45.0e05920c.gz","chunk-addfac-46":"chunk-addfac-46.387a4567.gz","chunk-addfac-47":"chunk-addfac-47.730e0973.gz","chunk-cards":"chunk-cards.06eaccfb.gz","chunk-bus-01":"chunk-bus-01.0d4efe51.gz","chunk-bus-02":"chunk-bus-02.a6a9d374.gz","chunk-bus-03":"chunk-bus-03.d53894b4.gz","chunk-bus-04":"chunk-bus-04.8699fffe.gz","chunk-bus-05":"chunk-bus-05.4f9bfdcf.gz","chunk-bus-06":"chunk-bus-06.96cfe318.gz","chunk-bus-07":"chunk-bus-07.9d39293a.gz","chunk-bus-08":"chunk-bus-08.7cf42015.gz","chunk-bus-09":"chunk-bus-09.6d1a490e.gz","chunk-bus-10":"chunk-bus-10.2165e654.gz","chunk-bus-11":"chunk-bus-11.0e244071.gz","chunk-bus-12":"chunk-bus-12.6c108f00.gz","chunk-bus-13":"chunk-bus-13.d3d9d0c0.gz","chunk-bus-14":"chunk-bus-14.dd699bd4.gz","chunk-bus-15":"chunk-bus-15.96e39029.gz","chunk-bus-16":"chunk-bus-16.1a9d2eee.gz","chunk-bus-17":"chunk-bus-17.e5dc51f2.gz","chunk-bus-18":"chunk-bus-18.d7c77ead.gz","chunk-bus-19":"chunk-bus-19.2518b0b6.gz","chunk-bus-20":"chunk-bus-20.b85d6b82.gz","chunk-bus-21":"chunk-bus-21.68d2e8be.gz","chunk-bus-22":"chunk-bus-22.2777275e.gz","chunk-bus-23":"chunk-bus-23.bd33b061.gz","chunk-bus-24":"chunk-bus-24.f29ad208.gz","chunk-bus-25":"chunk-bus-25.23a2cb08.gz","chunk-bus-26":"chunk-bus-26.1790e6c0.gz","chunk-bus-27":"chunk-bus-27.91e8822c.gz","chunk-bus-28":"chunk-bus-28.f3b63d88.gz","chunk-bus-29":"chunk-bus-29.4bd37ff0.gz","chunk-bus-30":"chunk-bus-30.42960322.gz","chunk-bus-33":"chunk-bus-33.03abd585.gz","chunk-bus-34":"chunk-bus-34.8667278a.gz","chunk-bus-36":"chunk-bus-36.1e6efebb.gz","chunk-bus-37":"chunk-bus-37.2c2edcc7.gz","chunk-bus-38":"chunk-bus-38.9c8c8c88.gz","chunk-bus-39":"chunk-bus-39.88cce696.gz","chunk-bus-40":"chunk-bus-40.d0bee1d9.gz","chunk-bus-41":"chunk-bus-41.6dfbe30b.gz","chunk-bus-42":"chunk-bus-42.0589c7dd.gz","chunk-bus-43":"chunk-bus-43.02967dd1.gz","chunk-bus-44":"chunk-bus-44.9e236778.gz","chunk-bus-47":"chunk-bus-47.10cf3e63.gz","chunk-rail-01":"chunk-rail-01.b8d486a3.gz","chunk-rail-02":"chunk-rail-02.926d65aa.gz","chunk-rail-03":"chunk-rail-03.d5237425.gz","chunk-rail-04":"chunk-rail-04.95aa4567.gz","chunk-rail-05":"chunk-rail-05.d6f196bf.gz","chunk-rail-06":"chunk-rail-06.de14f0af.gz","chunk-rail-07":"chunk-rail-07.6c36b8bd.gz","chunk-rail-08":"chunk-rail-08.a8359fff.gz","chunk-rail-09":"chunk-rail-09.ee994eb6.gz","chunk-rail-10":"chunk-rail-10.bfa061a5.gz","chunk-rail-11":"chunk-rail-11.534149fe.gz","chunk-rail-12":"chunk-rail-12.577ae479.gz","chunk-rail-13":"chunk-rail-13.067d1ffc.gz","chunk-rail-14":"chunk-rail-14.1f20323c.gz","chunk-rail-15":"chunk-rail-15.f32503dc.gz","chunk-rail-16":"chunk-rail-16.efe8a77e.gz","chunk-rail-17":"chunk-rail-17.f3da723c.gz","chunk-rail-18":"chunk-rail-18.257dba3a.gz","chunk-rail-19":"chunk-rail-19.92058bb3.gz","chunk-rail-20":"chunk-rail-20.bc9fa8ed.gz","chunk-rail-21":"chunk-rail-21.09a9b3bf.gz","chunk-rail-22":"chunk-rail-22.317cd53c.gz","chunk-rail-23":"chunk-rail-23.e86006a6.gz","chunk-rail-24":"chunk-rail-24.38506758.gz","chunk-rail-25":"chunk-rail-25.8858a074.gz","chunk-rail-26":"chunk-rail-26.a449ee1e.gz","chunk-rail-27":"chunk-rail-27.a2e254d1.gz","chunk-rail-28":"chunk-rail-28.17daf047.gz","chunk-rail-29":"chunk-rail-29.2b17bf1a.gz","chunk-rail-30":"chunk-rail-30.5439f180.gz","chunk-rail-31":"chunk-rail-31.a75c71d4.gz","chunk-rail-32":"chunk-rail-32.87b01932.gz","chunk-rail-33":"chunk-rail-33.a16ef8f6.gz","chunk-rail-34":"chunk-rail-34.d9417d2a.gz","chunk-rail-35":"chunk-rail-35.6614f829.gz","chunk-rail-36":"chunk-rail-36.39f4cf7a.gz","chunk-rail-37":"chunk-rail-37.89d6b4f9.gz","chunk-rail-38":"chunk-rail-38.cfca7d11.gz","chunk-rail-39":"chunk-rail-39.56ab1589.gz","chunk-rail-40":"chunk-rail-40.39d98e14.gz","chunk-rail-41":"chunk-rail-41.93b7b50c.gz","chunk-rail-42":"chunk-rail-42.be872771.gz","chunk-rail-43":"chunk-rail-43.54970482.gz","chunk-rail-44":"chunk-rail-44.a30c6b91.gz","chunk-rail-45":"chunk-rail-45.4f6f1db8.gz","chunk-rail-46":"chunk-rail-46.4a34a086.gz","chunk-rail-47":"chunk-rail-47.2105db08.gz","chunk-rail-overview":"chunk-rail-overview.f5cf5708.gz"};
+      window.__PACK_INTEGRITY = {"chunk-meta":"2ad181d1da79e64001cb0628001033f83540d7861cfc42686be4a31f27297100","chunk-bounds":"62a57494ed3a01f8fce1295c0dc56fd5f5eeb149f05a917140f7e941a09cc6fc","chunk-gtfs":"eade7c794b081954073b29cce1934f3ec38558d41f4225d4fb18a7b68b69061e","chunk-gtfsrt":"3f9dcd10be6883885fb4fffbc653235761a90d2049ad3c0bc1a0a6a35a67c2ab","chunk-det-01":"36a43df3b19812cefe2735f0ce4ad573a8fd964567a2a4914b127505171fd7e4","chunk-det-02":"57284ec06b1f72fb46ec1ae46243be778f9c00ed4154b54976dd0f4599ce5ded","chunk-det-03":"58951cb1d0c6c80145ea54702d47cea1598945cfefe140e9f29ed5fcc18a2a94","chunk-det-04":"e2f96274d7b052aa0c069151ed56c63c5274ea78697929caf8eac181a1fe018d","chunk-det-05":"8047789054e0215f6bb85cc477e539a1a3c5019f194023d14c7e7545d86b901a","chunk-det-06":"b4e8aadd7dcdde5fb6c1af1eb944f626eb60f8f744579ab17ad413a6517bf921","chunk-det-07":"3c5c2dd0a4a573b0fb1f7b91b40acc4842531c586c44ef75cd48dd2c9251a6fd","chunk-det-08":"1fb2a32f93b00d63b8aa96c56a5e44d54cf5dfb7d6490fa70edbfd5793be7191","chunk-det-09":"97583ebfc718d2c912b1eea716406c10c58e62e0ec2c7a5d404fbf0dd4412148","chunk-det-10":"b6fea49261e6ce90b95a18764423170c2ba4420a082cd0818fe0e120f043ef88","chunk-det-11":"fbf1b454c40474719eafbdc76307603a873c543fba316e61e78e117e75850ee7","chunk-det-12":"e48c5108d86b19ed2ec7f747255bbc395a66fd681d5a95701b91478f5d8e0591","chunk-det-13":"f699f244c8b33c4a9c34ba7a1d93d443bbbc7e2c7180e167a76459f3e8282bb3","chunk-det-14":"8324f8aefed0789d0c073b4131935a77a590c9ae8f73792b4aa93009dc9296a8","chunk-det-15":"0d85cbf952bc964cb727ceea9b15c20607430f3859063bcf26ece4ea8ad2cba6","chunk-det-16":"2abdbc969a37719615a6337816cc4568873bb4058e97992215aee1ea2fe1813e","chunk-det-17":"06bb1a72187575d6dffce86c8708a53695e73abdca222a40c110652637537745","chunk-det-18":"1514475c6366d1ae52b60b6fddd754a5fc35a3df7cd2c84afb27641f03aa7469","chunk-det-19":"c0fc7bd93b5f8109333501549b8f6ace6ef35432025b86ad2c0bd07084f6584f","chunk-det-20":"6930289a79b6ea72876bb368b19615cd4c2efcded17b4b99f48d5bc207169265","chunk-det-21":"13516b1fbf335a311403bfddfc561cd6d8951b79a4e7c34cea84dd96d54f020c","chunk-det-22":"c2f11eb37ea59c54100ffc15d54cf82f5f9a6affbbf4ee7552cee9f04b8b2f65","chunk-det-23":"8a6c08ee75957c934cbb538c5f50f4a62f75b228edd57ca2d5be1a40b580c7ad","chunk-det-24":"ff5c2b09ff4aaf7002cf9ba93ea2ae114248ff5d20b0b5b9edf246093c47ab48","chunk-det-25":"d72da197126302acf468a91abba1e5f0798dfe2f8f8fb515e0634d6f94d7814a","chunk-det-26":"7ea1267c70f7ce015a711baff31ef8701b4e040f6395c60f1b39feb5fef1e187","chunk-det-27":"00b987954e087ea2b1d3195178ce801c7bfb2eb5aefc28a73d03004788a39ef3","chunk-det-28":"ee33454924c65a79187a9fafb5fc7402dac9a22e80a23536a1b20e6cbbe87011","chunk-det-29":"66d214fc8f69e22d243a7b94fdcba59419f2a9bc7025b1db61442d1f8145123d","chunk-det-30":"f4a637a233641fff3f57d6c0f1c2756b4b1672589253e4491f3dc7da773771a2","chunk-det-31":"ab80c66aa794843f03e1da1d38d48e21e5a6b1c01bbd99b7729127fd90c2d833","chunk-det-32":"467720d2d2fb47a01f91924daf568de8c9a7d5d3d02074b4e03519804112d491","chunk-det-33":"2bd5d7e3c0406a28e13b80d00c0465a2f9fb7caf13ec1128ba934fb9304936c0","chunk-det-34":"46dc02617340e88acb05396b1fe65d8ee7e9dd024d9731476fdd81a99144d54c","chunk-det-35":"4345373fe76e653f206c0f87d11b0ddb5d7bad2cd51ba5a62ea3c6532d58bd79","chunk-det-36":"6b3cdf5b346e7eb4f61720d82d26ec3da4cce45d310bcda9a02602a2bb11bb64","chunk-det-37":"45f52f23cf717ef8a9f3edac0914c8b5b91fcbb809777d0a6905cb4591dee8d0","chunk-det-38":"8af1b1d47eea6ea517aaf09596a4ad90c1e33fa6548d1b12619b267bdcc988e0","chunk-det-39":"058aa098fc25e279c44cbab0822c170009f18f5d3dae73b9602c889c84c49768","chunk-det-40":"65a5e9865f6789cc34dd3c754fcedfdc4b7c52a7c93b40a1e725659d6a2881bf","chunk-det-41":"d936c2bffddda21532686e9f64fb8239d4da2b6ec4274c43a176282b14c1a76b","chunk-det-42":"51b1f2e237c0f9be1d1a74c818d350622e6bcd41d930b598a0578fac93462b2e","chunk-det-43":"b67f1adccb2cfac9b8ca89294832a37f3d96d9dcd00184993395ba599318c411","chunk-det-44":"f6369a6cfa182b85ed7a9e39bfed4a108a47742cf014d27d7c10316419e8412d","chunk-det-45":"8049aed3dcdae4a5dcd61b3f574895e628ba69ad8450d5b0ed364d6c412707b2","chunk-det-46":"8ffb8a2a847fe7f92cb8b245ec86f0db71199ee050678c35b2b791da8cb5daf1","chunk-det-47":"d044df31a4d75cd07240de0cfa5c1de63b0aef54c7947a0eda28b439c82028d4","chunk-rich-01":"2906789642e207950cae2e6f70a137171f171bdc901372e97ddfb77b48ec32fe","chunk-rich-02":"68611ae3982d1bac302f4df77239d86de31a2e0a227dc2b6d6a0d6a27868d1ff","chunk-rich-03":"0bb2325bd939d591e25f81bc3d92b8918c8544cf0ba56d7f3d57c1a2e43f725e","chunk-rich-04":"894250d7f41f57d605269004745da29b2b4b3c92ac6500d59753caeb04cc9dd7","chunk-rich-05":"9c257b4d48a58e5852d5d4bdb6de12f7cfa0acee0bdb05e0dced9c3f1e37d375","chunk-rich-06":"d4548b13f6be0a2410e9b3297e50cd850ee12b26d35b41affaeb2d9dbd2520ba","chunk-rich-07":"4eccec3ba946dd98be3174a6fc4ae811f9e2abec43d1ce247d2f3ff0cf5e3f87","chunk-rich-08":"eb9e272c01368e018fdc3a7eefb0193d86ae164400f90070cbd9a79a0e61c9e7","chunk-rich-09":"6b80d52fee283dc6ec8e0f6f3b9af6bd54e44d5cfcf1066d85a0212a86b9723f","chunk-rich-10":"afe96d5b05c08186a593f1189f7c13f6b1322d9993c9f78adb9161e456ca96af","chunk-rich-11":"d45dc41278a1806a2763943ebbb8f141bc18f1c905431c248486744c443761ad","chunk-rich-12":"a9f53dcbe373bbb51ee4ad6a108d8613ca66cfb92214078a7c440fabfd2b3d06","chunk-rich-13":"ec0a14e921ba9d7c1bf4784d95ab7843ac4990e266508bc2a2f865a425d966d1","chunk-rich-14":"ff939eed9afa519335b80ceca299928167d5a95bb291635cacf5f9421f64bb94","chunk-rich-15":"fe028b46baef52dbc07cbd6560ed641c0ef46db483eb88a6fcf992afa1b2c6b4","chunk-rich-16":"eb83aaa86d0df7cada21acab803259cb3f749a8f65b0192b859a630b65a657d5","chunk-rich-17":"e327e9de4d1670cf5b5043e136a550c73d7ac89589cd6c151c8f1ca1135e7fc1","chunk-rich-18":"cfc629674bf931f9ebbe219081aa2b04a32c5d11ca92966152bacbebc408a7ec","chunk-rich-19":"14ac206c62f55b9d87ddfa60cf8211e5f1b33ed141dd794f06739d320419b776","chunk-rich-20":"b1376756c7b8f446dca21644d1369964c85eaac9d99e1ed94698f4c7acf6e6b6","chunk-rich-21":"74ddadd3c899a53f102a3fcd44285ea8f529bbd6f642815fbb61bb6edbb32157","chunk-rich-22":"4cbadbbe71e36c8bd169bc12d46a48ba1c1ae21b94502b25e285f435870154f9","chunk-rich-23":"ffd3a4095591df61d799616b26cabb23ba697519b23071ed7cbd7fe784215a9c","chunk-rich-24":"9ac27b4d271dd313173683c984acb2315d98fa8281e4cce7f39c37b8e4f94489","chunk-rich-25":"9c4fdb33d981d5d40ddc538e8c4aedb86e1a3cd8397d5e071ad6fb34484a5358","chunk-rich-26":"426fba204a2f084f4aac8b35335762393da57515a7878917e600ec8d9911d48a","chunk-rich-27":"248e0f825d6fdda54d21a21f3ebdce005bda33b3aade9e2e878cb7368774c5a5","chunk-rich-28":"1ed08016d8ae1ea2a712f578ae089ddb5299ebed2ed3e1c558e7498d5332bc29","chunk-rich-29":"79a052e10a508c35d3bba729ea08617e49fb37bd2e14f1383381cae83be49e43","chunk-rich-30":"a43ddc325a11cc5e6e634a46faac7c881aae02de67917083dc9e714a1c371305","chunk-rich-31":"db3ef478c8d9bfc7c08d968b6b07741c52ac1ec80ae3175b469b4d201502d28d","chunk-rich-32":"f14f141f7b50497f930f42168272e27a9059d808068b87690e1bf9e42da7b196","chunk-rich-33":"f3f3d9b918b1be085b0669857e7cc34fec6c456156363d1db7bb310e2a36c6d5","chunk-rich-34":"2c1e1de67945981ae502c1b0fcda31d5c57e2dc9892eacf3aa861cf81b262a80","chunk-rich-35":"2915f4b2393768b4bd840284a4037acac3be630622389002d8c39f3adfb020ac","chunk-rich-36":"f96bf2f6255d749ef14beac7a0d0d6620c40160f7f983e13dd6f4b46de00956e","chunk-rich-37":"05f8de1f7bbfc1cb1c8ed93e5523001b4792aeec1c1a8182795918e792e4eda8","chunk-rich-38":"7504041d963c4b33e0a26a456a2b76ec2c658cecaa3302b40813a3d04eff8ab9","chunk-rich-39":"bfddd6ae277b745beb99ebcc8e64ff3124605d4a54a7cda888ed9adcb0d00fdd","chunk-rich-40":"53aec985b7154bb2b14c38851bdf4eb2ffeddf13ad29e05a78c14abfc342ae34","chunk-rich-41":"6fbf5ea2908af2da6c6ea7f24bbc469ca7897509e1d8c2c9b9d3cc6ff5fc7cf5","chunk-rich-42":"10d3eaccb0b24fb6acbef31983cd7252203fc7465a56c88dc121212fe1d15e07","chunk-rich-43":"86406a344107e1b222b6b3794bec2b2b84ae979945481465fea1ef03384548aa","chunk-rich-44":"36755db842efac66159b2736ccaca7ab9b393332406f4a0a6d375ce5daa87d70","chunk-rich-45":"6aab7fe911f71537cc3175bb7aa815543bf1554bc7f9c74e95f854a22edf81d7","chunk-rich-46":"fd13f654c3b3854f1afca587e4eb5f4727d3982850bbaf3c11bae2a1f68b5809","chunk-rich-47":"e39dcdfa8b438d90a85ff9000df72d7d6a05b8483f2f002f0786b4ba54d5740c","chunk-calc":"2763944397d879584ac4e732a7d09ddbbd4cf06fe3a970e420e14947aaaa42c4","chunk-extra":"21d5941be9f4df3695e888e5fc94be50bf11c47875c7354be927049dede56467","chunk-issues":"7ec073c3b3c5516f657e9d28c6e92efcb1bd232c2c90db119d4e742419402a61","chunk-pro-overview":"5da58281f406e097109c920830d99808c15e2339214aa3ec9579f4aa50b26928","chunk-pro-01":"8aed0afeaa33f9489588d6df677ff0fd1758b24a01a21413a231ecf84e6cbcc0","chunk-pro-02":"a42dac0fc845706a85e7f656b88ad2a3c931e06bf63fc8568ac7ecb9e6628f6a","chunk-pro-03":"9d5033ddef09a491c2aa48874885f0cd00f41cf6290bd914adbd96430a1dc4dc","chunk-pro-04":"69dfc9b353919de08884d84a61d9592da52925839f2e85c8f6033ff4471da340","chunk-pro-05":"217c377cadbff5812a25344383893385898bbdb7b534d98b511dc2156239fe8b","chunk-pro-06":"5039aca1991e8213d9b216fa92d683f8425843b6219376d13c278ef476c1c6f0","chunk-pro-07":"a99195faf526b912cf9dc6d9adc44f850ad87f969c86f3c96999622b7451b90d","chunk-pro-08":"a18994b6780fc92473c2e692e2a7ad0db6d2a6f605969c6313b4badaea1254c5","chunk-pro-09":"a8010b24f239fd863c647d8ea9f0c8cd438a4c8f6835fb6670596137f07427db","chunk-pro-10":"bfc226b95b473dee3489d584c8a703229063e8328851eb488a7a53b44c0ac0eb","chunk-pro-11":"981e9ecb7cd3fc743e670e1fcbb632227baa12134f443fc219e652e9d08fad1c","chunk-pro-12":"cb1571999141e393d5865e4a09fd7cd432e4c9be88db00a7c88c6a8ba2f8f1b1","chunk-pro-13":"c238e33bf9f6456ae2dc29381d17ebb385e556eb4c7b1369899beb7ddcc1c944","chunk-pro-14":"fd409eee9c4226d8268a754bfcf23f30818680efc1caba6b413eb818de0551b3","chunk-pro-15":"40c5f7cb681961fe712416cbdabc78887d26b28db95729ae09ec4dd25a9322b1","chunk-pro-16":"fac206e452a4723c550d6e042430223b83107f081e5f3e748fca0ca980ecba84","chunk-pro-17":"660b05114b7bd1b25a643cfe6902e38f87b17f82d016bb8471a87cbb10ceb203","chunk-pro-18":"e7b8cd29c444735d43f251f12285e04e4cac93425c6fa54adee2f6ea2e6fe9ed","chunk-pro-19":"cf46d22301a73eaeb66a3bf24e13b4686370735e16d705754fe8bc65faf06aa1","chunk-pro-20":"82c88d3adfc8289adee9a46e3e9f7bda93c07e7d8f7e1c854a1e190cab83413a","chunk-pro-21":"8f53269ef69a0ccb33263ef702ff1f4ce2ce5e7da88428aca4a2a43aa051d6e4","chunk-pro-22":"d7345166e304e93a38255d007ab8fdd3e0539f9486aaaaa3269f0217bf627d82","chunk-pro-23":"cef39a84cc8558b7f03f2db30b9e1d34055c7e184a1edf9e1b392169a47eab07","chunk-pro-24":"118fb9058cc4f02daef57b549efb3e7e476c1c72cdd767d2c0aa81a7db842fc1","chunk-pro-25":"a25de5e1908085e4586d9051805bb9373a2c393ef5fde0695e63db3159000219","chunk-pro-26":"676be6c6a031164111c9af7b5efd1a2dbfccbf8e37479fe8afc4f9adcccee66a","chunk-pro-27":"bb9ffdf49f4cc0de67cc16545a243308510cff647812782deb2e8826ab0fbc75","chunk-pro-28":"c77671c978df029589e82cf3d7adac90b36a10ea7720eaee7d803bccd451a617","chunk-pro-29":"fc942b5199f1935f11e3f6f9bd284a6b87f85d0efb03d029a426e734edb0b795","chunk-pro-30":"d64a300df749674f49b95d3c06cfaaccac52ba9540d4a46ea46be91a39b5d9a3","chunk-pro-31":"d714215f120292600adb40dae6af30fc3e3a6d038372aa8c1e5d93e2c8cfe987","chunk-pro-32":"b502b93609ab51a7281c3bad29bf465f04b9a97647cdc10bcb1ad91d516adc2e","chunk-pro-33":"fc8904a4a7a4f07f19f8702d9cb4c2d6878035080b36537a20347abf9723702e","chunk-pro-34":"fce1452219f7c76bdb9c74bbfc4d8a0ef9a229c19fcfb67d8d42091e05c9dd81","chunk-pro-35":"0042a7c38f805cfc38cd230e5d28da023efb03d37757cfa58c76c0b8f29d546a","chunk-pro-36":"f590db1d5662f38460d10c36b55c0e20a67d500ae1c5277bca56c254f2e46908","chunk-pro-37":"8d3fd1f094a41f1497db2fee37110ff7a5fa9734326869a0339f3f69b6e1aaa5","chunk-pro-38":"c9cdd6301df6af3be3b40b73c5b0af4cd36e4181cb1ca79d28235b4dbfd431cd","chunk-pro-39":"9d3ac1016b9d39e2d37a7e1ec8a85764ded7c733519d3d422066334644d3d915","chunk-pro-40":"feb5b962978d85f515f726233dce461db1c44601405c489f14a91b122533292b","chunk-pro-41":"68cbb882b18fad37a73cbe43dd8609085f46b9e7f64a938744b637d5e976c0f9","chunk-pro-42":"9017c44df3116b491beb3364a370ac098ff37c4c84e0abc49b6fbac1a1342134","chunk-pro-43":"ada77d0a9880bc0d1e87e3ec5ebc571f73b9670e1aea06dc2d6b40fd733697aa","chunk-pro-44":"2ae90d8263d6cfbc8b5116a7b89ea450c7cf2514d8fcd6ea510556f80672fd4b","chunk-pro-45":"81ddc8a196a44776e3b582876b5b7f004a0bc4e5140edc26803086af419b83a8","chunk-pro-46":"3fbf392c2bebf24c55842c635ec8282a6a0ba391542eb689199a4d73648e3948","chunk-pro-47":"9b35129f66f11fa9e7146ea1ebd40bc9fc706e9294a5441730b67214560ba7e7","chunk-add-city":"82439dbeaf1f3606e95ae939ec3578211fffd61351a496d4f48d9acd8eca4f50","chunk-add-sheltercare":"9a8f1a3ad01e5f1599413ce10a8ed6277e65f862c476b6fc0c4aa32f07ec9b06","chunk-add-mesh":"f4bcc439668724027414f4477393418573e00e9948465cd05ead96b167b42e1d","chunk-add-school":"f08b4407aa21824e3e2b31a92450845dc902aeb8da0407187eafed6b108686e8","chunk-add-landuse":"dda3db285d4743b1bf61e2e4b2e6b63872eceb193137446e220ba993e6319500","chunk-add-welfare":"0c9f4f3d6960361353b82efbb2c72baecac902742389b354c34138d5b5003bc4","chunk-addfac-01":"048373fdb7c48a9b4376a0629e228a45235cc1d62bc9aa223806da05383443e8","chunk-addfac-02":"9283c4776fdfd9f4fdbce2dfc6c07c22954afa0e740397b0fa9838bc027a9b0a","chunk-addfac-03":"ef74b4f63557ccbd9e919817513236dc3e3d434b3996fd869ad48f1cefea8f3f","chunk-addfac-04":"200371d7011ec2cc6a9b9e246aca0d72be8e19a91cc538379150fe306df1a28b","chunk-addfac-05":"cb2a730dd35e6bc2b39c1258f4bda91354aeac7f7608893a61e2f63306a4a745","chunk-addfac-06":"ce82bd758e53681acfe73205dccf78a15578553718119bfc0d6bb3f3aa73bcbf","chunk-addfac-07":"c4ff3d35a8c8280afc59b9f9077f6bde34bbc11e3ab7c2ed7c4370878cfa08b2","chunk-addfac-08":"c0530c1f1c28e8c0fad2a3549c680324af9cd975135de812ee3cfe0f96fb4429","chunk-addfac-09":"a795d6ce212317f6b62d84ceb3f3652277d094bd9378278a3a8d1d9969f2a27a","chunk-addfac-10":"a5b30a0424f852fc24556fc550788a2c8f8de19fe024857c101e1ae602302bfa","chunk-addfac-11":"9346a5e58322cdec202cb84b5cc7e3428dd9db5530019d982c32cf67aa0ecb30","chunk-addfac-12":"3d88d94a4cfdfb66017260efdba26d093a23e4feec3e8d6ad755e693fbdcfcf7","chunk-addfac-13":"e3c887bbdb7a19f24a97fef4748a71e215b9ab05d6eb8df5f3d65ab308030b66","chunk-addfac-14":"ace1b32d085bf8d1f7e8ff94163de965d8bac2258afa85367f1a16cde409d508","chunk-addfac-15":"bd8f4d00be6ab88efbe85155d70086f3d17657eccdfb7a10382fcf5a46aa5450","chunk-addfac-16":"1d19eb04d600f8a4a5208a00806f8f054844811bb2205c21a8bead027e44a7dc","chunk-addfac-17":"a72ecb856641d2f0aeda584964db616ded1528a5c887286465101c190f5c8e8b","chunk-addfac-18":"ed016a8bf5fef1529bdb931040239fd3027755c97ea1b3fc3d3727775cc0ee83","chunk-addfac-19":"3b603693d2b34b42a5ffbeb3aca0505919d568527dd4eee65f281556fc199398","chunk-addfac-20":"b38d2c42175ac35ecf8caca1edf455f48f3583191dd80606a6a96081b82a283f","chunk-addfac-21":"70d7c3784433bbce23a8682a1eab52c5ee1aa21045a0dfbd808b074d539875cf","chunk-addfac-22":"01d76dc319b6b41b1897d6d76f76516194afcb133232b3a8eab0e6590ef6bd67","chunk-addfac-23":"2a10a690db89f01bb78c11fcccd8dcf463117b5f2285371e61b6c9ca90ad2239","chunk-addfac-24":"eae18aa5e23ac5fe2710822b63c273ed109a82586feed0e74ac98913b630074d","chunk-addfac-25":"84b86b49e5aeaafe27b447afe5fce756b935e9094da6b4d2da0f44a9450e2f6c","chunk-addfac-26":"fb915f650cd75eaea071f38af57235ba6ffb933d3b42c8f813af35d8f27f94cf","chunk-addfac-27":"070f5c0b3eed82a17b77742775e657ab2d895cc2d20d524a5cde25a906072c61","chunk-addfac-28":"0308eb3840a8ef8bc6fd532ab906f649ffdfc61d01f91c80e738de63d118164a","chunk-addfac-29":"8dd4a06a8f33dbffc2f6819ce5a186a32ae022acc8c8a68bd57aebb8c1996313","chunk-addfac-30":"65f25f5e5143fe4a461cf4e946662a90d97787b892095dac22495093e615b79e","chunk-addfac-31":"708213b5e34f1c96e30d613148eb2690e3b7c57ca00e08f536d19cf3a0674f24","chunk-addfac-32":"c70b23040da17166aefc502a610c178f84f65f5453089c955395f43df90df531","chunk-addfac-33":"3afeb85016412070834b23f568e066ee2d203c0ca7d0cbafc06e363b7cd5f33f","chunk-addfac-34":"de2b02e2fbbf5c77977133a0e1163a053ed7df63b58591b9fc240a3c2c683e48","chunk-addfac-35":"c1e5b116df10d87e0d7782f577adc19f2d9705a0b86e0d9a9543553a32d9990b","chunk-addfac-36":"5731ae5fb5fd29760a8c5f77d67d836e765e6bf83fb044ba269649a2a182ca99","chunk-addfac-37":"7d6acc3af54bc51e778b7543f2a9952673919dbe2a2143f248408f08406410ad","chunk-addfac-38":"010f8a0ef0335106ad31e644f038b54553df569899f49d95bd30598c52674de1","chunk-addfac-39":"dedf91c6c66d33715553f7287931ea7ac62cd0b95fed1a530562acc13bac71f1","chunk-addfac-40":"7d4a09cb3c4363b0e0f9e2b9540084490899adb4652a173329638b4736190f88","chunk-addfac-41":"b6e55541f287bbdde8c98eaef87427a17be936a9cef0818db5f26b603f512de1","chunk-addfac-42":"a6a17feed9424e74cbd5166ca7e0dca85f841321142c1cb5d7c85e55ad031181","chunk-addfac-43":"1aa2f010167019476d1e69afb3a11ec60646632afeaef42f277c4219945d2837","chunk-addfac-44":"ff84442afe84def003bf18887ce4694dd00a708fee38a0dba9754da8055a0fe1","chunk-addfac-45":"0e05920c2c4ed81c6240c993ef2d089ce69d60f887b27476f1c7a65411f31b3f","chunk-addfac-46":"387a456762de023d20e859382aa8e85a27b16faf3d9040ab5424218a5a786a7b","chunk-addfac-47":"730e0973d5b8033c222ff9552517aa96f831feb5b9760a8046d0b1b35a3dbf5f","chunk-cards":"06eaccfbde25c795335e98a23420b9bd16b9c665c0355be7ed72cf796727ee1f","chunk-bus-01":"0d4efe51726618180fcdc0c0a2a156981ff96d0255ffb279453fa817bf8391ef","chunk-bus-02":"a6a9d374cef3c88312ed530bd2550a9132abd1b312a930cb56d5255b9c19e7f6","chunk-bus-03":"d53894b445b915b4f036a5f09553d4b6ae3386f4360bad38bcad68907ebd5e9a","chunk-bus-04":"8699fffee866da7bf5457977d27669971cf30642244e5a9d0025da259df6c661","chunk-bus-05":"4f9bfdcfade8618ff01d6a6f2a2248899bdebada5a4b0aeece08bb2a9de533d3","chunk-bus-06":"96cfe318b456098d49b40f644a7c041d96d21786f723f67bd4d3d8f2274fa641","chunk-bus-07":"9d39293ac7999b073c39ca18114caf19bae88f8f1b3be55bc127c42f567bdd82","chunk-bus-08":"7cf420153cf170ced4e47f68ae7ee4bab35906ab8851cfefa784df19e935050f","chunk-bus-09":"6d1a490ed6eccfd7a4c7b18c9f024d0102544a061c29da5a53fed9c2cd1e0401","chunk-bus-10":"2165e654417fa74ee139603328ef68bcd5f1bf27a4c4346efb1b1c0d8a0a9c9e","chunk-bus-11":"0e2440718d28e4604d255a86b583a6f00c0b63dc4e7f31e258570146ccf46a74","chunk-bus-12":"6c108f009ad9bf905e55cc003446930e5a2e08a493fba2633ace6ec84c829658","chunk-bus-13":"d3d9d0c0706a2bb159b0d4b17a33b3ee6806c92b2aa444e0a77419d4aa6c1990","chunk-bus-14":"dd699bd49ee37bb3276b5bc53c65ea632ca682ff74e9eb0bcc7462ec6bdf2a85","chunk-bus-15":"96e39029b465a56647f7b7271da0b74fc6cc10ae3f8b8284d7ec49354fc8db8b","chunk-bus-16":"1a9d2eee4074baee16c9ffb72841f314d104bbe46be41f4f18cd26ebd11444bc","chunk-bus-17":"e5dc51f26c0d27b810c0df73124d3f7fbc0df9a916d02a6ee868075e117e5d90","chunk-bus-18":"d7c77ead894e96ac4bd2f880402afdcc117d9f397be8e4fb7abcea285deb596f","chunk-bus-19":"2518b0b690b4707f79b6c13d7d8c6a7b159f01bb0df1153e7d435dddec1254b5","chunk-bus-20":"b85d6b824316b9ecb86098d3568883ec6c4754ae3711ff98937e37a67ae41fc8","chunk-bus-21":"68d2e8be09dbe2d35cf9c914a2639f4a816ac16cc7368a12b060c2572b3f78f4","chunk-bus-22":"2777275e11e2d9e6f2c273126fe5cfbdd365232a7a9ffe5325e568799e8433b6","chunk-bus-23":"bd33b0613504abc5e52aa944774ddd70413f008bc8cb475765be7b8e85dab56d","chunk-bus-24":"f29ad2083d1eee1d442a38409cd30cd40bfde30630fd8e0ad35cf8bb7dacfe51","chunk-bus-25":"23a2cb08b90747d9402db0b520497554febd2b0d960d76eccf379ca58a8b6072","chunk-bus-26":"1790e6c0eac5b3459470994a1091f6229676fb3f14069c55b128846448b8d17d","chunk-bus-27":"91e8822c224ef3f780e8d9056527086c24f1ca16861370ed0b1fb15172878f15","chunk-bus-28":"f3b63d880dff896a04b92db266e3dd976b4e5eb49772f6161e9f818a38f34655","chunk-bus-29":"4bd37ff09dd85eed33aec7dbc3b0b1197a7c35d4864696c77c6fdd94e83c50eb","chunk-bus-30":"4296032221f27c5bdde011ffba4c7c5ac9279377297dee2470522b5ed10dd8cf","chunk-bus-33":"03abd585db68c4e839837f4d63e7af41b82afd5c972570d22e0076c42b947497","chunk-bus-34":"8667278a318cd54becedd859e42c498fb8cbe520ca11313e100fd44d35bb2b81","chunk-bus-36":"1e6efebb1cb30c2e6d40355fe9e4dba578980578115c5e778776afa69bc284c7","chunk-bus-37":"2c2edcc7ef02ba3dd6cb72b2ad2309e2d15704b60578c23e1c99a13a815c7d2b","chunk-bus-38":"9c8c8c8803202e00d1d6b4eec26283a0795367e85c27f5247b02012f4e3fd0d0","chunk-bus-39":"88cce696c6e3595f387dcac5b6cf98b200ac943dabe43b8d187a4593c282d92a","chunk-bus-40":"d0bee1d938fbf3477213e3976042f6cb29d6035b80381c3f0154d3c408021322","chunk-bus-41":"6dfbe30b90cdc430b859382bf747f01e418e79572f92d41f394b7419c37ecb24","chunk-bus-42":"0589c7dd9b2bd76c7a87bafb5368f7cb47d848b78c1ccdaf842ede3414916b48","chunk-bus-43":"02967dd190bc3c575ad731e4568ed73a5f0f976146317b92afd58b4ffcdf3e5b","chunk-bus-44":"9e236778ed920511e8db47b432bd23fdd0e427d0ca880976f1983b6b4e0bdc54","chunk-bus-47":"10cf3e6330fd61bae876c8c4142a78e0d56b437d463c5dfa101a8af5f44ecad4","chunk-rail-01":"b8d486a38adeac1e4cb1c7b799f50382ff239bdd6811d47a5d81d89326b21ba8","chunk-rail-02":"926d65aaa9dd304b2ebe4e72793e9c5e8cf46f273633f00af10e79c86f8cc1e2","chunk-rail-03":"d52374256b3b648fbb2c3eb25f36db9a22716f7298eeb29ea2d1a22331431b0a","chunk-rail-04":"95aa456762e80fc6c59d6d25dbcb62f8e7958659604ff759451b4f6ac9221bd3","chunk-rail-05":"d6f196bfeaa3357eaf7048674ac64d9b04817d91afcf77444f696e1b430ccd1b","chunk-rail-06":"de14f0af3094efbd6816e0b7f0d2931e40dbbc001d9d41d9bc70ed9f0639daa4","chunk-rail-07":"6c36b8bda0ac2c588a8cafa30ccbb2b1d6d5fa42b470a66f89cb7ce742e81b65","chunk-rail-08":"a8359fff6023aeac95cb5cc2e9810130ab44a0748df4b27dab36682fb19efe65","chunk-rail-09":"ee994eb6e5d8a5b760bc5dc02d82402f6237f1a0506e03fa1447265d186fca0b","chunk-rail-10":"bfa061a5e68e40a673edb451518c293a4b4ba95ccc868d163448479571850847","chunk-rail-11":"534149feca8760cada97ff9e0c58d47f6884ef0d4f6c652346dcf1851473eadc","chunk-rail-12":"577ae479958739b47b8c1c1a81d354fba2e66f38f2902064f1bdb2c8b86cbbd7","chunk-rail-13":"067d1ffca0e18a2c3d3fea8b1d29d2a6482e278410c1083f63d06811e2846eaa","chunk-rail-14":"1f20323c755a7128c8fd6536c0f8cea192f945bcf284153db2bb5acfaab7b28a","chunk-rail-15":"f32503dc29824e6fe2bdd92e2d03806583f172f9a73f8a16f581b85fa78bf5a4","chunk-rail-16":"efe8a77edb7015a0f1c28c16a8a8f8bb22f5c25453eacde5c13692ed8c035cb2","chunk-rail-17":"f3da723c7cc4a2e306e27a32aabdae3255d9b75c3fbfbd58bf2604de98e7ed33","chunk-rail-18":"257dba3a647966edb11ff3238691bc7bdddc0d78d7c23e2d9f0b62a13a661945","chunk-rail-19":"92058bb3cbfe877b9513dc1fb4d5194db1bc56b9b618dfbc184720cf3cac2093","chunk-rail-20":"bc9fa8ed51fc23b27def556c667df4c3759a9c798a4f7cb5b0aa9127b2aea220","chunk-rail-21":"09a9b3bf3add2add9e0cb5a0a7837dd8c67e48ec48146cbe15e3a5de9ab2aa5b","chunk-rail-22":"317cd53cf6c12cb289ee3e3eabe58b06e04055fdd8eaa8e7df20b8c7974baf66","chunk-rail-23":"e86006a6fb737dfe35df1d6c46dd43ac110a633410474eb999dd83d6562ab45f","chunk-rail-24":"385067580ab21268ad22e0cb9e1d890f1a697511b8edd03447aecd11a33c3d48","chunk-rail-25":"8858a0745d3195d34d964d9fd8e11d2c30fbfa6c2b0d9f79be9208bb55864e08","chunk-rail-26":"a449ee1e85293d34700cbb64f410e095c6df2d6db7313ac697a7f6a3f90363b1","chunk-rail-27":"a2e254d12dd5e30efb28de533e833fdb0a168d91370693101f8c79855b7a96a7","chunk-rail-28":"17daf0476a105230d83afeb44c23c18dbd7e50bd3ca6a46ba2746c6996d8bfc3","chunk-rail-29":"2b17bf1a2ed384440c4b5e424a54f8863b01dda699449d95eca3b29008bf1790","chunk-rail-30":"5439f1807d20026690db4eb876038a5e8a28f2483e9e361a376d21cf97cda50d","chunk-rail-31":"a75c71d4f03a4863b27575cbe194124b63cbda204f3b10036b5903d6b9f158cb","chunk-rail-32":"87b019329924141dfa44df03baa1c09efa28a852dc6df7eddf2e27e28c958c46","chunk-rail-33":"a16ef8f66a9fe6ee648d5240af0cfb649cb7b6148ddce72e8caa6e770637806c","chunk-rail-34":"d9417d2af37f86455b41ebc92b6cee77b8b7dc48f0c7c1c095f1d70836262305","chunk-rail-35":"6614f82935b4a9653f2d757134bbd5134065b48eca12fcef40bd11bdfbc38de7","chunk-rail-36":"39f4cf7abbcac99d9b6897544a990a4d61f9e9a42e1adf7eadd1c7edb01cda19","chunk-rail-37":"89d6b4f9e941889437445645255f1934da799b4c4484f9d39c2efeb3b7bff71d","chunk-rail-38":"cfca7d11dbbccfedecdcc4de3a56bb6606d421428d553a8c0f68b8a9fc0e2052","chunk-rail-39":"56ab158949252450c78d4d44d6cf1aef16cb51df9634bf4094f6053cbeee371b","chunk-rail-40":"39d98e14f16dd320359d68b3f84b959f5ccd464010aac23e6ffc1a7d553ca56d","chunk-rail-41":"93b7b50caf20091abef289ea882a6a2d23bcb4587d369caf929473eb5466eb65","chunk-rail-42":"be8727715c34f623a9992cb6cab1b42ba9a3a6e6fe763ad5350a7f6b84b8b2e0","chunk-rail-43":"5497048202d0accda18af9a972fa1842fef64d245d4fd255cdb62df291494bb4","chunk-rail-44":"a30c6b915d1da4690f5c19b7647c612fd61117e2ea5897856e9cc88b80532506","chunk-rail-45":"4f6f1db87a5b31c0b3ba4105e3e18384f5a39ac3e6968b613f2564ee62cea9f8","chunk-rail-46":"4a34a086b36495dfaccbb93a0bf1f56b84425c6589817e46e17348fa15f1653e","chunk-rail-47":"2105db08bca6c41c47143df8ac0edca0ddf86e0d4cc7ad34aa3dde1ee7020972","chunk-rail-overview":"f5cf570860ceeb7233956680c31f34eb9c5f3bb997793d5d2b9fca9ee10cc60b"};
     </script>
 <script>
       "use strict";
@@ -2635,7 +2757,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       function wbBarsHtml(cats) {
         return `<div class="tbrows">${WB_CATS.map((c) => {
           const v = cats ? cats[c.key] : null;
-          return `<div class="tbrow"><span class="tblab">${esc(c.label)}</span><span class="tbbar"><span style="width:${v != null ? Math.round(v) : 0}%"></span></span><span class="tbval">${v != null ? Math.round(v) : "データなし"}</span></div>`;
+          const vv = v != null ? Math.round(v) : null;
+          const vcol = vv == null ? "" : vv < 40 ? "var(--zone-bad)" : vv < 60 ? "var(--zone-mid)" : "var(--zone-good)";
+          return `<div class="tbrow"><span class="tblab">${esc(c.label)}</span><span class="tbbar"><span style="width:${vv != null ? vv : 0}%${vcol ? `;background:${vcol}` : ""}"></span></span><span class="tbval">${vv != null ? vv : "データなし"}</span></div>`;
         }).join("")}</div>`;
       }
       function wbCmpHtml(code, items) {
@@ -2829,10 +2953,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         welfareFac: { t: "福祉施設（P14）", b: "定義: 福祉施設の地点です。分類コード（P14の小分類）を併記します。\n出典: 国土数値情報 P14 福祉施設（2023年度版）。\n注意: 地点と分類コードのみを収録し、施設名称は収録していません。保育所等・児童館など、既存の表示と重なる施設を含みます。長崎県分は営業目的の直接使用が不可とされており、本データは統計の可視化用途です。" },
         fuelFac: { t: "給油所", b: "定義: ガソリンスタンド（SS）の地点です。名称の収録がないため、所在地住所を表示します。\n出典: 国土数値情報 燃料給油所データ P07（2016年基準）。\n注意: データ基準は2016年1月時点です。閉店・開店は反映されていないため、現在の営業状況とは異なる場合があります。" },
         lens: { t: "レンズ（全体／子どもの課題／高齢者の課題）", b: "定義: 入口のタイルで選ぶ「見る対象」です。全体＝すべての自治体、子どもの課題＝子ども・子育て、高齢者の課題＝高齢者・介護に絞って、指標の並び・ランキングの既定の並び・課題カードの出し分けを切り替えます。\n扱い: レンズは表示の出し分けと並びだけを変えるもので、公開用スコアや診断の計算そのものは変えません。同じ自治体は、どのレンズでも同じスコア・同じ診断結果になります。\n保持: レンズは画面を移動しても保たれますが、保存はしません。再読み込みすると「全体」に戻ります。" },
-        kadaiCard: { t: "課題カード", b: "定義: 構造化した移動課題1件の表示単位です。カードを選ぶと、その課題に当てはまる自治体が「当てはまりの強さ」の順にランキングで出ます（課題から場所を探す「逆引き」）。\n構成: 子ども側のA〜E・F4、高齢者側のK1〜K11・P3、地域の移動のT1・T2・T4があります。自治体数は、政令指定都市の区をそれぞれ1つと数えたアプリ収録の1,892自治体が母数です（市区町村の数え方によっては1,741等になります）。各カードは、収録済みのデータ（人口メッシュ・施設地点・バス停／駅・時刻表など）から計算しています。\n注意: カードごとに対象の範囲が決まっており、データのない自治体は対象外です。対象外は「問題なし」ではなく、ランキングにも並びません。" },
-        cardStrength: { t: "当てはまりの強さ", b: "定義: その課題にどれだけ当てはまるかを、対象自治体の中での位置で表した値です。対象自治体の中で上位およそ何%にあたるかを示します（例: 強さ90%＝対象自治体の上位およそ10%）。\n線引き: 強さ75%以上（対象自治体の上位25%）を「強い」と表示します。この線引きは全カード共通です。\n注意: 自治体どうしの相対的な位置であり、課題の深刻さの絶対評価ではありません。" },
+        kadaiCard: { t: "課題カード", b: "定義: 構造化した移動課題1件の表示単位です。カードを選ぶと、その課題に当てはまる自治体が「当てはまり度」の順にランキングで出ます（課題から場所を探す「逆引き」）。\n構成: 子ども側のA〜E・F4、高齢者側のK1〜K11・P3、地域の移動のT1・T2・T4があります。自治体数は、政令指定都市の区をそれぞれ1つと数えたアプリ収録の1,892自治体が母数です（市区町村の数え方によっては1,741等になります）。各カードは、収録済みのデータ（人口メッシュ・施設地点・バス停／駅・時刻表など）から計算しています。\n注意: カードごとに対象の範囲が決まっており、データのない自治体は対象外です。対象外は「問題なし」ではなく、ランキングにも並びません。" },
+        cardStrength: { t: "当てはまり度", b: "定義: その課題にどれだけ当てはまるかを、対象自治体の中での位置で表した値です。対象自治体の中で上位およそ何%にあたるかを示します（例: 上位の位置ほど、その課題によく当てはまります）。\n線引き: 対象自治体の上位25%（当てはまり度75%以上）を「よく当てはまる」と表示します。この線引きは全カード共通です。\n注意: 自治体どうしの相対的な位置であり、課題の深刻さの絶対評価ではありません。" },
         cardTargetNum: { t: "対象人数", b: "定義: その課題に当てはまる地域に住む、対象の年齢層の人数です。子ども側のカードは0〜14歳（カードにより年齢の切り方が異なります）、高齢者側のカードは65歳以上（K5は75歳以上）が対象です。\n出典: 人口は国土数値情報のメッシュ統計と将来推計人口に基づきます。将来の時点では、社人研推計などによる推計人数です。" },
-        cardReason: { t: "根拠内訳", b: "定義: その自治体で、その課題の計算に最も効いている条件を1行で示したものです（例: 「バス停・駅から遠い児童が多い」）。\n使い方: ランキングの各行に出ます。強さが同じくらいでも、効いている条件が違えば対策の方向も違うため、順位とあわせて見てください。" },
+        cardReason: { t: "根拠内訳", b: "定義: その自治体で、その課題の計算に最も効いている条件を1行で示したものです（例: 「バス停・駅から遠い児童が多い」）。\n使い方: ランキングの各行に出ます。当てはまり度が同じくらいでも、効いている条件が違えば対策の方向も違うため、順位とあわせて見てください。" },
         cardYear: { t: "時点の切替（今／2035年／2050年）", b: "定義: 課題カードのランキングで、見る時点を「今」「2035年」「2050年」から選ぶ切替です。\n将来の計算: 将来の時点では、人口だけを将来推計の値に置き換えて計算し直しています。バス停・駅・施設などの供給側は、現在のまま固定です。「人口だけが変わったらどうなるか」を見るための見込みであり、将来の予測そのものではありません。" },
         cardLimitE: { t: "カードEの対象が限られる理由", b: "理由: カードE「夕方、迎えに間に合わない」は、バス時刻表データ（GTFS実測）で夕方の便を判定するため、時刻表データのある自治体のうち、夕方の便を判定できた757自治体だけが対象です。鉄道駅から1km以内の区画は鉄道で帰れるため、判定から除いています。\n扱い: データの無い自治体は「問題なし」ではなく対象外として扱い、ランキングには並びません。GTFSに収録されていない路線は判定に入っていません。各自治体の判定の根拠（収録フィード・停留所数・判定した区画数）は、ランキングの各行に併記しています。" },
         cardLimitK6: { t: "カードK6の対象が限られる理由", b: "理由: カードK6「災害のとき避難が遠い」は、避難所・避難場所までの距離で判定するため、国土地理院のデータに地点が登録されている自治体だけが対象です。地点が1件も登録されていない15自治体は対象外です（登録は市町村が行い、公開に同意した施設のみが載ります）。\n扱い: 対象外の自治体は「問題なし」ではなく対象外として扱い、ランキングには並びません。京都府はハザードメッシュ集計がないため、ハザードの重み付けなしで計算しています。" },
@@ -2950,6 +3074,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       // ラベル文字列から説明キーを引く（統計表・メッシュ詳細・診断の見出しで共用）
       function infoKeyForLabel(label) {
         const s = String(label);
+        if (s.includes("当てはまり度")) return "cardStrength";
         if (s.includes("当てはまりの強さ")) return "cardStrength";
         if (s.includes("課題カード")) return "kadaiCard";
         if (s.includes("根拠内訳")) return "cardReason";
@@ -4559,9 +4684,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       }
       function scoreBreakdownHtml(r) {
         const s = scoreParts(r);
-        const rowsHtml = s.parts.map((p) =>
-          `<div><dt>${esc(p.label)}</dt><dd>${esc(p.raw)}（${p.pts.toFixed(1)}点）</dd></div>`).join("");
-        return `<dl class="kv">${rowsHtml}<div><dt>公開用スコア合計</dt><dd>${s.total}点 / 90点</dd></div></dl>
+        const sbMax = [40, 25, 25];
+        const rowsHtml = s.parts.map((p, i) =>
+          `<div><dt>${esc(p.label)}</dt><dd>${esc(p.raw)}（${p.pts.toFixed(1)}点）<span class="sb-bar" aria-hidden="true"><span style="width:${sbMax[i] > 0 ? Math.min(100, (p.pts / sbMax[i]) * 100).toFixed(1) : 0}%"></span></span></dd></div>`).join("");
+        return `<dl class="kv">${rowsHtml}<div><dt>公開用スコア合計</dt><dd>${s.total}点 / 90点<span class="sb-bar" aria-hidden="true"><span style="width:${(s.total / 90 * 100).toFixed(1)}%"></span></span></dd></div></dl>
           <p class="note">時刻表と気象（積雪）は使わず、バス停・駅までの距離による空白と学校までの距離だけで計算しています。人数の項目は全国の99パーセンタイル（大きい順で上位1%に当たる値）を満点の目安に規格化しています。本体版の候補スコア（100点満点）とは配点が異なり、数値を直接比較できません。計算式の詳細は下の「公開用スコアとデータ充足度について」にあります。</p>`;
       }
       // 主要な数値を、表の代替としてコピーできるテキスト（タブ区切り）で出す
@@ -4984,6 +5110,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const t = $("ranking-toggle");
         if (t) t.addEventListener("click", () => { rankExpanded = !rankExpanded; renderRanking(); });
       }
+      // ランキング行の比例バー（design2-patch）: 表示リストの最大値を100%とする
+      function rankBarHtml(v, max) {
+        if (v == null || !isFinite(v) || max == null || !isFinite(max) || max <= 0) return "";
+        const w = Math.max(0, Math.min(100, (v / max) * 100));
+        return `<span class="rbar" aria-hidden="true"><span style="width:${w.toFixed(1)}%"></span></span>`;
+      }
       function renderRanking() {
         if (ovMetricKey.indexOf("ud:") === 0) {
           $("ranking-title").textContent = "ランキング: 独自データはランキングに使いません";
@@ -5002,11 +5134,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             .sort((a, b) => covVal(b[0]) - covVal(a[0]))
             .slice(0, 40);
           const disp = rankExpanded ? list : list.slice(0, 15);
+          const maxV = list.length ? covVal(list[0][0]) : 0;
           $("ranking").innerHTML = disp.map((r, i) =>
-            `<li><button type="button" class="rowbtn ${r[0] === ovSelected ? "sel" : ""}" data-code="${esc(r[0])}">
+            `<li><button type="button" class="rowbtn rb ${r[0] === ovSelected ? "sel" : ""}" data-code="${esc(r[0])}">
                <span class="rank">${i + 1}</span>
                <span class="nm">${esc(r[2])} ${esc(r[1])}</span>
-               <span class="vl">充足度 ${covVal(r[0])}%（${covWord(covVal(r[0]))}）</span>
+               <span class="vl">充足度 ${covVal(r[0])}%（${covWord(covVal(r[0]))}）</span>${rankBarHtml(covVal(r[0]), maxV)}
              </button></li>`).join("");
           for (const btn of $("ranking").querySelectorAll("button")) {
             btn.addEventListener("click", () => selectMuni(btn.getAttribute("data-code"), true));
@@ -5024,11 +5157,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             .sort((a, b) => eldPop(b) - eldPop(a))
             .slice(0, 40);
           const disp = rankExpanded ? list : list.slice(0, 15);
+          const maxVE = list.length ? eldPop(list[0]) : 0;
           $("ranking").innerHTML = disp.map((r, i) =>
-            `<li><button type="button" class="rowbtn ${r[0] === ovSelected ? "sel" : ""}" data-code="${esc(r[0])}">
+            `<li><button type="button" class="rowbtn rb ${r[0] === ovSelected ? "sel" : ""}" data-code="${esc(r[0])}">
                <span class="rank">${i + 1}</span>
                <span class="nm">${esc(r[2])} ${esc(r[1])}</span>
-               <span class="vl">約${fmtInt(eldPop(r))}人</span>
+               <span class="vl">約${fmtInt(eldPop(r))}人</span>${rankBarHtml(eldPop(r), maxVE)}
              </button></li>`).join("");
           for (const btn of $("ranking").querySelectorAll("button")) {
             btn.addEventListener("click", () => selectMuni(btn.getAttribute("data-code"), true));
@@ -5047,11 +5181,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           .sort((a, b) => (m.value(b) ?? 0) - (m.value(a) ?? 0))
           .slice(0, 40);
         const disp = rankExpanded ? list : list.slice(0, 15);
+        const maxVM = list.length ? (m.value(list[0]) ?? 0) : 0;
         $("ranking").innerHTML = disp.map((r, i) =>
-          `<li><button type="button" class="rowbtn ${r[0] === ovSelected ? "sel" : ""}" data-code="${esc(r[0])}">
+          `<li><button type="button" class="rowbtn rb ${r[0] === ovSelected ? "sel" : ""}" data-code="${esc(r[0])}">
              <span class="rank">${i + 1}</span>
              <span class="nm">${esc(r[2])} ${esc(r[1])}${r[17] === 1 ? '<span class="badge">GTFS（時刻表）実測あり</span>' : ""}${(ovMetricKey === "fillRate" || ovMetricKey === "waiting") ? cityLevelBadge(r[0]) : ""}</span>
-             <span class="vl">${esc(m.format(m.value(r)))}</span>
+             <span class="vl">${esc(m.format(m.value(r)))}</span>${rankBarHtml(m.value(r), maxVM)}
            </button></li>`).join("");
         for (const btn of $("ranking").querySelectorAll("button")) {
           btn.addEventListener("click", () => selectMuni(btn.getAttribute("data-code"), true));
@@ -5202,7 +5337,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               const dtEl = dv.querySelector("dt");
               if (dtEl && dtEl.textContent === "ボリューム") { const dd = dv.querySelector("dd"); if (dd) vol = dd.textContent; }
             });
-            items.push(`<li><strong>${esc(strong ? strong.textContent : "")}</strong>${sev ? `<span class="${sev.className}">${esc(sev.textContent)}</span>` : ""}${vol ? `<br /><span style="font-size:0.875rem">${esc(vol)}</span>` : ""}</li>`);
+            const bandCls = sev ? (sev.classList.contains("sev-high") ? "dsum-high" : sev.classList.contains("sev-mid") ? "dsum-mid" : sev.classList.contains("sev-low") ? "dsum-low" : "") : "";
+            items.push(`<li${bandCls ? ` class="${bandCls}"` : ""}><strong>${esc(strong ? strong.textContent : "")}</strong>${sev ? `<span class="${sev.className}">${esc(sev.textContent)}</span>` : ""}${vol ? `<br /><span style="font-size:0.875rem">${esc(vol)}</span>` : ""}</li>`);
           });
           sum.innerHTML = `<ul class="diag-sum-list">${items.join("")}</ul>`;
           return;
@@ -5637,27 +5773,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         if (!titleEl || !listEl || !pfCurrent) return;
         const sig = `${ovMetricKey}|${rankElderlyDefault ? "E" : ""}`;
         if (sig !== pfRankSig) { pfRankSig = sig; pfRankExpanded = false; }
-        const rowHtml = (r, i, valText) =>
-          `<li><button type="button" class="rowbtn ${r[0] === ovSelected ? "sel" : ""}" data-pfcode="${esc(r[0])}">
+        const rowHtml = (r, i, valText, valNum, maxV) =>
+          `<li><button type="button" class="rowbtn rb ${r[0] === ovSelected ? "sel" : ""}" data-pfcode="${esc(r[0])}">
              <span class="rank">${i + 1}</span>
              <span class="nm">${esc(r[1])}${r[17] === 1 ? '<span class="badge">GTFS（時刻表）実測あり</span>' : ""}</span>
-             <span class="vl">${esc(valText)}</span>
+             <span class="vl">${esc(valText)}</span>${rankBarHtml(valNum, maxV)}
            </button></li>`;
-        let list, valOf, titleHtml;
+        let list, valOf, titleHtml, numOf;
         if (rankElderlyDefault) {
           titleHtml = `県内ランキング: 高齢者人口（65歳以上・2025年推計）${infoBtn("elderlyRate", "高齢者人口")}`;
           const eldPop = (r) => (r[9] == null ? null : (r[6] * r[9]) / 1000);
           valOf = (r) => `約${fmtInt(eldPop(r))}人`;
+          numOf = (r) => eldPop(r);
           list = prefRows(pfCurrent).filter((r) => eldPop(r) != null).sort((a, b) => eldPop(b) - eldPop(a)).slice(0, 40);
         } else {
           const m = metricDef();
           titleHtml = `県内ランキング: ${esc(m.label)}${infoBtn(ovMetricKey, m.label)}`;
           valOf = (r) => m.format(m.value(r));
+          numOf = (r) => m.value(r);
           list = prefRows(pfCurrent).filter((r) => m.value(r) != null).sort((a, b) => (m.value(b) ?? 0) - (m.value(a) ?? 0)).slice(0, 40);
         }
         titleEl.innerHTML = titleHtml;
         const disp = pfRankExpanded ? list : list.slice(0, 15);
-        listEl.innerHTML = disp.length ? disp.map((r, i) => rowHtml(r, i, valOf(r))).join("") : `<li><p class="note" style="padding: 0.7rem 0.875rem">この指標のデータがある自治体がありません。</p></li>`;
+        const maxVP = list.length && numOf ? numOf(list[0]) : 0;
+        listEl.innerHTML = disp.length ? disp.map((r, i) => rowHtml(r, i, valOf(r), numOf ? numOf(r) : null, maxVP)).join("") : `<li><p class="note" style="padding: 0.7rem 0.875rem">この指標のデータがある自治体がありません。</p></li>`;
         for (const btn of listEl.querySelectorAll("[data-pfcode]")) {
           btn.addEventListener("click", () => openDetail(btn.getAttribute("data-pfcode"), pfCurrent));
         }
@@ -5686,9 +5825,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           const entries = cardEntries(c.id, "now").filter((e) => { const r = ROW.get(e.code); return r && r[2] === pfCurrent; });
           const strong = entries.filter((e) => e.s >= CARDS_STRONG_TH).length;
           const sum = entries.reduce((s2, e) => s2 + (e.n || 0), 0);
-          return `<button type="button" class="dtcard-row" data-pfcard="${c.id}"><span class="nm">${esc(c.name)}</span><span class="vl">強い自治体 ${fmtInt(strong)}件／全${fmtInt(total)}自治体 ・ 対象人数の県内合計 約${fmtInt(sum)}人</span></button>`;
+          return `<button type="button" class="dtcard-row" data-pfcard="${c.id}"><span class="nm">${esc(c.name)}</span><span class="vl">よく当てはまる自治体 ${fmtInt(strong)}件／全${fmtInt(total)}自治体 ・ 対象人数の県内合計 約${fmtInt(sum)}人</span><span class="rbar" aria-hidden="true"><span style="width:${total > 0 ? ((strong / total) * 100).toFixed(1) : 0}%"></span></span></button>`;
         };
-        el.innerHTML = `<p class="note" style="font-size:0.875rem">カードごとに、県内で「強い」（当てはまりの強さ75%以上・今の時点）自治体の数と、対象人数の県内合計です。タップすると、そのカードのランキングをこの県で絞り込んで開きます。</p>` +
+        el.innerHTML = `<p class="note" style="font-size:0.875rem">カードごとに、県内で「よく当てはまる」（当てはまり度が対象自治体の上位4分の1・今の時点）自治体の数と、対象人数の県内合計です。バーは県内全自治体に占める割合です。タップすると、そのカードのランキングをこの県で絞り込んで開きます。</p>` +
           groups.map(([g, cs]) => `<div class="chipgroup"><h4>${esc(g)}</h4>${cs.map(cardRow).join("")}</div>`).join("");
         for (const btn of el.querySelectorAll("[data-pfcard]")) {
           btn.addEventListener("click", () => openCardRank(btn.getAttribute("data-pfcard"), { pref: pfCurrent, fromPref: true }));
@@ -5732,7 +5871,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             }
             if (cnt > 0 && (!best || cnt > best.cnt)) best = { name: c.name, cnt };
           }
-          if (best) items.push(`課題カードで「強い」自治体が県内で最も多いのは「${esc(best.name)}」で、${fmtInt(best.cnt)}自治体です。`);
+          if (best) items.push(`課題カードで「よく当てはまる」自治体が県内で最も多いのは「${esc(best.name)}」で、${fmtInt(best.cnt)}自治体です。`);
         }
         return items;
       }
@@ -5740,7 +5879,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const pref = pfCurrent;
         if (!pref) return;
         const ps = prefStats(pref);
-        $("pf-crumbs").innerHTML = `<button type="button" data-pfcrumb="nat">全国</button><span class="sep">›</span><span class="cur">${esc(pref)}</span>`;
+        $("pf-crumbs").innerHTML = `<div class="stairs"><button type="button" class="srow lv0" data-pfcrumb="nat"><span class="slvl">全国</span><span class="sname">全国</span><span class="sback">↑ この階層へ戻る</span></button><div class="srow lv1 now" aria-current="true"><span class="slvl">都道府県</span><span class="sname">${esc(pref)}</span><span class="snow">いまここ</span></div></div>`;
         for (const b of $("pf-crumbs").querySelectorAll("[data-pfcrumb]")) {
           b.addEventListener("click", () => closePrefecture());
         }
@@ -5777,7 +5916,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             <div id="pf-ranking-more"></div>
           </section>
           <section class="panel" style="margin-top:0.75rem">
-            <h3>県内で強い課題カード</h3>
+            <h3>県内でよく当てはまる課題カード</h3>
             <div id="pf-cards"></div>
           </section>
           <section class="panel" style="margin-top:0.75rem">
@@ -6312,14 +6451,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const pref = row ? row[2] : dt ? dt.pref : "";
         const name = row ? row[1] : dt ? dt.name : "";
         if (!name) { el.innerHTML = ""; return; }
-        let h = `<button type="button" data-crumb="nat">全国</button><span class="sep">›</span>`;
-        if (pref) h += `<button type="button" data-crumb="pref">${esc(pref)}</button><span class="sep">›</span>`;
+        // 階層は段差表示（design2-patch・案3）: 1行ずつ右へずらして積み、
+        // 現在地は濃青枠＋「いまここ」、メッシュ未選択は破線で置く。
+        // クリックの挙動（data-crumb の処理）は従来のパンくずと同じ。
+        let h = `<div class="stairs"><button type="button" class="srow lv0" data-crumb="nat"><span class="slvl">全国</span><span class="sname">全国</span><span class="sback">↑ この階層へ戻る</span></button>`;
+        if (pref) h += `<button type="button" class="srow lv1" data-crumb="pref"><span class="slvl">都道府県</span><span class="sname">${esc(pref)}</span><span class="sback">↑ この階層へ戻る</span></button>`;
         if (dtSelected || dtFacSel || dtLineSel) {
-          h += `<button type="button" data-crumb="muni">${esc(name)}</button><span class="sep">›</span>`;
-          h += `<span class="cur">${dtSelected ? `メッシュ ${esc(dtSelected)}` : "選択中の地点"}</span>`;
+          h += `<button type="button" class="srow lv2" data-crumb="muni"><span class="slvl">自治体</span><span class="sname">${esc(name)}</span><span class="sback">↑ この階層へ戻る</span></button>`;
+          h += `<div class="srow lv3 now" aria-current="true"><span class="slvl">メッシュ</span><span class="sname">${dtSelected ? `メッシュ ${esc(dtSelected)}` : "選択中の地点"}</span><span class="snow">いまここ</span></div>`;
         } else {
-          h += `<span class="cur">${esc(name)}</span>`;
+          h += `<div class="srow lv2 now" aria-current="true"><span class="slvl">自治体</span><span class="sname">${esc(name)}</span><span class="snow">いまここ</span></div>`;
+          h += `<div class="srow lv3 todo"><span class="slvl">メッシュ</span><span class="sname">未選択（地図で区画を選ぶと、ここに出ます）</span></div>`;
         }
+        h += `</div>`;
         el.innerHTML = h;
         for (const b of el.querySelectorAll("[data-crumb]")) {
           b.addEventListener("click", () => {
@@ -6516,7 +6660,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const togBtn = (k) => {
           const labels = { schools: `学校 ${d.schools.length}`, stations: `駅 ${d.stations.length}`, stops: `バス停 ${d.stops.length}`, child: `保育所等・児童館 ${d.facChild.length}`, ped: `小児科 ${d.facPed.length}`, hall: `公民館・集会施設 ${d.facHall.length}`, acc: `事故（24歳以下） ${d.accidents.length}`, shelter: `避難所・避難場所 ${d.facShelter.length}`, sheltercare: `要配慮者の受入を明示した避難所 ${d.facShelterCare.length}`, medical: `医療機関 ${d.facMedical.length}`, welfare: `福祉施設 ${d.facWelfare.length}`, fuel: `給油所（2016年） ${d.facFuel.length}`, shops: `買い物（店舗） ${d.facShops.length}`, police: `警察署・交番など ${d.facPolice.length}`, library: `図書館 ${d.facLibrary.length}`, roads: "主要道路", railway: "鉄道", busroute: "バス路線", towns: "町名" };
           const dis = k === "busroute" && !d.gtfs ? " disabled" : "";
-          return `<button type="button" class="chip toggle" data-tog="${k}" aria-pressed="${dtShow[k]}"${dis}>${TOG_MARKS[k] || ""}${labels[k]}</button>`;
+          const cntM = / ([0-9][0-9,]*)$/.exec(labels[k]);
+          const zeroCls = cntM && parseInt(cntM[1].replace(/,/g, ""), 10) === 0 ? " zero" : "";
+          return `<button type="button" class="chip toggle${zeroCls}" data-tog="${k}" aria-pressed="${dtShow[k]}"${dis}>${TOG_MARKS[k] || ""}${labels[k]}</button>`;
         };
         html += DT_TOG_GROUPS.map(([gn, keys]) =>
           `<div class="chipgroup"><h4>${esc(gn)}</h4><div class="chips" role="group" aria-label="重ね表示（${esc(gn)}）" style="margin-top: 0.375rem">${keys.map(togBtn).join("")}</div></div>`
@@ -8579,6 +8725,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         }
         return out;
       }
+      // 診断「目立つ指標」用: 値のパーセンタイルを偏差値換算の位置にする
+      // （タイルの normInv と同じ Acklam 近似で、換算の位置だけを返す）
+      function diagDevPos(pc0) {
+        const pc = Math.max(1, Math.min(99, pc0));
+        const q = pc / 100;
+        const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+        const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+        const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+        const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+        let r, s, x;
+        if (q < 0.02425) { r = Math.sqrt(-2 * Math.log(q)); x = (((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
+        else if (q <= 0.97575) { r = q - 0.5; s = r * r; x = (((((a[0] * s + a[1]) * s + a[2]) * s + a[3]) * s + a[4]) * s + a[5]) * r / (((((b[0] * s + b[1]) * s + b[2]) * s + b[3]) * s + b[4]) * s + 1); }
+        else { r = Math.sqrt(-2 * Math.log(1 - q)); x = -(((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
+        const dev = 50 + 10 * x;
+        return Math.max(0, Math.min(100, ((dev - 25) / 50) * 100));
+      }
       function diagnosisHtml(code) {
         const row = ROW.get(code);
         const ri = rowIdx.get(code);
@@ -8663,7 +8825,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         }
         if (notable.length) {
           h += `<p class="flabel" style="margin-top:0.625rem">目立つ指標（${infoTerm("percentile", "全国での位置")}）</p>
-            <dl class="kv">${notable.map(({ d, pct }) => { const ik = infoKeyForLabel(d.label); return `<div><dt>${ik ? infoTerm(ik, d.label) : esc(d.label)}</dt><dd>${esc(d.fmt(P[d.key].v))}（${pct >= 80 ? `全国上位${100 - pct}%` : `全国下位${pct}%`}）</dd></div>`; }).join("")}</dl>`;
+            <dl class="kv">${notable.map(({ d, pct }) => { const ik = infoKeyForLabel(d.label); const dp = diagDevPos(pct); const dz = dp < 40 ? "good" : dp < 60 ? "mid" : "bad"; return `<div><dt>${ik ? infoTerm(ik, d.label) : esc(d.label)}</dt><dd>${esc(d.fmt(P[d.key].v))}（${pct >= 80 ? `全国上位${100 - pct}%` : `全国下位${pct}%`}）<span class="mgauge" role="img" aria-label="全国での位置（偏差値換算）。真ん中が50"><span class="mdot z-${dz}" style="left:${dp.toFixed(1)}%"></span></span></dd></div>`; }).join("")}</dl>`;
         }
         return h;
       }
@@ -8808,7 +8970,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       const CARD_DEFS = [
         { id: "A", lens: "kids", name: "送迎が集中する", desc: "バス停・駅から遠く、送迎に頼りやすい地域", target: "空白地域の0〜14歳" },
         { id: "B", lens: "kids", name: "通学の安全が心配", desc: "学校まで遠く、事故の記録もある地域", target: "遠距離通学の5〜14歳" },
-        { id: "C", lens: "kids", name: "行き先が遠くて通えない", desc: "保育所・学校・小児科のいずれかが遠い地域", target: "遠い行き先のある0〜14歳" },
+        { id: "C", lens: "kids", name: "行き先が遠くて通えない", desc: "保育所・学校・小児科のいずれかが遠い地域", target: "遠い行き先のある0〜14歳", note: "保育所等の地点データが収録されていない257自治体では、保育の遠さは判定に入れていません" },
         { id: "E", lens: "kids", name: "夕方、迎えに間に合わない", desc: "夕方のバスが早く終わる地域", target: "夕方の便が薄い地域の0〜14歳", note: "時刻表のある766自治体のみ対象" },
         { id: "F4", lens: "kids", name: "高校が遠くて通学が大変", desc: "最寄りの高校等まで2km以上の地域", target: "該当地域の15〜19歳" },
         { id: "K1", lens: "elderly", name: "買い物が遠い", desc: "店がなく、バス停・駅も遠い地域", target: "該当地域の65歳以上" },
@@ -8879,13 +9041,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         return r ? r[YEAR_IDX[year][0]] : null;
       }
       const ELDERLY_PRESETS = [
-        { id: "ep-shop-med", label: "買い物・通院型", cond: "K1「買い物が遠い」の強さ75%以上 かつ K2「通院が遠い」の強さ75%以上（今の時点）", cards: [["K1", "now"], ["K2", "now"]], base: "K1",
+        { id: "ep-shop-med", label: "買い物・通院型", cond: "K1「買い物が遠い」の当てはまり度75%以上 かつ K2「通院が遠い」の当てはまり度75%以上（今の時点）", cards: [["K1", "now"], ["K2", "now"]], base: "K1",
           test: (code) => { const a = cardStrengthAt("K1", code, "now"), b = cardStrengthAt("K2", code, "now"); return a != null && b != null && a >= CARDS_STRONG_TH && b >= CARDS_STRONG_TH; } },
-        { id: "ep-kaigo", label: "介護アクセス型", cond: "K4「介護・福祉の行き先が遠い」の強さ75%以上（今の時点）", cards: [["K4", "now"]], base: "K4",
+        { id: "ep-kaigo", label: "介護アクセス型", cond: "K4「介護・福祉の行き先が遠い」の当てはまり度75%以上（今の時点）", cards: [["K4", "now"]], base: "K4",
           test: (code) => { const a = cardStrengthAt("K4", code, "now"); return a != null && a >= CARDS_STRONG_TH; } },
-        { id: "ep-car", label: "車依存型", cond: "K3「車を手放すと困る」の強さ75%以上（今の時点）", cards: [["K3", "now"]], base: "K3",
+        { id: "ep-car", label: "車依存型", cond: "K3「車を手放すと困る」の当てはまり度75%以上（今の時点）", cards: [["K3", "now"]], base: "K3",
           test: (code) => { const a = cardStrengthAt("K3", code, "now"); return a != null && a >= CARDS_STRONG_TH; } },
-        { id: "ep-future", label: "将来先細り型", cond: "K5「これから一気に細る」の2050年の強さ75%以上", cards: [["K5", "2050"]], base: "K5",
+        { id: "ep-future", label: "将来先細り型", cond: "K5「これから一気に細る」の2050年の当てはまり度75%以上", cards: [["K5", "2050"]], base: "K5",
           test: (code) => { const a = cardStrengthAt("K5", code, "2050"); return a != null && a >= CARDS_STRONG_TH; } },
       ];
       // 条件パネルのプリセット表示（レンズで出し分ける。高齢者レンズのときだけ高齢者向け4件）
@@ -8943,12 +9105,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         if (LENS === "all" || LENS === "kids") groups.push(["子どもの課題", CARD_DEFS.filter((c) => c.lens === "kids")]);
         if (LENS === "all" || LENS === "elderly") groups.push(["高齢者の課題", CARD_DEFS.filter((c) => c.lens === "elderly")]);
         if (LENS === "all" || LENS === "transport") groups.push(["地域の移動の課題", CARD_DEFS.filter((c) => c.lens === "transport")]);
-        el.innerHTML = `<p class="note" style="font-size:0.875rem">${infoTerm("kadaiCard", "課題")}を選ぶと、その課題が強い自治体がランキングで出ます。${infoBtn("lens", "レンズ")}</p>` +
+        el.innerHTML = `<p class="note" style="font-size:0.875rem">${infoTerm("kadaiCard", "課題")}を選ぶと、その課題によく当てはまる自治体がランキングで出ます。${infoBtn("lens", "レンズ")}</p>` +
           (LENS !== "elderly" ? `<p class="note" style="font-size:0.875rem">この版では、気象データを使う「冬・悪天候に移動が止まる」のカードは収録していません。対象地域で課題がないという意味ではありません。</p>` : "") +
           groups.map(([g, cs]) =>
             `<div class="chipgroup"><h4>${esc(g)}</h4><div class="cardgrid">${cs.map((c) =>
               `<button type="button" class="kadai-card" data-card="${c.id}">
                  <span class="kc-name">${esc(c.name)}</span>
+                 <span class="kc-count">対象 ${typeof CARDS !== "undefined" && CARDS && CARDS.cards[c.id] ? fmtInt(CARDS.cards[c.id].targets) : "—"}自治体</span>
                  <span class="kc-desc">${esc(c.desc)}</span>
                  <span class="kc-target">対象の目安: ${esc(c.target)}</span>
                  ${c.note ? `<span class="kc-note">${esc(c.note)}</span>` : ""}
@@ -9035,21 +9198,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         else if (v[3] === -1) s += "（この町の時刻表データは旧形式のため、鉄道駅の徒歩圏の除外はしていません）";
         return `<div class="meta">${s}。GTFSに収録されていない路線は判定に入っていません</div>`;
       }
+      // 課題リストの行（design2-patch・案1改）: ミニスケールを行の中央に置き、
+      // 当てはまり度の%数値は出さない（位置はタイルと同じ偏差値換算で示す）。
+      function crDevPos(pc0) {
+        const pc = Math.max(1, Math.min(99, pc0));
+        const q = pc / 100;
+        const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+        const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+        const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+        const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+        let r, s, x;
+        if (q < 0.02425) { r = Math.sqrt(-2 * Math.log(q)); x = (((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
+        else if (q <= 0.97575) { r = q - 0.5; s = r * r; x = (((((a[0] * s + a[1]) * s + a[2]) * s + a[3]) * s + a[4]) * s + a[5]) * r / (((((b[0] * s + b[1]) * s + b[2]) * s + b[3]) * s + b[4]) * s + 1); }
+        else { r = Math.sqrt(-2 * Math.log(1 - q)); x = -(((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
+        const dev = 50 + 10 * x;
+        return Math.max(0, Math.min(100, ((dev - 25) / 50) * 100));
+      }
       function crRowHtml(e, i, st) {
         const row = ROW.get(e.code);
         const nm = row ? `${esc(row[2])} ${esc(row[1])}` : e.code;
-        const p = Math.round(e.s * 100);
         const reasons = CARD_REASONS[st.cardId] || [];
         const reason = reasons[e.reason] || "";
         const hl = st.highlight === e.code;
+        const pos = crDevPos(e.s * 100);
+        const zone = pos < 40 ? "good" : pos < 60 ? "mid" : "bad";
         return `<div class="crow ${hl ? "hl" : ""}" data-crow="${e.code}" ${hl ? 'id="cr-hl"' : ""}>
           <span class="rank">${i + 1}</span>
           <div class="main">
-            <span class="nm">${nm}</span>${e.s >= CARDS_STRONG_TH ? '<span class="strong-badge">強い</span>' : ""}
-            <div class="meta"><span class="lol" aria-hidden="true"><span class="lol-stem" style="width:${p}%"></span><span class="lol-dot" style="left:${p}%"></span></span> <span class="sval${cardEst(st.cardId, e.code) ? " est-val" : ""}">強さ ${p}%</span> ／ <span class="${cardEst(st.cardId, e.code) ? "est-val" : ""}">対象 約${fmtInt(e.n)}人</span>${cardEst(st.cardId, e.code) ? '<span class="est-chip">推計</span>' : ""}</div>
+            <span class="nm">${nm}</span>${e.s >= CARDS_STRONG_TH ? '<span class="strong-badge">よく当てはまる</span>' : ""}
             ${reason ? `<div class="meta">根拠内訳: ${esc(reason)}</div>` : ""}
             ${st.cardId === "E" ? cardEEvidenceHtml(e.code) : ""}
           </div>
+          <div class="mid"><span class="mg-cap">深刻度 小</span><span class="mgauge" aria-hidden="true"><span class="mdot z-${zone}" style="left:${pos.toFixed(1)}%"></span></span><span class="mg-cap">深刻度 大</span></div>
+          <div class="side"><div class="meta"><span class="${cardEst(st.cardId, e.code) ? "est-val" : ""}">対象 約${fmtInt(e.n)}人</span>${cardEst(st.cardId, e.code) ? '<span class="est-chip">推計</span>' : ""}</div></div>
           <button type="button" class="btn" data-crdetail="${e.code}" aria-label="${nm}の詳細を開く">詳細</button>
         </div>`;
       }
@@ -9077,15 +9258,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           <div class="cr-ctrls">
             <div class="chips" role="group" aria-label="時点">${["now", "2035", "2050"].map((y) => `<button type="button" class="chip" data-cryear="${y}" aria-pressed="${st.year === y}">${YEAR_LABEL[y]}</button>`).join("")}</div>${infoBtn("cardYear", "時点の切替")}
             <div class="chips" role="group" aria-label="並び替え">
-              <button type="button" class="chip" data-crsort="strength" aria-pressed="${st.sort === "strength"}">当てはまりの強さ</button>
+              <button type="button" class="chip" data-crsort="strength" aria-pressed="${st.sort === "strength"}">当てはまり度</button>
               <button type="button" class="chip" data-crsort="num" aria-pressed="${st.sort === "num"}">対象人数</button>
             </div>
             <label>都道府県
               <select id="cr-pref" class="textin" aria-label="都道府県で絞り込む"><option value="">全国</option>${prefs.map((p) => `<option value="${esc(p)}" ${st.pref === p ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>
             </label>
-            <button type="button" class="chip toggle" data-crstrong="1" aria-pressed="${st.strongOnly}">強い自治体だけ</button>
+            <button type="button" class="chip toggle" data-crstrong="1" aria-pressed="${st.strongOnly}">よく当てはまる自治体だけ</button>
           </div>
-          <p class="note" style="font-size:0.875rem">${YEAR_LABEL[st.year]}の時点で、${st.sort === "strength" ? "当てはまりの強さ" : "対象人数"}の順に並べています。対象は${fmtInt(data.targets)}自治体${st.pref ? `（${esc(st.pref)}で絞り込み中）` : ""}で、${fmtInt(entries.length)}件が当てはまります。${infoTerm("cardStrength", "当てはまりの強さ")}は対象自治体の中での位置（%）で、75%以上を「強い」としています。${infoTerm("cardTargetNum", "対象人数")}は、その課題に当てはまる地域に住む対象の人数です。</p>
+          <p class="note" style="font-size:0.875rem">${YEAR_LABEL[st.year]}の時点で、${st.sort === "strength" ? "当てはまり度" : "対象人数"}の順に並べています。対象は${fmtInt(data.targets)}自治体${st.pref ? `（${esc(st.pref)}で絞り込み中）` : ""}で、${fmtInt(entries.length)}件が当てはまります。各行の物差しは${infoTerm("cardStrength", "当てはまり度")}（対象自治体の中での位置）を偏差値換算で示したもので、右へ行くほどよく当てはまります。対象自治体の上位4分の1に入る自治体には「よく当てはまる」と付けています。${infoTerm("cardTargetNum", "対象人数")}は、その課題に当てはまる地域に住む対象の人数です。</p>
           ${disp.length ? `<div class="listbox" style="margin-top:0.5rem">${disp.map((e, i) => crRowHtml(e, i, st)).join("")}</div>` : `<p class="note" style="font-size:0.875rem">条件に当てはまる自治体がありません。</p>`}
           ${entries.length > disp.length ? `<button type="button" class="btn" id="cr-more" style="margin-top: 0.5rem; width: 100%">さらに表示（残り${fmtInt(entries.length - disp.length)}件）</button>` : ""}`;
         for (const b of body.querySelectorAll("[data-cryear]")) b.addEventListener("click", () => { st.year = b.getAttribute("data-cryear"); st.shown = 100; renderCardRank(); });
@@ -9123,7 +9304,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             const strs = p.cards.map(([cid, yr]) => {
               const s = cardStrengthAt(cid, code, yr);
               if (s == null) return "";
-              return `${esc(CARD_BY_ID[cid].name)} <span class="sval${cardEst(cid, code) ? " est-val" : ""}">${Math.round(s * 100)}%</span>${s >= CARDS_STRONG_TH ? '<span class="strong-badge">強い</span>' : ""}${cardEst(cid, code) ? '<span class="est-chip">推計</span>' : ""}`;
+              return `${esc(CARD_BY_ID[cid].name)}${s >= CARDS_STRONG_TH ? '<span class="strong-badge">よく当てはまる</span>' : ""}${cardEst(cid, code) ? '<span class="est-chip">推計</span>' : ""}`;
             }).filter(Boolean).join(" ／ ");
             return `<div class="crow" data-crow="${code}"><span class="rank">${i + 1}</span><div class="main"><span class="nm">${row ? `${esc(row[2])} ${esc(row[1])}` : code}</span><div class="meta">${strs}</div><div class="meta">高齢者人口 約${fmtInt(eldPop(code))}人</div></div><button type="button" class="btn" data-crdetail="${code}" aria-label="${row ? `${esc(row[2])} ${esc(row[1])}` : code}の詳細を開く">詳細</button></div>`;
           }).join("")}</div>` : `<p class="note" style="font-size:0.875rem">条件に当てはまる自治体がありません。</p>`}
@@ -9164,7 +9345,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           const data = CARDS.cards[c.id];
           const r = data ? data.rows[code] : null;
           if (!r) return `<div class="dtcard-row" style="cursor:default"><span class="nm">${esc(c.name)}</span><span class="vl" style="white-space:normal; text-align:right">対象外（データなし）</span></div>`;
-          return `<button type="button" class="dtcard-row" data-dtcard="${c.id}"><span class="nm">${esc(c.name)}</span><span class="vl"><span class="${cardEst(c.id, code) ? "est-val" : ""}">強さ ${Math.round(r[0] * 100)}% ・ 対象内 ${fmtInt(cardRankNow(c.id, code))}位／${fmtInt(data.targets)}自治体 ・ 対象 約${fmtInt(r[1])}人</span>${cardEst(c.id, code) ? '<span class="est-chip">推計</span>' : ""}</span></button>`;
+          return `<button type="button" class="dtcard-row" data-dtcard="${c.id}"><span class="nm">${esc(c.name)}</span><span class="vl"><span class="${cardEst(c.id, code) ? "est-val" : ""}">${r[0] >= CARDS_STRONG_TH ? "よく当てはまる ・ " : ""}対象内 ${fmtInt(cardRankNow(c.id, code))}位／${fmtInt(data.targets)}自治体 ・ 対象 約${fmtInt(r[1])}人</span>${cardEst(c.id, code) ? '<span class="est-chip">推計</span>' : ""}</span></button>`;
         }).join("");
         for (const b of el.querySelectorAll("[data-dtcard]")) {
           b.addEventListener("click", () => openCardRank(b.getAttribute("data-dtcard"), { highlight: code, fromDetail: true }));
@@ -9185,8 +9366,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             const r = data ? data.rows[code] : null;
             if (r && r[0] >= CARDS_STRONG_TH) {
               el2.innerHTML = `<div class="diag-issue">
-                <p class="diag-head"><strong>課題カードでも強い地域です：${esc(c.name)}</strong></p>
-                <p class="diag-body">当てはまりの強さは${Math.round(r[0] * 100)}%で、対象自治体の上位25%に入ります。</p>
+                <p class="diag-head"><strong>課題カードでもよく当てはまる地域です：${esc(c.name)}</strong></p>
+                <p class="diag-body">当てはまり度は「よく当てはまる」水準で、対象自治体の上位4分の1に入ります。</p>
                 <p style="margin:0.5rem 0 0"><button type="button" class="btn" data-gocard="${c.id}">「${esc(c.name)}」のランキングを見る</button></p>
               </div>`;
               const b = el2.querySelector("[data-gocard]");
@@ -9451,7 +9632,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         }
         if (!list.length) return `<p class="note">対象の課題カードはありません（データのないカードでは対象外です）。</p>`;
         list.sort((a, b) => b.s - a.s);
-        return `<table class="rpt"><thead><tr><th>課題カード</th><th class="num">当てはまりの強さ</th><th class="num">対象人数</th><th>根拠内訳</th></tr></thead><tbody>${list.slice(0, 6).map((c) => `<tr><td>${esc(CARD_BY_ID[c.id] ? CARD_BY_ID[c.id].name : c.id)}（カード${esc(c.id)}）</td><td class="num">${Math.round(c.s * 100)}%${c.s >= CARDS_STRONG_TH ? "（強い）" : ""}</td><td class="num">約${fmtInt(c.n)}人</td><td>${esc(c.reason)}</td></tr>`).join("")}</tbody></table>`;
+        return `<table class="rpt"><thead><tr><th>課題カード</th><th class="num">当てはまり度</th><th class="num">対象人数</th><th>根拠内訳</th></tr></thead><tbody>${list.slice(0, 6).map((c) => `<tr><td>${esc(CARD_BY_ID[c.id] ? CARD_BY_ID[c.id].name : c.id)}（カード${esc(c.id)}）</td><td class="num">${Math.round(c.s * 100)}%${c.s >= CARDS_STRONG_TH ? "（よく当てはまる）" : ""}</td><td class="num">約${fmtInt(c.n)}人</td><td>${esc(c.reason)}</td></tr>`).join("")}</tbody></table>`;
       }
       function muniDiagHtml(code) {
         if (CALC && ISSUES) {
@@ -9527,10 +9708,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         if (st.strongOnly) entries = entries.filter((e) => e.s >= CARDS_STRONG_TH);
         entries.sort(st.sort === "num" ? (a, b) => b.n - a.n || b.s - a.s : (a, b) => b.s - a.s || b.n - a.n);
         let h = "";
-        if (def) h += kvTable([["課題カード", `${def.name}（カード${def.id}）`], ["内容", def.desc], ["対象の目安", def.target], ["時点", YEAR_LABEL[st.year] || st.year], ["並び", st.sort === "num" ? "対象人数順" : "当てはまりの強さ順"], ["都道府県の絞り込み", st.pref || "なし"], ["当てはまる自治体", `${fmtInt(entries.length)}件`]]);
+        if (def) h += kvTable([["課題カード", `${def.name}（カード${def.id}）`], ["内容", def.desc], ["対象の目安", def.target], ["時点", YEAR_LABEL[st.year] || st.year], ["並び", st.sort === "num" ? "対象人数順" : "当てはまり度順"], ["都道府県の絞り込み", st.pref || "なし"], ["当てはまる自治体", `${fmtInt(entries.length)}件`]]);
         if (CARD_NOTES[st.cardId]) h += `<p class="note">${esc(CARD_NOTES[st.cardId])}</p>`;
         h += `<p class="note">${esc(CARD_COMMON_NOTE)}</p>`;
-        h += `<h3>ランキング（上位50件）</h3><table class="rpt"><thead><tr><th class="num">順位</th><th>自治体</th><th class="num">強さ</th><th class="num">対象人数</th><th>根拠内訳</th></tr></thead><tbody>${entries.slice(0, 50).map((e, i) => { const r = ROW.get(e.code); const reason = (CARD_REASONS[st.cardId] || [])[e.reason] || ""; return `<tr><td class="num">${i + 1}</td><td>${r ? `${esc(r[2])} ${esc(r[1])}` : esc(e.code)}</td><td class="num">${Math.round(e.s * 100)}%${e.s >= CARDS_STRONG_TH ? "（強い）" : ""}</td><td class="num">約${fmtInt(e.n)}人</td><td>${esc(reason)}</td></tr>`; }).join("")}</tbody></table>`;
+        h += `<h3>ランキング（上位50件）</h3><table class="rpt"><thead><tr><th class="num">順位</th><th>自治体</th><th class="num">当てはまり度</th><th class="num">対象人数</th><th>根拠内訳</th></tr></thead><tbody>${entries.slice(0, 50).map((e, i) => { const r = ROW.get(e.code); const reason = (CARD_REASONS[st.cardId] || [])[e.reason] || ""; return `<tr><td class="num">${i + 1}</td><td>${r ? `${esc(r[2])} ${esc(r[1])}` : esc(e.code)}</td><td class="num">${Math.round(e.s * 100)}%${e.s >= CARDS_STRONG_TH ? "（よく当てはまる）" : ""}</td><td class="num">約${fmtInt(e.n)}人</td><td>${esc(reason)}</td></tr>`; }).join("")}</tbody></table>`;
         showReport(`課題カード「${def ? def.name : st.cardId}」レポート`, h, "cardrank");
       }
       function csvMuni(code) {
@@ -9586,7 +9767,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         if (st.pref) entries = entries.filter((e) => { const r = ROW.get(e.code); return r && r[2] === st.pref; });
         if (st.strongOnly) entries = entries.filter((e) => e.s >= CARDS_STRONG_TH);
         entries.sort(st.sort === "num" ? (a, b) => b.n - a.n || b.s - a.s : (a, b) => b.s - a.s || b.n - a.n);
-        const out = [csvMeta(`課題カード「${def ? def.name : st.cardId}」（カード${st.cardId}）のランキング`, [`# 時点: ${YEAR_LABEL[st.year] || st.year}／並び: ${st.sort === "num" ? "対象人数順" : "当てはまりの強さ順"}${st.pref ? `／都道府県: ${st.pref}` : ""}`, ...(CARD_NOTES[st.cardId] ? [`# ${CARD_NOTES[st.cardId]}`] : []), `# ${CARD_COMMON_NOTE}`]), "順位,自治体コード,都道府県,自治体名,当てはまりの強さ（%）,対象人数,根拠内訳"];
+        const out = [csvMeta(`課題カード「${def ? def.name : st.cardId}」（カード${st.cardId}）のランキング`, [`# 時点: ${YEAR_LABEL[st.year] || st.year}／並び: ${st.sort === "num" ? "対象人数順" : "当てはまり度順"}${st.pref ? `／都道府県: ${st.pref}` : ""}`, ...(CARD_NOTES[st.cardId] ? [`# ${CARD_NOTES[st.cardId]}`] : []), `# ${CARD_COMMON_NOTE}`]), "順位,自治体コード,都道府県,自治体名,当てはまり度（%）,対象人数,根拠内訳"];
         entries.forEach((e, i) => { const r = ROW.get(e.code); const reason = (CARD_REASONS[st.cardId] || [])[e.reason] || ""; out.push([i + 1, e.code, csvCell(r ? r[2] : ""), csvCell(r ? r[1] : ""), Math.round(e.s * 100), Math.round(e.n), csvCell(reason)].join(",")); });
         downloadTextFile(`統計地図化_カード${st.cardId}_${outFileDate()}.csv`, out.join("\r\n") + "\r\n");
       }
@@ -10030,11 +10211,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             '<span class="poyo-walk-layer" style="' + layer + '"></span></span>';
         }
 
-        var GUIDE = "・上のタイルで「全体／子どもの課題／高齢者の課題」を切り替える\n・検索で自治体名や郵便番号から探せる\n・「課題から探す」のカードを選ぶと、その課題が強い自治体のランキングが出る（逆引き）\n・ランキングの行や地図の自治体を押すと詳細へ行き来できる\n・点線の下線が引かれた言葉を押すと、用語の説明が出る";
+        var GUIDE = "・上のタイルで「全体／子どもの課題／高齢者の課題」を切り替える\n・検索で自治体名や郵便番号から探せる\n・「課題から探す」のカードを選ぶと、その課題によく当てはまる自治体のランキングが出る（逆引き）\n・ランキングの行や地図の自治体を押すと詳細へ行き来できる\n・点線の下線が引かれた言葉を押すと、用語の説明が出る";
         var CHIP_QS = ["使い方", "スコアって何？", "カードの見方", "データの出典", "将来の見込みって？"];
         var UNKNOWN = ["知らぬにゃ", "それは知らぬにゃ", "守備範囲の外だにゃ", "うーん、それは知らぬにゃ。ごめんにゃ", "その話は聞いたことがないにゃ", "にゃーん、それは分からぬにゃ"];
         var GREET = ["にゃ。ポヨだにゃ。使い方や用語、自治体の数字なら答えられるにゃ", "にゃん。こんにちはだにゃ。何か聞きたいことにゃ？", "にゃ。ありがとうにゃ"];
-        var ALIAS = { "スコア": "score", "高齢化率": "elderlyRate", "高齢化": "elderlyRate", "課題カード": "kadaiCard", "当てはまりの強さ": "cardStrength", "対象人数": "cardTargetNum", "レンズ": "lens", "充足度": "coverage", "待機児童": "waiting", "過疎": "kaso", "メッシュ": "mesh", "GTFS": "gtfs", "空白": "blank", "津波": "tsunami", "高潮": "stormSurge", "内水": "inlandFlood", "浸水深ランク": "floodRank", "要配慮者": "shelterCare", "ハザード": "hazard", "病院": "medicalFac", "診療所": "medicalFac", "クリニック": "medicalFac", "小児科": "peddist", "スーパー": "osmShop", "コンビニ": "osmShop", "薬局": "osmShop", "ガソリンスタンド": "fuelFac", "避難所": "shelterFac", "避難場所": "shelterFac", "電車": "railway", "鉄道": "railway", "バス路線": "busroute", "保育園": "nurseryDist", "坂道": "slope", "事故": "accyoung", "ひとり親": "spRate", "借家": "rentrate", "学習塾": "jukuOffices", "児童生徒": "studentsTrend", "将来推計": "ipssAge", "社人研": "ipssAge", "観光": "tourismPoi", "世帯": "hh", "土地利用": "landuse" };
+        var ALIAS = { "スコア": "score", "高齢化率": "elderlyRate", "高齢化": "elderlyRate", "課題カード": "kadaiCard", "当てはまり度": "cardStrength", "当てはまりの強さ": "cardStrength", "対象人数": "cardTargetNum", "レンズ": "lens", "充足度": "coverage", "待機児童": "waiting", "過疎": "kaso", "メッシュ": "mesh", "GTFS": "gtfs", "空白": "blank", "津波": "tsunami", "高潮": "stormSurge", "内水": "inlandFlood", "浸水深ランク": "floodRank", "要配慮者": "shelterCare", "ハザード": "hazard", "病院": "medicalFac", "診療所": "medicalFac", "クリニック": "medicalFac", "小児科": "peddist", "スーパー": "osmShop", "コンビニ": "osmShop", "薬局": "osmShop", "ガソリンスタンド": "fuelFac", "避難所": "shelterFac", "避難場所": "shelterFac", "電車": "railway", "鉄道": "railway", "バス路線": "busroute", "保育園": "nurseryDist", "坂道": "slope", "事故": "accyoung", "ひとり親": "spRate", "借家": "rentrate", "学習塾": "jukuOffices", "児童生徒": "studentsTrend", "将来推計": "ipssAge", "社人研": "ipssAge", "観光": "tourismPoi", "世帯": "hh", "土地利用": "landuse" };
 
         var root = null, stageEl = null, catBtn = null, flipEl = null, bobEl = null, panel = null, logEl = null, inputEl = null;
         var bubbleEl = null, trailEl = null, walkEl = null, walkLayers = null, depthEl = null, shadowEl = null, blinkEl = null;
@@ -10523,7 +10704,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (bestCode) META.rows.forEach(function (x) { if (x[0] === bestCode) r = x; });
           var follow = [{ label: "カード" + id + "「" + def.name + "」のランキングを見る", fn: function () { openCardSafe(id); } }];
           if (r) follow.push({ label: r[2] + " " + r[1] + "の数字", fn: function () { muniAnswer(r, null); } });
-          say("その課題は「" + def.name + "」（カード" + id + "）で見られるにゃ。" + (r ? "いま当てはまりがいちばん強いのは " + r[2] + " " + r[1] + "（強さ" + Math.round(bestRow[0] * 100) + "%、対象は約" + fmt(bestRow[1]) + "人）にゃ。" : ""), follow);
+          say("その課題は「" + def.name + "」（カード" + id + "）で見られるにゃ。" + (r ? "いま最もよく当てはまるのは " + r[2] + " " + r[1] + "（対象は約" + fmt(bestRow[1]) + "人）にゃ。" : ""), follow);
         }
         function blankGuide() {
           var best = null;
@@ -10581,14 +10762,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           }
           // botfix-patch: 買い物・医療だけの質問への案内
           if (theme === "shopping") {
-            say("買い物の課題は、店までの遠さで見ているにゃ。課題カード「買い物が遠い」で当てはまりの強い町が見られるにゃ。町名を入れて聞くと、その町の数字を出すにゃ。", [
+            say("買い物の課題は、店までの遠さで見ているにゃ。課題カード「買い物が遠い」でよく当てはまる町が見られるにゃ。町名を入れて聞くと、その町の数字を出すにゃ。", [
               { label: "カードK1「買い物が遠い」のランキングを見る", fn: function () { openCardSafe("K1"); } },
               { label: "店舗・買い物地点とは", fn: function () { glossAnswer("osmShop", []); } }
             ]);
             return;
           }
           if (theme === "medical") {
-            say("医療の課題は、医療機関までの遠さで見ているにゃ。課題カード「通院が遠い」で当てはまりの強い町が見られるにゃ。町名を入れて聞くと、その町の数字を出すにゃ。", [
+            say("医療の課題は、医療機関までの遠さで見ているにゃ。課題カード「通院が遠い」でよく当てはまる町が見られるにゃ。町名を入れて聞くと、その町の数字を出すにゃ。", [
               { label: "カードK2「通院が遠い」のランキングを見る", fn: function () { openCardSafe("K2"); } },
               { label: "医療機関とは", fn: function () { glossAnswer("medicalFac", []); } }
             ]);
@@ -10722,7 +10903,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           var def = CARD_BY_ID[bestId];
           var sPct = Math.round(bestRow[0] * 100), topPct = Math.max(1, Math.round((1 - bestRow[0]) * 100));
           var reason = typeof CARD_REASONS !== "undefined" && CARD_REASONS[bestId] ? CARD_REASONS[bestId][bestRow[2]] : null;
-          say(nm + "で今いちばん強い課題カードは「" + def.name + "」（カード" + bestId + "）にゃ。当てはまりの強さは" + sPct + "%（対象自治体の上位約" + topPct + "%）で、対象人数は約" + fmt(bestRow[1]) + "人だにゃ。" + (reason ? "効いている条件は「" + reason + "」にゃ。" : ""));
+          say(nm + "で今最もよく当てはまる課題カードは「" + def.name + "」（カード" + bestId + "）にゃ。当てはまり度は対象自治体の上位約" + topPct + "%の水準で、対象人数は約" + fmt(bestRow[1]) + "人だにゃ。" + (reason ? "効いている条件は「" + reason + "」にゃ。" : ""));
         }
         function unknownSay(glossHits) {
           var follow = [];
@@ -10931,7 +11112,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           for (var ci = 0; ci < s.length; ci++) { var cc = s.charCodeAt(ci); if ((cc >= 0x3040 && cc <= 0x30ff) || cc === 0x30fc) kana++; else if (!/\d/.test(s.charAt(ci)) && "？?。、".indexOf(s.charAt(ci)) === -1) rest += s.charAt(ci); }
           if (s.length >= 5 && kana / s.length >= 0.6 && !/[^人口高齢化割合数率何町市村区県自治体]/.test(rest)) { say("かなだけの名前だと、どの自治体か特定できないにゃ。漢字の自治体名で聞いてにゃ（例：白川町の人口は？）。", chipFollows().slice(0, 3)); return; }
           if (ind === "card") {
-            say("課題カードは自治体ごとに、いちばん強いものを答えられるにゃ。自治体名を入れて聞いてにゃ（例：白川町の課題カードは？）。全国で課題が強い町は、カードのランキングで見られるにゃ。", [
+            say("課題カードは自治体ごとに、いちばんよく当てはまるものを答えられるにゃ。自治体名を入れて聞いてにゃ（例：白川町の課題カードは？）。全国で課題によく当てはまる町は、カードのランキングで見られるにゃ。", [
               { label: "カードK1「買い物が遠い」のランキングを見る", fn: function () { openCardSafe("K1"); } },
               { label: "カードA「送迎が集中する」のランキングを見る", fn: function () { openCardSafe("A"); } }
             ]);
@@ -13903,12 +14084,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (!inner && p != null && isFinite(p)) inner = strip(p);
           return inner ? '<span class="tviz">' + inner + "</span>" : none;
         }
+        // 縦型の物差し（design2-patch）: 換算（偏差値換算）と向き（深刻度への
+        // 統一・反転）の規則は tileVizHtml の dev 分岐と同一。描画だけを縦型
+        // レールにし、全国マーカーの位置の帯でタイルの地色を決める。県内
+        // マーカーは自身の位置の帯色にする。中立指標（good="none"）は
+        // 地色なし・深刻度ラベルなし（DEF-07 の扱いを維持）。
+        function tileDevRail(val, p, pp, fid) {
+          var raw = val ? String(val).trim() : "";
+          var isStrong = /^強さ\s*/.test(raw);
+          var body = raw.replace(/^強さ\s*/, "");
+          var m = /^([+-]?[\d.]+)%$/.exec(body);
+          var v = m ? parseFloat(m[1]) : null;
+          var rp = p != null && isFinite(p) ? p : (isStrong ? v : null);
+          var sp = rp, spp = pp;
+          var ddir = fid && typeof NH_DIR !== "undefined" && NH_DIR[fid] ? NH_DIR[fid] : null;
+          if (p != null && isFinite(p) && ddir && ddir.good === "high") {
+            if (sp != null && isFinite(sp)) sp = 100 - sp;
+            if (spp != null && isFinite(spp)) spp = 100 - spp;
+          }
+          var neutral = !!(ddir && ddir.good === "none");
+          var directed = !!(ddir && (ddir.good === "high" || ddir.good === "low"));
+          var sev = !neutral && (directed || fid == null || isStrong || p == null);
+          var devPos = function (pc0) {
+            var pc = Math.max(1, Math.min(99, pc0));
+            var dev = 50 + 10 * normInv(pc / 100);
+            return Math.max(0, Math.min(100, ((dev - 25) / 50) * 100));
+          };
+          var zoneOf = function (pos) { return pos < 40 ? "good" : pos < 60 ? "mid" : "bad"; };
+          var posNat = sp != null && isFinite(sp) ? devPos(sp) : null;
+          var posPref = spp != null && isFinite(spp) ? devPos(spp) : null;
+          var zone = posNat != null && !neutral ? zoneOf(posNat) : null;
+          var ticks = '<span class="tviz-vtick" style="top:0%"></span><span class="tviz-vtick" style="top:20%"></span><span class="tviz-vtick" style="top:40%"></span><span class="tviz-vzero" style="top:50%"></span><span class="tviz-vtick" style="top:60%"></span><span class="tviz-vtick" style="top:80%"></span><span class="tviz-vtick" style="top:100%"></span>';
+          var marks = "";
+          if (posPref != null) marks += '<span class="tviz-vdot-pf z-' + zoneOf(posPref) + '" style="top:' + posPref.toFixed(1) + '%"></span>';
+          if (posNat != null) marks += '<span class="tviz-vdot z-' + zoneOf(posNat) + '" style="top:' + posNat.toFixed(1) + '%"></span>';
+          var rail = '<span class="tviz-devv">' + (sev ? '<span class="tviz-vlab">深刻度 小</span>' : "") +
+            '<span class="tviz-vtrack">' + ticks + marks + "</span>" + (sev ? '<span class="tviz-vlab">深刻度 大</span>' : "") + "</span>";
+          var cap = posNat == null && posPref == null ? "偏差値換算（位置の表示なし）" : (sev ? "偏差値換算（下ほど課題が深刻・真ん中が 50）" : "偏差値換算（真ん中が 50）");
+          return { rail: rail, cap: cap, zone: zone };
+        }
         function tileHtml(lab, val, line, gotoKey, opt) {
           opt = opt || {};
           var est = !!opt.est;
           var vtxt = val ? String(val) : "";
           if (est) vtxt = vtxt.replace(/（推計）$/, "");
-          var vhtml = vtxt ? '<span class="tv' + (opt.tcls ? " " + opt.tcls : "") + '"><span class="tv-num">' + esc(vtxt) + "</span>" + (opt.tcls === "good" ? '<span class="ttag ttag-good">▲ 良い傾向</span>' : opt.tcls === "bad" ? '<span class="ttag ttag-bad">▼ 注意傾向</span>' : "") + (est ? '<span class="estchip">推計</span>' : "") + "</span>" : "";
+          var vword = vtxt && !/\d/.test(vtxt) ? " vword" : "";
+          var vhtml = vtxt ? '<span class="tv' + (opt.tcls ? " " + opt.tcls : "") + vword + '"><span class="tv-num">' + esc(vtxt) + "</span>" + (opt.tcls === "good" ? '<span class="ttag ttag-good">▲ 良い傾向</span>' : opt.tcls === "bad" ? '<span class="ttag ttag-bad">▼ 注意傾向</span>' : "") + (est ? '<span class="estchip">推計</span>' : "") + "</span>" : "";
+          if (opt.viz === "dev") {
+            var dr = tileDevRail(vtxt, opt.p, opt.pp, opt.fid);
+            return '<button type="button" class="ux-tile vtile' + (dr.zone ? " bg-" + dr.zone : "") + (est ? " est" : "") + '" data-goto="' + esc(gotoKey) + '"><span class="vt-main"><span class="tl">' + esc(lab) + "</span>" +
+              vhtml + '<span class="tx">' + esc(line) + '</span><span class="tm">詳しく見る ›</span></span>' +
+              dr.rail + '<span class="tviz-capv">' + dr.cap + "</span></button>";
+          }
           return '<button type="button" class="ux-tile' + (est ? " est" : "") + '" data-goto="' + esc(gotoKey) + '"><span class="tl">' + esc(lab) + "</span>" +
             vhtml + tileVizHtml(vtxt, opt.p, opt.viz, opt.pp, opt.fid) +
             '<span class="tx">' + esc(line) + '</span><span class="tm">詳しく見る ›</span></button>';
@@ -13996,10 +14223,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               var th = typeof CARDS_STRONG_TH !== "undefined" ? CARDS_STRONG_TH : 0.75;
               dbox.innerHTML = dfs.map(function (d) {
                 var nm = typeof CARD_BY_ID !== "undefined" && CARD_BY_ID[d.best.id] ? CARD_BY_ID[d.best.id].name : d.best.id;
-                var line = "「" + nm + "」が最も強く当てはまります（対象 約" + fmtInt(d.best.n || 0) + "人）" + (d.best.s >= th ? "。当てはまりは「強い」水準です。" : "。");
+                var line = "「" + nm + "」が最も当てはまる課題カードです（対象 約" + fmtInt(d.best.n || 0) + "人）。";
                 var estD = typeof CARDS !== "undefined" && CARDS && CARDS.est && (CARDS.est[d.best.id] || []).indexOf(code) >= 0;
                 if (estD) line += "この町のカード値は推計です。";
-                return tileHtml(d.group.label, "強さ " + Math.round(d.best.s * 100) + "%" + (estD ? "（推計）" : ""), line, "domain", { est: estD, viz: "dev" });
+                return tileHtml(d.group.label, (d.best.s >= th ? "よく当てはまる" : "当てはまる") + (estD ? "（推計）" : ""), line, "domain", { est: estD, viz: "dev", p: d.best.s * 100 });
               }).join("");
             }
             el("ux-say-src").textContent = srcs.length ? "出典: " + srcs.join(" / ") : "";
@@ -14216,7 +14443,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           var pv = el("view-prefecture");
           if (kind === "pop") gotoTarget(findByHeading(pv, "県の基本データ"), false);
           else if (kind === "move" || kind === "safe" || kind === "shop") gotoTarget(findByHeading(pv, "県の見立て"), false);
-          else gotoTarget(findByHeading(pv, "県内で強い課題カード"), false);
+          else gotoTarget(findByHeading(pv, "県内でよく当てはまる課題カード"), false);
         }
         var pfRenderedKey = "", pfRendering = false, pfSrcArr = [];
         function renderPfSay() {
@@ -14264,12 +14491,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             if (dfs === null) {
               dbox.innerHTML = '<p class="note">課題カードのデータを読み込めませんでした。</p>';
             } else if (!dfs.length) {
-              dbox.innerHTML = '<p class="note">県内で強く当てはまる課題カードはありませんでした。</p>';
+              dbox.innerHTML = '<p class="note">県内でよく当てはまる課題カードはありませんでした。</p>';
             } else {
               dbox.innerHTML = dfs.map(function (d) {
                 var nm = typeof CARD_BY_ID !== "undefined" && CARD_BY_ID[d.best.id] ? CARD_BY_ID[d.best.id].name : d.best.id;
-                var line = "「" + nm + "」は県内 " + fmtInt(d.best.strong) + " 自治体で強く当てはまります（対象 " + fmtInt(d.best.applied) + " 自治体）。";
-                return tileHtml(d.group.label, "強い " + fmtInt(d.best.strong) + "自治体", line, "domain");
+                var line = "「" + nm + "」は県内 " + fmtInt(d.best.strong) + " 自治体でよく当てはまります（対象 " + fmtInt(d.best.applied) + " 自治体）。";
+                return tileHtml(d.group.label, fmtInt(d.best.strong) + "自治体", line, "domain");
               }).join("");
               dbox.querySelectorAll("[data-goto]").forEach(function (t) {
                 t.addEventListener("click", function () { gotoInPref("domain"); });
