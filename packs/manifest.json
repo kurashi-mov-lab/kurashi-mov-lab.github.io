@@ -2,10 +2,10 @@
  "app": "くらしにゃっぷ PRO",
  "version": 1,
  "generated": "2026-12-03",
- "packCount": 550,
- "packBytes": 43351475,
+ "packCount": 551,
+ "packBytes": 43351471,
  "files": {
-  "chunk-meta": "chunk-meta.93d93412.gz",
+  "chunk-meta": "chunk-meta.7b85d267.gz",
   "chunk-bounds": "chunk-bounds.62a57494.gz",
   "chunk-gtfs": "chunk-gtfs.eade7c79.gz",
   "chunk-gtfsrt": "chunk-gtfsrt.3f9dcd10.gz",
