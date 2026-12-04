@@ -2,7 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eTAQgCpTUmtT4WZj0WtG24RK4XscIpmWEfCMexoEaJs=' 'sha256-jWy2Ykq9dAcWu0h7Hzw46PQ/v/oGnDNyn+56LjWNbdQ=' 'sha256-vgkfmOtTo2iYe02bGEtnR/x6O7Jr9trXg5IKSeEcRP0=' 'sha256-wBDmm3Hz7W8h79XdxDuFDK34QyxPcKkPRrydP4GLSMA=' 'sha256-nSwp2Ji+2Qu58xgA1opzF5NekQrdMumc9w1QFAYkK74=' 'sha256-sNcBtqnadPv5HE9BaYZAzdm2VxT6l8HxrhtE0dXszNY=' 'sha256-sbD/ci+V8nW2jZWtY/5HhHSj7S5Z//cXrv63ZpRp4NQ=' 'sha256-WvEvxb9+/kvYiX0JHKq1QhRvu04jvu+lZOcJHxZ+ofI=' 'sha256-xTDDDmgB0tp2tcJYDDdkKFjrOyKuwcqyEvN0YHqaus4=' 'sha256-ANvpiOWGDtZww/kGSyMU+f/TfIFVAYCw4FYWvy9wazE=' 'sha256-8BaTpGV45rxxFZqu0bbl++yO8uA5YTxGF8uoXLCShuM=' 'sha256-aZOEufNCgi9wt/dSvE6nHtws1zwsjcBLlccM0dTtZKQ=' 'sha256-+ZD68+PI0yOPXkXMfuzeq6VZmki0mjj8qESwgQc6W6I=' 'sha256-temPgi8uJ3/IESA4MvI8d0gkoY8Mig/nxRc81J6UIHY=' 'sha256-dlOR8DkxOKqOlxjMybzDLqhQ96xIb6gltcZiGR4Snws='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://disaportaldata.gsi.go.jp; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eTAQgCpTUmtT4WZj0WtG24RK4XscIpmWEfCMexoEaJs=' 'sha256-jWy2Ykq9dAcWu0h7Hzw46PQ/v/oGnDNyn+56LjWNbdQ=' 'sha256-vgkfmOtTo2iYe02bGEtnR/x6O7Jr9trXg5IKSeEcRP0=' 'sha256-vlpU79Cd2ovwYziA87Cw61M45j+gyvA/j34GuOa8Xtw=' 'sha256-nSwp2Ji+2Qu58xgA1opzF5NekQrdMumc9w1QFAYkK74=' 'sha256-8UOKlGBDy7m3CIehtGIQRv+SMkFGTo6ZQr3aJRRaSPk=' 'sha256-sbD/ci+V8nW2jZWtY/5HhHSj7S5Z//cXrv63ZpRp4NQ=' 'sha256-WvEvxb9+/kvYiX0JHKq1QhRvu04jvu+lZOcJHxZ+ofI=' 'sha256-xTDDDmgB0tp2tcJYDDdkKFjrOyKuwcqyEvN0YHqaus4=' 'sha256-ehwQPd6ZwrBk08EaiXc+zvTyqykX2c+NBiEM7KbFPWI=' 'sha256-8BaTpGV45rxxFZqu0bbl++yO8uA5YTxGF8uoXLCShuM=' 'sha256-aZOEufNCgi9wt/dSvE6nHtws1zwsjcBLlccM0dTtZKQ=' 'sha256-+ZD68+PI0yOPXkXMfuzeq6VZmki0mjj8qESwgQc6W6I=' 'sha256-temPgi8uJ3/IESA4MvI8d0gkoY8Mig/nxRc81J6UIHY=' 'sha256-dlOR8DkxOKqOlxjMybzDLqhQ96xIb6gltcZiGR4Snws='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://disaportaldata.gsi.go.jp; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, nofollow" />
@@ -752,11 +752,12 @@
     <style id="design2-style">
       /* ===== design2-patch (2026-12-04): 確定デザイン＋見せ方改善 ===== */
       :root {
-        --zone-good: #1E7D32; --zone-mid: #E8A100; --zone-mid-ink: #8A6100; --zone-bad: #C62828;
-        --zone-good-bg: #F1F8F1; --zone-mid-bg: #FDF9E8; --zone-bad-bg: #FEF5ED;
+        /* designbatch2-patch: 深刻さ3色は C の低彩度版。地色はほぼ消す */
+        --zone-good: #386c43; --zone-mid: #c9a24a; --zone-mid-ink: #6f5929; --zone-bad: #AD3232;
+        --zone-good-bg: #f7f9f7; --zone-mid-bg: #fdfbf8; --zone-bad-bg: #fcf7f7;
       }
       @media (prefers-color-scheme: dark) {
-        :root { --zone-good-bg: #1C2A1C; --zone-mid-bg: #2A2410; --zone-bad-bg: #2C1E14; }
+        :root { --zone-good-bg: #1a2822; --zone-mid-bg: #3a3424; --zone-bad-bg: #341b1e; }
       }
       /* A2: 操作ボタンは角丸8px（チップはピル型のまま） */
       .btn { border-radius: 8px; }
@@ -815,7 +816,7 @@
       .strong-badge { white-space: nowrap; }
       .crow .mid { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 0.4rem; }
       .crow .side { flex: 0 0 auto; text-align: right; }
-      .mgauge { position: relative; display: inline-block; flex: 1 1 auto; min-width: 7rem; height: 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(90deg, var(--zone-good-bg) 0%, var(--zone-good-bg) 40%, var(--zone-mid-bg) 40%, var(--zone-mid-bg) 60%, var(--zone-bad-bg) 60%, var(--zone-bad-bg) 100%); }
+      .mgauge { position: relative; display: inline-block; flex: 1 1 auto; min-width: 7rem; height: 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(90deg, var(--zone-bad-bg) 0%, var(--zone-bad-bg) 40%, var(--zone-mid-bg) 40%, var(--zone-mid-bg) 60%, var(--zone-good-bg) 60%, var(--zone-good-bg) 100%); }
       .mgauge::before, .mgauge::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--frame); opacity: 0.5; }
       .mgauge::before { left: 40%; }
       .mgauge::after { left: 60%; }
@@ -869,6 +870,38 @@
       /* B13: スコア内訳のバー */
       .sb-bar { display: block; width: 6.5rem; height: 0.35rem; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 0.2rem; margin-left: auto; }
       .sb-bar > span { display: block; height: 100%; background: var(--accent); }
+    <style id="designbatch2-style">
+      /* ===== designbatch2-patch (2026-12-05): 統一スケール（偏差値換算） ===== */
+      .uscale { display: block; margin: 1.5rem 0.25rem 0; }
+      dl.kv .uscale { width: 15rem; max-width: 62vw; margin: 0.35rem 0 0 auto; }
+      .ch-wb-row .uscale { margin-top: 1.4rem; }
+      .uscale .labrow { position: relative; display: block; height: 1.15rem; font-size: 0.8rem; }
+      .uscale .lab { position: absolute; transform: translateX(-50%); white-space: nowrap; font-weight: 700; }
+      .uscale .lab.med { font-weight: 400; color: var(--dim); font-size: 0.78rem; }
+      .uscale .bar { position: relative; display: block; height: 1.4rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(90deg, var(--zone-bad-bg) 0%, var(--zone-bad-bg) 40%, var(--zone-mid-bg) 40%, var(--zone-mid-bg) 60%, var(--zone-good-bg) 60%, var(--zone-good-bg) 100%); }
+      .uscale .dens { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: 999px; overflow: hidden; }
+      .uscale .dens svg { display: block; }
+      .uscale .bnd { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--frame); opacity: 0.45; }
+      .uscale .ctr { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--frame); opacity: 0.85; }
+      .uscale .dot { position: absolute; top: 50%; width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--surface); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,0.25); z-index: 3; }
+      .uscale .dot.z-good { background: var(--zone-good); }
+      .uscale .dot.z-mid { background: var(--zone-mid); }
+      .uscale .dot.z-bad { background: var(--zone-bad); }
+      .uscale .dot.z-neut { background: var(--accent); }
+      .uscale .under { position: relative; display: block; height: 1.2rem; font-size: 0.78rem; margin-top: 5px; }
+      .uscale .dev { position: absolute; transform: translateX(-50%); white-space: nowrap; font-weight: 700; }
+      .uscale .end-l { position: absolute; left: 0; color: var(--dim); }
+      .uscale .end-r { position: absolute; right: 0; color: var(--dim); }
+      .ux-tile .tmed { font-size: 0.8rem; color: var(--dim); }
+      .mgauge .mctr { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: var(--frame); opacity: 0.7; transform: translateX(-50%); }
+      @media (max-width: 640px) {
+        .uscale .labrow { height: 2.25rem; }
+        .uscale .lab.own { top: 0; }
+        .uscale .lab.med { top: 1.12rem; }
+        .uscale .under { height: 2.3rem; }
+        .uscale .dev { top: 0; }
+        .uscale .end-l, .uscale .end-r { top: 1.18rem; }
+      }
     </style>
 </head>
   <body>
@@ -1016,7 +1049,7 @@
           <details class="fold">
             <summary>「空白」の定義</summary>
             <p class="note">地図上の線は主要道路（高速・国道）と鉄道です。市区町村道などの生活道路は含みません。拡大すると自治体名も表示されます（出典: 国土数値情報 道路データ・鉄道データN02（国土交通省、2024年度版）を加工して作成）。</p>
-            <p class="note"><button type="button" class="term-def" data-info="blank" aria-expanded="false" aria-label="空白の説明">空白</button>の定義（俯瞰）: 人口のある500m<button type="button" class="term-def" data-info="mesh" aria-expanded="false" aria-label="メッシュの説明">メッシュ</button>（約500m四方の区画）の中心から、最寄りのバス停（国土数値情報P11）・最寄りの駅の両方まで直線距離1,000m以上。色のない自治体はデータなし（タップで詳細は開けます）。境界は国土数値情報N03（2024年版）を表示用に簡略化したものです。</p>
+            <p class="note"><button type="button" class="term-def" data-info="blank" aria-expanded="false" aria-label="空白の説明">空白</button>の定義（俯瞰）: 人口のある500m<button type="button" class="term-def" data-info="mesh" aria-expanded="false" aria-label="メッシュの説明">メッシュ</button>（約500m四方の区画）の中心から、最寄りのバス停（国土数値情報P11）・最寄りの駅の両方まで直線距離1,000m以上。灰色の自治体はデータなし（タップで詳細は開けます）。境界は国土数値情報N03（2024年版）を表示用に簡略化したものです。</p>
           </details>
           </div>
         </div>
@@ -1904,9 +1937,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         if (m >= 1000) return (m / 1000).toFixed(1) + "km";
         return Math.round(m) + "m";
       }
-      const VERMILLION = ["#fbe9df", "#f6c39d", "#ee9260", "#dd5f31", "#b53418", "#7e2110"];
+      const MAP_BLUE = ["#e8f1fe", "#c5d7fb", "#7096f8", "#3460fb", "#2456e6", "#0017c1"]; // designbatch2-patch: 量の塗り分けは青ランプ B で統一
       // 候補スコア専用: キーカラー #0017c1 系の単一色相グラデーション（薄い青→濃い青、5段階）
-      const SCORE_BLUE = ["#e8f1fe", "#b9cdf5", "#4a73e0", "#2456e6", "#0017c1"];
+      const SCORE_BLUE = ["#e8f1fe", "#c5d7fb", "#7096f8", "#2456e6", "#0017c1"]; // designbatch2-patch: B 由来の5段
       const SNOW_BLUE = ["#eef3f6", "#cfdde6", "#9fbccd", "#6f96b3", "#476f8c", "#2e4f68"];
       // 全国平均（表示専用の併記値）: 同梱データから算出した、自治体単位の単純平均。
       // 公開用スコア・診断・カードの計算と同梱データそのものには使わない。
@@ -4770,28 +4803,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         return `<div style="margin-top:0.5rem">${chip("人口・年齢", true, "")}${chip("距離による空白", true, "")}${chip("家庭環境（世帯・就業・住宅）", r[18] != null, "なし")}${chip("若年層の事故（24歳以下）", r[25] != null, "なし", "accyoung")}${chip("時刻表（GTFS：バス時刻表データ）", gtfs, "なし", "gtfs")}</div>`;
       }
       const OVERVIEW_METRICS = [
-        { key: "kids014", label: "子どもの人口（0〜14歳）", value: (r) => r[7], format: (v) => `${fmtInt(v)}人`, stops: "quantile", colors: VERMILLION },
-        { key: "blankShare", label: "空白メッシュの割合", value: (r) => (r[4] > 0 ? (r[10] / r[4]) * 100 : null), format: (v) => `${v.toFixed(1)}%`, stops: [10, 25, 45, 65], colors: VERMILLION },
-        { key: "blankKids", label: "空白に住む子ども（5〜14歳）", value: (r) => r[11], format: (v) => `約${fmtInt(v)}人`, stops: "quantile", colors: VERMILLION },
-        { key: "elderlyRate", label: "高齢化率", value: (r) => (r[9] == null ? null : r[9] / 10), format: (v) => `${v.toFixed(1)}%`, stops: [28, 35, 42, 48], colors: VERMILLION },
+        { key: "kids014", label: "子どもの人口（0〜14歳）", value: (r) => r[7], format: (v) => `${fmtInt(v)}人`, stops: "quantile", colors: MAP_BLUE },
+        { key: "blankShare", label: "空白メッシュの割合", value: (r) => (r[4] > 0 ? (r[10] / r[4]) * 100 : null), format: (v) => `${v.toFixed(1)}%`, stops: [10, 25, 45, 65], colors: MAP_BLUE },
+        { key: "blankKids", label: "空白に住む子ども（5〜14歳）", value: (r) => r[11], format: (v) => `約${fmtInt(v)}人`, stops: "quantile", colors: MAP_BLUE },
+        { key: "elderlyRate", label: "高齢化率", value: (r) => (r[9] == null ? null : r[9] / 10), format: (v) => `${v.toFixed(1)}%`, stops: [28, 35, 42, 48], colors: MAP_BLUE },
         { key: "score", label: "子どもの移動課題 公開用スコア", value: (r) => (r[4] > 0 ? scoreParts(r).total : null), format: (v) => `${Math.round(v)}点`, stops: [18, 32, 45, 59], colors: SCORE_BLUE },
-        { key: "hh6rate", label: "6歳未満の子がいる世帯の割合", value: (r) => (r[18] == null ? null : r[18] * 100), format: (v) => `${v.toFixed(1)}%`, stops: [3, 5, 7, 9], colors: VERMILLION },
-        { key: "nursMuni", label: "通園している未就学児数", value: (r) => r[19], format: (v) => `${fmtInt(v)}人`, stops: "quantile", colors: VERMILLION },
-        { key: "nonemprate", label: "非就業者世帯の割合", value: (r) => (r[20] == null ? null : r[20] * 100), format: (v) => `${v.toFixed(1)}%`, stops: [28, 35, 42, 48], colors: VERMILLION },
-        { key: "femrate", label: "女性就業率", value: (r) => (r[21] == null ? null : r[21] * 100), format: (v) => `${v.toFixed(1)}%`, stops: [38, 45, 52, 58], colors: VERMILLION },
-        { key: "rentrate", label: "借家世帯の割合", value: (r) => (r[22] == null ? null : r[22] * 100), format: (v) => `${v.toFixed(1)}%`, stops: [15, 25, 38, 50], colors: VERMILLION },
-        { key: "farnur", label: "保育所等が遠い未就学児（1km以上）", value: (r) => r[23], format: (v) => `${fmtInt(v)}人`, stops: "quantile", colors: VERMILLION },
-        { key: "peddist", label: "小児科までの平均距離", value: (r) => r[24], format: (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}km` : `${Math.round(v)}m`), stops: [1500, 3000, 5000, 9000], colors: VERMILLION },
-        { key: "accyoung", label: "若年層（24歳以下）の歩行・自転車事故（3年合計）", value: (r) => r[25], format: (v) => `${fmtInt(v)}件`, stops: "quantile", colors: VERMILLION },
-        { key: "spRate", label: "ひとり親世帯の割合", value: (r) => { const x = ISSUES ? ISSUES.muni[rowIdx.get(r[0])] : null; return x && x.spRate != null ? x.spRate * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: VERMILLION },
-        { key: "enrollRate", label: "通園率（未就学児）", value: (r) => { const x = ISSUES ? ISSUES.muni[rowIdx.get(r[0])] : null; return x && x.enroll != null ? x.enroll * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: VERMILLION },
+        { key: "hh6rate", label: "6歳未満の子がいる世帯の割合", value: (r) => (r[18] == null ? null : r[18] * 100), format: (v) => `${v.toFixed(1)}%`, stops: [3, 5, 7, 9], colors: MAP_BLUE },
+        { key: "nursMuni", label: "通園している未就学児数", value: (r) => r[19], format: (v) => `${fmtInt(v)}人`, stops: "quantile", colors: MAP_BLUE },
+        { key: "nonemprate", label: "非就業者世帯の割合", value: (r) => (r[20] == null ? null : r[20] * 100), format: (v) => `${v.toFixed(1)}%`, stops: [28, 35, 42, 48], colors: MAP_BLUE },
+        { key: "femrate", label: "女性就業率", value: (r) => (r[21] == null ? null : r[21] * 100), format: (v) => `${v.toFixed(1)}%`, stops: [38, 45, 52, 58], colors: MAP_BLUE },
+        { key: "rentrate", label: "借家世帯の割合", value: (r) => (r[22] == null ? null : r[22] * 100), format: (v) => `${v.toFixed(1)}%`, stops: [15, 25, 38, 50], colors: MAP_BLUE },
+        { key: "farnur", label: "保育所等が遠い未就学児（1km以上）", value: (r) => r[23], format: (v) => `${fmtInt(v)}人`, stops: "quantile", colors: MAP_BLUE },
+        { key: "peddist", label: "小児科までの平均距離", value: (r) => r[24], format: (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}km` : `${Math.round(v)}m`), stops: [1500, 3000, 5000, 9000], colors: MAP_BLUE },
+        { key: "accyoung", label: "若年層（24歳以下）の歩行・自転車事故（3年合計）", value: (r) => r[25], format: (v) => `${fmtInt(v)}件`, stops: "quantile", colors: MAP_BLUE },
+        { key: "spRate", label: "ひとり親世帯の割合", value: (r) => { const x = ISSUES ? ISSUES.muni[rowIdx.get(r[0])] : null; return x && x.spRate != null ? x.spRate * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: MAP_BLUE },
+        { key: "enrollRate", label: "通園率（未就学児）", value: (r) => { const x = ISSUES ? ISSUES.muni[rowIdx.get(r[0])] : null; return x && x.enroll != null ? x.enroll * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: MAP_BLUE },
         // kidsChange は減少側が課題のため、使用色を反転して「減少が大きいほど濃赤」に統一（vizfix-patch）
-        { key: "kidsChange", label: "子ども人口の変化率（2025→2050年）", value: (r) => { const x = ISSUES ? ISSUES.muni[rowIdx.get(r[0])] : null; return x && x.kidsChange != null ? x.kidsChange : null; }, format: (v) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`, stops: "quantile", colors: VERMILLION.slice(0, 5).reverse() },
-        { key: "fillRate", label: "保育所等の定員充足率", value: (r) => { const x = ISSUES && ISSUES.quality ? ISSUES.quality[rowIdx.get(r[0])] : null; return x && x.fill != null ? x.fill * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: VERMILLION },
-        { key: "waiting", label: "待機児童数", value: (r) => { const x = ISSUES && ISSUES.quality ? ISSUES.quality[rowIdx.get(r[0])] : null; return x && x.waiting != null ? x.waiting : null; }, format: (v) => `${fmtInt(v)}人`, stops: "quantile", colors: VERMILLION },
-        { key: "carShare", label: "自家用車の分担率（通勤・通学）", value: (r) => { const x = ADD_CITY ? modalCityRec(r[0]) : null; return x ? x.v[5] * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: VERMILLION },
-        { key: "kaigoRate", label: "要介護・要支援認定率", value: (r) => { const x = ADD_CITY ? addCityRec("kaigo", r[0]) : null; return x ? x.v[2] * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: VERMILLION },
-        { key: "didShare", label: "DID人口割合（人口集中地区）", value: (r) => { const x = ADD_CITY ? addCityRec("did", r[0]) : null; return x && r[5] > 0 ? (x.v[0] / r[5]) * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: VERMILLION },
+        { key: "kidsChange", label: "子ども人口の変化率（2025→2050年）", value: (r) => { const x = ISSUES ? ISSUES.muni[rowIdx.get(r[0])] : null; return x && x.kidsChange != null ? x.kidsChange : null; }, format: (v) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`, stops: "quantile", colors: MAP_BLUE.slice(0, 5).reverse() },
+        { key: "fillRate", label: "保育所等の定員充足率", value: (r) => { const x = ISSUES && ISSUES.quality ? ISSUES.quality[rowIdx.get(r[0])] : null; return x && x.fill != null ? x.fill * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: MAP_BLUE },
+        { key: "waiting", label: "待機児童数", value: (r) => { const x = ISSUES && ISSUES.quality ? ISSUES.quality[rowIdx.get(r[0])] : null; return x && x.waiting != null ? x.waiting : null; }, format: (v) => `${fmtInt(v)}人`, stops: "quantile", colors: MAP_BLUE },
+        { key: "carShare", label: "自家用車の分担率（通勤・通学）", value: (r) => { const x = ADD_CITY ? modalCityRec(r[0]) : null; return x ? x.v[5] * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: MAP_BLUE },
+        { key: "kaigoRate", label: "要介護・要支援認定率", value: (r) => { const x = ADD_CITY ? addCityRec("kaigo", r[0]) : null; return x ? x.v[2] * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: MAP_BLUE },
+        { key: "didShare", label: "DID人口割合（人口集中地区）", value: (r) => { const x = ADD_CITY ? addCityRec("did", r[0]) : null; return x && r[5] > 0 ? (x.v[0] / r[5]) * 100 : null; }, format: (v) => `${v.toFixed(1)}%`, stops: "quantile", colors: MAP_BLUE },
       ];
       const ISSUES_METRIC_KEYS = ["spRate", "enrollRate", "kidsChange", "fillRate", "waiting"];
       const ADD_METRIC_KEYS = ["carShare", "kaigoRate", "didShare"];
@@ -4855,7 +4888,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           const row = ROW.get(f.code);
           if (!row) continue;
           if (condSet && !condSet.has(f.code)) {
-            ctx.fillStyle = "#d9d6cd";
+            ctx.fillStyle = "#dcdcdc";
             ctx.fill(boundPath2D(f.code));
             continue;
           }
@@ -4867,8 +4900,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             continue;
           }
           const v = m.value(row);
-          if (v == null) continue;
-          ctx.fillStyle = evalPaint(pairs, v);
+          // designbatch2-patch: データなしは灰色 #dcdcdc で塗る（配色B）
+          ctx.fillStyle = v == null ? "#dcdcdc" : evalPaint(pairs, v);
           ctx.fill(boundPath2D(f.code));
         }
         ctx.globalAlpha = 1;
@@ -4943,7 +4976,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           `<span class="dt-fillscale"><span class="bar" style="background:linear-gradient(90deg,${cols.join(",")})"></span></span>` +
           `<span class="item">目盛り: ${esc(anchors)}（色は目盛りの間でなめらかに変わります）</span>`;
         if (dtMetric === "blank") h += `<span class="item"><span class="sw" style="background:transparent; border:2px solid #7e2110"></span>空白（しきい値以上）のメッシュは濃い赤の枠で囲まれます</span>`;
-        h += `<span class="item">色なし = データなし</span>`;
+        h += `<span class="item"><span class="sw" style="background:#dcdcdc"></span>データなし</span>`;
         return h;
       }
       function renderLegend() {
@@ -4985,7 +5018,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           else label = `${m.format(stops[i - 1] ?? 0)}〜${m.format(stops[i] ?? 0)}`;
           html += `<span class="item"><span class="sw" style="background:${m.colors[i]}"></span>${esc(label)}</span>`;
         }
-        html += `<span class="item">色なし = データなし</span>`;
+        html += `<span class="item"><span class="sw" style="background:#dcdcdc"></span>データなし</span>`;
         html += ovOverlayItems();
         // 全国平均の位置を5階級のスケール上にマーカーで示す
         let sum = 0, cnt = 0;
@@ -5680,8 +5713,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           const row = ROW.get(f.code);
           if (!row || row[2] !== pfCurrent) continue;
           const v = m.value(row);
-          if (v == null) continue;
-          ctx.fillStyle = evalPaint(pairs, v);
+          // designbatch2-patch: データなしは灰色 #dcdcdc で塗る（配色B）
+          ctx.fillStyle = v == null ? "#dcdcdc" : evalPaint(pairs, v);
           ctx.fill(boundPath2D(f.code));
         }
         ctx.globalAlpha = 1;
@@ -5731,7 +5764,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           else label = `${m.format(stops[i - 1] ?? 0)}〜${m.format(stops[i] ?? 0)}`;
           html += `<span class="item"><span class="sw" style="background:${m.colors[i]}"></span>${esc(label)}</span>`;
         }
-        html += `<span class="item">色なし = データなし</span>`;
+        html += `<span class="item"><span class="sw" style="background:#dcdcdc"></span>データなし</span>`;
         if (METRIC_NOTES[ovMetricKey]) html += `<span class="item">${esc(METRIC_NOTES[ovMetricKey])}</span>`;
         el.innerHTML = html;
       }
@@ -6071,7 +6104,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const dy = CMP_DEFS.find((d) => d.key === pfCmpBubble.y) || CMP_DEFS[4];
         const items = pfCmpSelItems(pref);
         const selSet = new Set(items.map((i) => i.pref));
-        const blankPairs = legendPairs([10, 25, 45, 65], VERMILLION);
+        const blankPairs = legendPairs([10, 25, 45, 65], MAP_BLUE);
         const pts = [];
         for (const p of prefList()) {
           const vx = pfCmpVal(p, dx.key), vy = pfCmpVal(p, dy.key);
@@ -6104,7 +6137,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const draw = (p, mode) => {
           const cxp = X(p.vx), cyp = Y(p.vy), r = rad(p);
           ctx.beginPath(); ctx.arc(cxp, cyp, r, 0, Math.PI * 2);
-          ctx.fillStyle = p.blank != null ? evalPaint(blankPairs, p.blank) : "#cccccc";
+          ctx.fillStyle = p.blank != null ? evalPaint(blankPairs, p.blank) : "#dcdcdc";
           ctx.globalAlpha = mode === "base" ? 0.8 : 0.95;
           ctx.fill(); ctx.globalAlpha = 1;
           if (mode !== "base") {
@@ -6247,23 +6280,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         shopMesh: "店舗数は、OpenStreetMapに登録された店舗（スーパー系・コンビニ・薬局系・食料品小売等）を500mメッシュに集計した数です。OSMの登録には地域差があり、「0」はOSMに登録がないことを示します。",
       };
       const DETAIL_METRICS = [
-        { key: "pop2020", label: "人口（2020年）", pairs: [[0, VERMILLION[0]], [5, VERMILLION[1]], [25, VERMILLION[2]], [80, VERMILLION[3]], [200, VERMILLION[4]], [500, VERMILLION[5]]] },
-        { key: "kids", label: "子ども 0〜14歳", pairs: [[0, VERMILLION[0]], [2, VERMILLION[1]], [6, VERMILLION[2]], [15, VERMILLION[3]], [35, VERMILLION[4]], [80, VERMILLION[5]]] },
+        { key: "pop2020", label: "人口（2020年）", pairs: [[0, MAP_BLUE[0]], [5, MAP_BLUE[1]], [25, MAP_BLUE[2]], [80, MAP_BLUE[3]], [200, MAP_BLUE[4]], [500, MAP_BLUE[5]]] },
+        { key: "kids", label: "子ども 0〜14歳", pairs: [[0, MAP_BLUE[0]], [2, MAP_BLUE[1]], [6, MAP_BLUE[2]], [15, MAP_BLUE[3]], [35, MAP_BLUE[4]], [80, MAP_BLUE[5]]] },
         { key: "blank", label: "交通空白", pairs: [[0, "#cfe0d2"], [300, "#e8e3cd"], [600, "#f3cf9e"], [1000, "#ee9260"], [1500, "#dd5f31"], [2200, "#b53418"], [3000, "#7e2110"]] },
         { key: "after17", label: "17時以降の便", pairs: [[0, "#8f2410"], [1, "#c8401f"], [2, "#e06a3b"], [4, "#f3b08c"], [7, "#fbe9df"]] },
-        { key: "hh6rate", label: "6歳未満世帯の割合", pairs: [[0, VERMILLION[0]], [2, VERMILLION[1]], [4, VERMILLION[2]], [6, VERMILLION[3]], [9, VERMILLION[4]], [13, VERMILLION[5]]] },
-        { key: "nursMesh", label: "通園している未就学児", pairs: [[0, VERMILLION[0]], [1, VERMILLION[1]], [3, VERMILLION[2]], [6, VERMILLION[3]], [12, VERMILLION[4]], [25, VERMILLION[5]]] },
-        { key: "nonemprate", label: "非就業者世帯の割合", pairs: [[0, VERMILLION[0]], [10, VERMILLION[1]], [20, VERMILLION[2]], [30, VERMILLION[3]], [40, VERMILLION[4]], [50, VERMILLION[5]]] },
-        { key: "femrate", label: "女性就業率", pairs: [[0, VERMILLION[0]], [30, VERMILLION[1]], [40, VERMILLION[2]], [48, VERMILLION[3]], [55, VERMILLION[4]], [65, VERMILLION[5]]] },
+        { key: "hh6rate", label: "6歳未満世帯の割合", pairs: [[0, MAP_BLUE[0]], [2, MAP_BLUE[1]], [4, MAP_BLUE[2]], [6, MAP_BLUE[3]], [9, MAP_BLUE[4]], [13, MAP_BLUE[5]]] },
+        { key: "nursMesh", label: "通園している未就学児", pairs: [[0, MAP_BLUE[0]], [1, MAP_BLUE[1]], [3, MAP_BLUE[2]], [6, MAP_BLUE[3]], [12, MAP_BLUE[4]], [25, MAP_BLUE[5]]] },
+        { key: "nonemprate", label: "非就業者世帯の割合", pairs: [[0, MAP_BLUE[0]], [10, MAP_BLUE[1]], [20, MAP_BLUE[2]], [30, MAP_BLUE[3]], [40, MAP_BLUE[4]], [50, MAP_BLUE[5]]] },
+        { key: "femrate", label: "女性就業率", pairs: [[0, MAP_BLUE[0]], [30, MAP_BLUE[1]], [40, MAP_BLUE[2]], [48, MAP_BLUE[3]], [55, MAP_BLUE[4]], [65, MAP_BLUE[5]]] },
         { key: "slope", label: "坂道・最大傾斜", pairs: [[0, SLOPE_GREEN[0]], [3, SLOPE_GREEN[1]], [8, SLOPE_GREEN[2]], [15, SLOPE_GREEN[3]], [25, SLOPE_GREEN[4]], [35, SLOPE_GREEN[5]]] },
         { key: "accmesh", label: "若年層の事故があったメッシュ（24歳以下）", pairs: [[0, "#e9e6dd"], [1, "#f3cf9e"], [2, "#ee9260"], [3, "#dd5f31"], [5, "#b53418"]] },
-        { key: "coverage", label: "充足度（値が入っている項目の割合）", pairs: [[0, "#f4a9a0"], [25, "#f8c697"], [50, "#fbe38e"], [75, "#d2df9b"], [100, "#a9dba8"]] },
+        { key: "coverage", label: "充足度（値が入っている項目の割合）", pairs: [[0, "#dcb3ae"], [25, "#e6cab0"], [50, "#efe2b3"], [75, "#d3dab4"], [100, "#b6d2b6"]] },
         { key: "jrDay", label: "昼の滞在人口（平日・人流）", pairs: [[0, SNOW_BLUE[0]], [10, SNOW_BLUE[1]], [50, SNOW_BLUE[2]], [200, SNOW_BLUE[3]], [1000, SNOW_BLUE[4]], [5000, SNOW_BLUE[5]]] },
         { key: "jrNight", label: "深夜の滞在人口（平日・人流）", pairs: [[0, SNOW_BLUE[0]], [10, SNOW_BLUE[1]], [50, SNOW_BLUE[2]], [200, SNOW_BLUE[3]], [1000, SNOW_BLUE[4]], [5000, SNOW_BLUE[5]]] },
         { key: "jrRatio", label: "深夜／昼の比（平日・人流）", pairs: [[0, SNOW_BLUE[0]], [0.5, SNOW_BLUE[1]], [0.8, SNOW_BLUE[2]], [1, SNOW_BLUE[3]], [1.5, SNOW_BLUE[4]], [2.5, SNOW_BLUE[5]]] },
-        { key: "tourismStay", label: "観光POI（宿泊系）", pairs: [[0, VERMILLION[0]], [1, VERMILLION[1]], [2, VERMILLION[2]], [4, VERMILLION[3]], [7, VERMILLION[4]], [12, VERMILLION[5]]] },
-        { key: "tourismVisit", label: "観光POI（訪問系）", pairs: [[0, VERMILLION[0]], [1, VERMILLION[1]], [2, VERMILLION[2]], [3, VERMILLION[3]], [5, VERMILLION[4]], [9, VERMILLION[5]]] },
-        { key: "shopMesh", label: "店舗数（OSM集計）", pairs: [[0, VERMILLION[0]], [1, VERMILLION[1]], [2, VERMILLION[2]], [4, VERMILLION[3]], [7, VERMILLION[4]], [12, VERMILLION[5]]] },
+        { key: "tourismStay", label: "観光POI（宿泊系）", pairs: [[0, MAP_BLUE[0]], [1, MAP_BLUE[1]], [2, MAP_BLUE[2]], [4, MAP_BLUE[3]], [7, MAP_BLUE[4]], [12, MAP_BLUE[5]]] },
+        { key: "tourismVisit", label: "観光POI（訪問系）", pairs: [[0, MAP_BLUE[0]], [1, MAP_BLUE[1]], [2, MAP_BLUE[2]], [3, MAP_BLUE[3]], [5, MAP_BLUE[4]], [9, MAP_BLUE[5]]] },
+        { key: "shopMesh", label: "店舗数（OSM集計）", pairs: [[0, MAP_BLUE[0]], [1, MAP_BLUE[1]], [2, MAP_BLUE[2]], [4, MAP_BLUE[3]], [7, MAP_BLUE[4]], [12, MAP_BLUE[5]]] },
       ];
       let dt = null;         // 現在の詳細データ
       let dtMetric = "blank";
@@ -7765,27 +7798,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         return `${v.toFixed(1)}%`;
       }
       // バレットグラフ（四分位帯＋自町バー＋平均/中央値マーカー）＋分布ストリップ（四分位のみ）
-      function chBulletSvg(key, v, d, marker) {
-        const W = 300;
-        let lo = d.min;
-        let hi = d.max;
-        if (hi - lo < 1e-9) hi = lo + 1;
-        const pd = (hi - lo) * 0.03;
-        lo -= pd;
-        hi += pd;
-        const X = (x) => Math.max(0, Math.min(W, ((x - lo) / (hi - lo)) * W));
-        const seg = (a, b, y, hgt, fill) => `<rect x="${X(a).toFixed(1)}" y="${y}" width="${Math.max(0, X(b) - X(a)).toFixed(1)}" height="${hgt}" fill="${fill}"/>`;
-        let s = `<svg class="ch-bullet" viewBox="0 0 ${W} 48" role="img" aria-label="この町 ${esc(chWbFmt(key, v))}。全国の分布の真ん中50%は ${esc(chWbFmt(key, d.q1))} から ${esc(chWbFmt(key, d.q3))} です">`;
-        s += seg(d.min, d.q1, 6, 13, "#e8f1fe") + seg(d.q1, d.q3, 6, 13, "#b9cdf5") + seg(d.q3, d.max, 6, 13, "#e8f1fe");
-        s += `<line x1="${X(d.med).toFixed(1)}" y1="6" x2="${X(d.med).toFixed(1)}" y2="19" stroke="#68707e" stroke-width="1"/>`;
-        const x0 = X(0);
-        const xv = X(v);
-        s += `<rect x="${Math.min(x0, xv).toFixed(1)}" y="9.5" width="${Math.abs(xv - x0).toFixed(1)}" height="6" style="fill:var(--accent)"/>`;
-        if (lo < 0) s += `<line x1="${x0.toFixed(1)}" y1="4" x2="${x0.toFixed(1)}" y2="21" stroke="#9aa1ab" stroke-width="1" stroke-dasharray="2 2"/>`;
-        s += `<line x1="${X(marker).toFixed(1)}" y1="3" x2="${X(marker).toFixed(1)}" y2="22" stroke="#1a1d21" stroke-width="2"/>`;
-        s += seg(d.min, d.q1, 34, 7, "#e8f1fe") + seg(d.q1, d.med, 34, 7, "#b9cdf5") + seg(d.med, d.q3, 34, 7, "#8fb0f0") + seg(d.q3, d.max, 34, 7, "#e8f1fe");
-        s += `<line x1="${xv.toFixed(1)}" y1="29" x2="${xv.toFixed(1)}" y2="41" style="stroke:var(--accent)" stroke-width="2"/><polygon points="${xv.toFixed(1)},29 ${(xv - 4).toFixed(1)},23 ${(xv + 4).toFixed(1)},23" style="fill:var(--accent)"/>`;
-        return s + "</svg>";
+      function chBulletSvg(key, v, d, marker, dir) {
+        // designbatch2-patch: 2本バーの bullet から統一形の1本バーへ。向きは
+        // WB_CATS の dir（-1=低値が良い / +1=高値が良い）で深刻さに揃える。
+        // 分布背景は四分位の密度、中央値は十等分位でなく四分位の中央（d.med）。
+        const pr = chPctRank(d, v);
+        if (pr == null) return "";
+        return uScaleHtml({ pct: pr, dir: dir === -1 ? "low" : "high", ownLab: chWbFmt(key, v), medLab: "中央値 " + chWbFmt(key, d.med), bins: uMassBins(25) });
       }
       function chWbRowsHtml(code) {
         try {
@@ -7802,7 +7821,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               const marker = avgFn ? avgFn() : d.med;
               const markerLab = avgFn ? "全国平均" : "中央値";
               const pr = chPctRank(d, v);
-              rows.push(`<div class="ch-wb-row"><div class="ch-wb-head"><span class="ch-wb-lab">${esc(ind.label)}</span><span class="ch-wb-val">${esc(chWbFmt(ind.key, v))}</span><span class="ch-wb-avg">${markerLab} ${esc(chWbFmt(ind.key, marker))}</span></div>${chBulletSvg(ind.key, v, d, marker)}<div class="ch-wb-cap">全国の自治体を値の小さい順に並べたときのパーセンタイル ${pr}（対象 ${fmtInt(d.n)}自治体）</div></div>`);
+              rows.push(`<div class="ch-wb-row"><div class="ch-wb-head"><span class="ch-wb-lab">${esc(ind.label)}</span><span class="ch-wb-val">${esc(chWbFmt(ind.key, v))}</span><span class="ch-wb-avg">${markerLab} ${esc(chWbFmt(ind.key, marker))}</span></div>${chBulletSvg(ind.key, v, d, marker, ind.dir)}<div class="ch-wb-cap">全国の自治体を値の小さい順に並べたときのパーセンタイル ${pr}（対象 ${fmtInt(d.n)}自治体）</div></div>`);
             }
             if (rows.length) {
               any = true;
@@ -7810,7 +7829,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             }
           }
           if (!any) return "";
-          return `<h4 style="margin:1rem 0 0">指標ごとの値と全国の分布（バレットグラフ）</h4><p class="note" style="font-size:0.875rem">各指標について、薄い帯が全国の自治体の分布（中央の濃い帯が真ん中50%の範囲＝四分位、灰色の細線が中央値）、濃い青のバーがこの町の値、黒い縦線が全国平均（全国平均の公表値がない指標は中央値）です。下の細い帯は、四分位で区切った分布の中でのこの町の位置です。値の向き（高いほど良い／低いほど良い）は指標ごとに異なります。</p>` + body;
+          return `<h4 style="margin:1rem 0 0">指標ごとの値と全国での位置（偏差値換算）</h4><p class="note" style="font-size:0.875rem">各指標について、丸がこの町の位置です。物差しは偏差値換算で真ん中が50、右ほど良い傾向・左ほど深刻です。背景の濃淡は全国の自治体の分布（集まる所ほど濃く）です。バーの上にこの町の値と全国の中央値を示します。見出しの右には全国平均（全国平均の公表値がない指標は中央値）も併記しています。値の向き（高いほど良い／低いほど良い）は指標ごとに異なり、物差しにはその向きを反映しています。</p>` + body;
         } catch (e) {
           return "";
         }
@@ -8716,6 +8735,67 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const dev = 50 + 10 * x;
         return Math.max(0, Math.min(100, ((dev - 25) / 50) * 100));
       }
+      // designbatch2-patch: 統一スケール（偏差値換算）の共通部品。中心50・帯の
+      // 境界45/55（位置40%/60%）・右＝良い側。dir は "low"=低値が良い / "high"=
+      // 高値が良い / "none"=中立（深刻さの端ラベルなし・丸は青）。
+      function uDevOf(pc0) {
+        const pc = Math.max(1, Math.min(99, pc0));
+        const q = pc / 100;
+        const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285984469534e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+        const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+        const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+        const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+        const plow = 0.02425, phigh = 1 - plow;
+        let x;
+        if (q < plow) { const r = Math.sqrt(-2 * Math.log(q)); x = (((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
+        else if (q <= phigh) { const s = q - 0.5, r = s * s; x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * s / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+        else { const r = Math.sqrt(-2 * Math.log(1 - q)); x = -(((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
+        const dev = 50 + 10 * x;
+        return { dev, pos: Math.max(0, Math.min(100, ((dev - 25) / 50) * 100)) };
+      }
+      function uDensitySvg(bins) {
+        if (!bins || !bins.length) return "";
+        let mx = 0;
+        for (const b of bins) mx = Math.max(mx, b[2]);
+        if (!(mx > 0)) return "";
+        let s = '<svg width="100%" height="100%" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">';
+        for (const b of bins) {
+          const h = 4 + (b[2] / mx) * 20;
+          s += `<rect x="${b[0].toFixed(1)}" y="${(26 - h).toFixed(1)}" width="${Math.max(0.5, b[1] - b[0]).toFixed(1)}" height="${h.toFixed(1)}" fill="rgba(36,86,230,0.20)"/>`;
+        }
+        return s + "</svg>";
+      }
+      // 分布背景のビン: 等確率の区間を偏差値位置へ写し、高さ=質量/幅（密度）。
+      function uMassBins(step) {
+        const edges = [0];
+        for (let p = step; p < 100; p += step) edges.push(uDevOf(p).pos);
+        edges.push(100);
+        const bins = [];
+        for (let i = 0; i + 1 < edges.length; i++) {
+          const w = edges[i + 1] - edges[i];
+          bins.push([edges[i], edges[i + 1], w > 0 ? step / w : 0]);
+        }
+        return bins;
+      }
+      function uScaleHtml(o) {
+        const dir = o.dir === "low" || o.dir === "high" ? o.dir : "none";
+        const gp = dir === "low" ? 100 - o.pct : o.pct;
+        const dd = uDevOf(gp);
+        const devR = Math.round(dd.dev);
+        const zone = dir === "none" ? "neut" : devR >= 55 ? "good" : devR <= 45 ? "bad" : "mid";
+        const posS = dd.pos.toFixed(1) + "%";
+        const ownC = `left:clamp(2.6rem,${posS},calc(100% - 2.6rem))`;
+        const devC = `left:clamp(3.4rem,${posS},calc(100% - 3.4rem))`;
+        const ends = dir === "none" ? "" : '<span class="end-l">課題が深刻</span><span class="end-r">良い傾向</span>';
+        return `<span class="uscale" role="img" aria-label="全国での位置（偏差値換算 ${devR}）。真ん中が50"><span class="labrow"><span class="lab own" style="${ownC}">${esc(o.ownLab || "")}</span>${o.medLab ? `<span class="lab med" style="left:50%">${esc(o.medLab)}</span>` : ""}</span><span class="bar"><span class="dens">${uDensitySvg(o.bins)}</span><span class="bnd" style="left:40%"></span><span class="bnd" style="left:60%"></span><span class="ctr" style="left:50%"></span><span class="dot z-${zone}" style="left:${posS}"></span></span><span class="under">${ends}<span class="dev" style="${devC}">偏差値換算 ${devR}</span></span></span>`;
+      }
+      // 診断の指標キー → 向き（NH_DIR の good と同じ値。NH_DIR は一言側のスコープにあり診断側からは参照できないため、対応付けをここに持つ）。対応の無い指標は中立。
+      const DIAG_DIR = { nurseryFar: "low", a17zero: "low", blankShare: "low", blankKidsShare: "low", schoolFar: "low", pedDist: "low", accPer: "low", slope: "low", spRate: "low", enrollRate: "none", kidsChange: "high", fillRate: "low", waiting: "low" };
+      function diagUScale(d, pct, v) {
+        const b = decBounds(d.key);
+        const med = b && b.length >= 9 ? b[4] : null;
+        return uScaleHtml({ pct, dir: DIAG_DIR[d.key] || "none", ownLab: d.fmt(v), medLab: med != null ? "中央値 " + d.fmt(med) : null, bins: uMassBins(10) });
+      }
       function diagnosisHtml(code) {
         const row = ROW.get(code);
         const ri = rowIdx.get(code);
@@ -8800,7 +8880,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         }
         if (notable.length) {
           h += `<p class="flabel" style="margin-top:0.625rem">目立つ指標（${infoTerm("percentile", "全国での位置")}）</p>
-            <dl class="kv">${notable.map(({ d, pct }) => { const ik = infoKeyForLabel(d.label); const dp = diagDevPos(pct); const dz = dp < 40 ? "good" : dp < 60 ? "mid" : "bad"; return `<div><dt>${ik ? infoTerm(ik, d.label) : esc(d.label)}</dt><dd>${esc(d.fmt(P[d.key].v))}（${pct >= 80 ? `全国上位${100 - pct}%` : `全国下位${pct}%`}）<span class="mgauge" role="img" aria-label="全国での位置（偏差値換算）。真ん中が50"><span class="mdot z-${dz}" style="left:${dp.toFixed(1)}%"></span></span></dd></div>`; }).join("")}</dl>`;
+            <dl class="kv">${notable.map(({ d, pct }) => { const ik = infoKeyForLabel(d.label); return `<div><dt>${ik ? infoTerm(ik, d.label) : esc(d.label)}</dt><dd>${esc(d.fmt(P[d.key].v))}（${pct >= 80 ? `全国上位${100 - pct}%` : `全国下位${pct}%`}）${diagUScale(d, pct, P[d.key].v)}</dd></div>`; }).join("")}</dl>`;
         }
         return h;
       }
@@ -8857,7 +8937,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       }
 
       // ---------------- 充足度 ----------------
-      const COV_PAIRS = [[0, "#f4a9a0"], [50, "#fbe38e"], [100, "#a9dba8"]];
+      const COV_PAIRS = [[0, "#dcb3ae"], [50, "#efe2b3"], [100, "#b6d2b6"]]; // designbatch2-patch: C の弱め方に合わせ低彩度化
       function covColor(v) { return evalPaint(COV_PAIRS, v); }
       let ovCovMode = false;
       const OV_COV_KEY = { hh6rate: "hh6", nursMuni: "nurs", nonemprate: "nonemp", femrate: "femr", rentrate: "rent", farnur: "farnur", peddist: "ped", accyoung: "acc" };
@@ -9197,6 +9277,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const hl = st.highlight === e.code;
         const pos = crDevPos(e.s * 100);
         const zone = pos < 40 ? "good" : pos < 60 ? "mid" : "bad";
+        const upos = 100 - pos; // designbatch2-patch: 統一スケールに合わせ左=深刻へ反転（色は深刻度の帯のまま）
         return `<div class="crow ${hl ? "hl" : ""}" data-crow="${e.code}" ${hl ? 'id="cr-hl"' : ""}>
           <span class="rank">${i + 1}</span>
           <div class="main">
@@ -9204,7 +9285,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             ${reason ? `<div class="meta">根拠内訳: ${esc(reason)}</div>` : ""}
             ${st.cardId === "E" ? cardEEvidenceHtml(e.code) : ""}
           </div>
-          <div class="mid"><span class="mg-cap">深刻度 小</span><span class="mgauge" aria-hidden="true"><span class="mdot z-${zone}" style="left:${pos.toFixed(1)}%"></span></span><span class="mg-cap">深刻度 大</span></div>
+          <div class="mid"><span class="mg-cap">深刻度 大</span><span class="mgauge" aria-hidden="true"><span class="mctr"></span><span class="mdot z-${zone}" style="left:${upos.toFixed(1)}%"></span></span><span class="mg-cap">深刻度 小</span></div>
           <div class="side"><div class="meta"><span class="${cardEst(st.cardId, e.code) ? "est-val" : ""}">対象 約${fmtInt(e.n)}人</span>${cardEst(st.cardId, e.code) ? '<span class="est-chip">推計</span>' : ""}</div></div>
           <button type="button" class="btn" data-crdetail="${e.code}" aria-label="${nm}の詳細を開く">詳細</button>
         </div>`;
@@ -10088,7 +10169,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           "#poyo-root{position:fixed;right:14px;bottom:18px;z-index:80;pointer-events:none}",
           "body:has(#app.has-selbar) #poyo-root{bottom:86px}",
           "#poyo-cat{pointer-events:auto;display:block;width:92px;padding:0;border:0;background:none;cursor:pointer}",
-          "#poyo-cat svg{display:block;width:92px;height:auto;overflow:visible}",
+          "#poyo-cat img{display:block;width:100%;height:auto}",
           ".poyo-breathe{animation:poyoBreath 4.2s ease-in-out infinite;transform-origin:50% 100%}",
           "@keyframes poyoBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.955)}}",
           "#poyo-x{pointer-events:auto;position:absolute;top:-8px;right:-6px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--dim);font-size:17px;line-height:1;cursor:pointer;padding:0}",
@@ -10148,7 +10229,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           "@media (prefers-reduced-motion: reduce){.poyo-breathe,#poyo-panel{animation:none !important}}",
           "#poyo-stage{position:relative}",
           "#poyo-stage #poyo-x{top:-10px;right:-4px;z-index:3}",
-          "#poyo-cat{position:relative;width:132px;height:102px}",
+          "#poyo-cat{position:relative;width:198px;height:auto}",
           "#poyo-cat .poyo-flip{display:block;height:100%;transition:transform .35s ease}",
           "#poyo-cat .poyo-bob{display:block;height:100%;position:relative}",
           ".poyo-breathe{display:block;height:100%;position:relative;transform-origin:50% 100%;animation:poyoBreathe 4.6s ease-in-out infinite}",
@@ -10159,7 +10240,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           ".poyo-walk-layer{position:absolute;inset:0;background-repeat:no-repeat;background-position:0% 0;opacity:0;transition-property:opacity;transition-timing-function:linear;pointer-events:none}",
           ".poyo-pose-lie{height:74%}",
           "#poyo-stage{transition:opacity .3s ease}",
-          "#poyo-shadow{position:absolute;left:50%;bottom:-3px;width:104px;height:18px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(43,80,180,.34) 0%,rgba(43,80,180,.16) 52%,rgba(43,80,180,0) 72%);border-radius:50%;pointer-events:none}",
+          "#poyo-shadow{display:none;position:absolute;left:50%;bottom:-3px;width:104px;height:18px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(43,80,180,.34) 0%,rgba(43,80,180,.16) 52%,rgba(43,80,180,0) 72%);border-radius:50%;pointer-events:none}",
           ".poyo-depth{display:block;height:100%;position:relative;transform-origin:50% 100%}",
           ".poyo-pose-frontblink{transition:opacity .07s ease}",
           "#poyo-bubble{right:auto;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%)}",
@@ -10170,7 +10251,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           ".poyo-paused .poyo-bob,.poyo-paused .poyo-breathe{animation-play-state:paused !important}",
           "body.printing-report #poyo-trail{display:none !important}",
           "@media (prefers-reduced-motion: reduce){#poyo-cat .poyo-bob,.poyo-breathe{animation:none !important}.poyo-pose,.poyo-walk-layer{transition:none}}",
-          "/* catsize-patch (2026-12-04): スマホでは猫を小さくする */ @media (max-width:640px){#poyo-cat{width:86px;height:66px}#poyo-shadow{width:68px;height:12px}}"
+          "/* catsize-patch (2026-12-04): スマホでは猫を小さくする。catvideo-patch で動画版の寸法へ更新 */ @media (max-width:640px){#poyo-cat{width:158px;height:auto}}"
         ].join("\n");
 
         var INK = "#26221f", SW = 'fill="none" stroke="' + INK + '" stroke-linecap="round" stroke-linejoin="round"';
@@ -10220,11 +10301,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             '<div class="poyo-frow"><input id="poyo-input" type="text" autocomplete="off" placeholder="例：白川町の高齢化率は？"><button type="submit" class="poyo-send">聞く</button></div></form>' +
             '</div>' +
             '<div id="poyo-stage"><span id="poyo-shadow"></span><button type="button" id="poyo-x" aria-label="マスコットを消す">×</button>' +
-            '<button type="button" id="poyo-cat" aria-label="ポヨに質問する（案内パネルを開く）" aria-expanded="false"><span class="poyo-flip"><span class="poyo-depth"><span class="poyo-bob"><span class="poyo-breathe">' +
-            poseImg("front") + (POSE_SRC.frontblink ? poseImg("frontblink") : "") + poseWalk() + poseImg("back") + poseImg("groom") + poseImg("lie") +
-            (POSE_SRC.backwag1 ? poseImg("backwag1") : "") + (POSE_SRC.backwag2 ? poseImg("backwag2") : "") +
-            (POSE_SRC.diagf ? poseImg("diagf") : "") + (POSE_SRC.diagb ? poseImg("diagb") : "") +
-            '</span></span></span></span></button></div>';
+            '<button type="button" id="poyo-cat" aria-label="ポヨに質問する（案内パネルを開く）" aria-expanded="false"><img id="poyo-catimg" src="icons/poyo-cat.webp" alt="" width="400" height="313"></button></div>';
           document.body.appendChild(root);
           stageEl = root.querySelector("#poyo-stage");
           catBtn = root.querySelector("#poyo-cat");
@@ -10237,16 +10314,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           walkLayers = walkEl ? walkEl.querySelectorAll(".poyo-walk-layer") : null;
           bubbleEl = root.querySelector("#poyo-bubble");
           if (stageEl && bubbleEl) stageEl.appendChild(bubbleEl);
-          trailEl = document.getElementById("poyo-trail");
-          if (!trailEl) {
-            trailEl = document.createElement("div");
-            trailEl.id = "poyo-trail";
-            document.body.appendChild(trailEl);
-          }
-          setPose("front");
-          measureRange();
-          scheduleBlink();
-          startSafeWatch();
+          // catvideo-patch: 動画版は右下固定・移動なし。足跡（poyo-trail）と
+          // 歩行エンジンの起動は行わない。動きを減らす設定では静止画に差し替える。
+          if (RM) { var ci = root.querySelector("#poyo-catimg"); if (ci) ci.src = "icons/poyo-cat-still.png"; }
           buildTime = Date.now();
           panel = root.querySelector("#poyo-panel");
           logEl = root.querySelector(".poyo-log");
@@ -10260,7 +10330,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             chips.appendChild(b);
           });
           root.querySelector("#poyo-x").addEventListener("click", dismiss);
-          root.querySelector("#poyo-cat").addEventListener("click", function () { reactHappy(); togglePanel(); });
+          root.querySelector("#poyo-cat").addEventListener("click", function () { togglePanel(); });
           root.querySelector(".poyo-p-close").addEventListener("click", closePanel);
           root.querySelector(".poyo-open-intro").addEventListener("click", openIntro);
           root.querySelector(".poyo-form").addEventListener("submit", function (e) {
@@ -11637,7 +11707,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         //   案内パネル表示中・入力欄に重なって透けている(ゴースト)・
         //   入力中で退避中(parked)。大きな反応の追加条件は canBigPlay 参照。
         function canPlay() {
-          return !!(root && stageEl && !RM && !walk.ghost && !walk.parked && !(panel && !panel.hidden) && !document.hidden);
+          return false; // catvideo-patch: 動画版はポインタ反応（傾き・跳ね等）を持たない
         }
         // 大きな反応（ホップ・尻尾振り）だけは追加で絞る:
         // 歩行・ローミング・奥行き復帰の途中では行わず（移動と競合するため）、
@@ -11760,11 +11830,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (bobEl) bobEl.style.transform = "";
         }
         function scheduleNext() {
+          // catvideo-patch: 動画版は待機中の自動行動（歩行・ポーズ変更等）を行わない
           stopTimer();
-          if (!root) return;
-          if (RM) { setPose("front"); return; }
-          if (document.hidden) return;
-          timer = setTimeout(tick, 2800 + Math.random() * 3400);
         }
         function tick() {
           timer = null;
@@ -11814,6 +11881,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         // リサイズ・回転・ズーム（visualViewport）では範囲を実測し直し、
         // 現在位置と進行中セグメントの両端を新しい範囲へ収め直す。
         function clampToRange() {
+          return; // catvideo-patch: 固定配置のためリサイズ時の寄せは行わない
           if (!stageEl || walk.gliding) return;
           var prevLo = walkLo, prevHi = walkHi;
           measureRange();
@@ -12026,6 +12094,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           checkSafeZone();
         }
         function checkSafeZone() {
+          return; // catvideo-patch: 固定配置のため退避（安全帯）は行わない
           if (!root || !catBtn || !stageEl || walk.gliding) return;
           if (panel && !panel.hidden) return;
           var ae = document.activeElement;
@@ -13715,10 +13784,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             if (nav != null && v !== nav) tcls = ((nhd.good === "high") === (v > nav)) ? "good" : "bad";
             else if (p != null && p !== 50) tcls = ((nhd.good === "high") === (p > 50)) ? "good" : "bad";
           }
+          // designbatch2-patch: タイル本文に出す中央値（全国分布の中央値）
+          var dvals = distOf(id, cd.get);
+          var medTxt = null;
+          if (dvals && dvals.length) { var mm = dvals.length >> 1; medTxt = cd.fmt(dvals.length % 2 ? dvals[mm] : (dvals[mm - 1] + dvals[mm]) / 2); }
           // 県内の百分位 pp（devscale-patch）: 上で算出した県内順位 rk から、一言の文面と
           // 同じ式で換算する。値のある自治体が県内に20未満しかない指標では、1順位で
           // 百分位が5pt超動いてマーカーが不安定なため pp は出さない（pn は母数の記録）。
-          return { id: id, label: cd.label, value: cd.fmt(v), line: parts.join("。") + "。", sub: subs.join("。") + (subs.length ? "。" : ""), src: cd.src, p: p, pp: (rk && rk.n >= 20) ? Math.round((1 - (rk.rank - 0.5) / rk.n) * 100) : null, pn: rk ? rk.n : null, tcls: tcls };
+          return { id: id, label: cd.label, value: cd.fmt(v), line: parts.join("。") + "。", sub: subs.join("。") + (subs.length ? "。" : ""), src: cd.src, med: medTxt, p: p, pp: (rk && rk.n >= 20) ? Math.round((1 - (rk.rank - 0.5) / rk.n) * 100) : null, pn: rk ? rk.n : null, tcls: tcls };
         }
         // テーマの事実選び: 候補の中で「全国の真ん中（50パーセンタイル）から最も離れた」指標を採る
         function pickThemeFact(code, theme) {
@@ -14094,8 +14167,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (posPref != null) marks += '<span class="tviz-vdot-pf z-' + zoneOf(posPref) + '" style="top:' + posPref.toFixed(1) + '%"></span>';
           if (posNat != null) marks += '<span class="tviz-vdot z-' + zoneOf(posNat) + '" style="top:' + posNat.toFixed(1) + '%"></span>';
           var rail = '<span class="tviz-devv">' + (sev ? '<span class="tviz-vlab">深刻度 小</span>' : "") +
-            '<span class="tviz-vtrack">' + ticks + marks + "</span>" + (sev ? '<span class="tviz-vlab">深刻度 大</span>' : "") + "</span>";
-          var cap = posNat == null && posPref == null ? "偏差値換算（位置の表示なし）" : (sev ? "偏差値換算（下ほど課題が深刻・真ん中が 50）" : "偏差値換算（真ん中が 50）");
+            '<span class="tviz-vtrack"' + (sev ? ' style="background:linear-gradient(180deg,var(--zone-good-bg) 0%,var(--zone-good-bg) 40%,var(--zone-mid-bg) 40%,var(--zone-mid-bg) 60%,var(--zone-bad-bg) 60%,var(--zone-bad-bg) 100%)"' : "") + ">" + ticks + marks + "</span>" + (sev ? '<span class="tviz-vlab">深刻度 大</span>' : "") + "</span>";
+          var devNum = null;
+          if (posNat != null) { var dvv = 50 + 10 * normInv(Math.max(1, Math.min(99, sp)) / 100); devNum = Math.round(neutral ? dvv : 100 - dvv); }
+          var cap = posNat == null && posPref == null ? "偏差値換算（位置の表示なし）" : (sev ? "偏差値換算" + (devNum != null ? " " + devNum : "") + "（下ほど課題が深刻・真ん中が 50）" : "偏差値換算" + (devNum != null ? " " + devNum : "") + "（真ん中が 50）");
           return { rail: rail, cap: cap, zone: zone };
         }
         function tileHtml(lab, val, line, gotoKey, opt) {
@@ -14108,7 +14183,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (opt.viz === "dev") {
             var dr = tileDevRail(vtxt, opt.p, opt.pp, opt.fid);
             return '<button type="button" class="ux-tile vtile' + (dr.zone ? " bg-" + dr.zone : "") + (est ? " est" : "") + '" data-goto="' + esc(gotoKey) + '"><span class="vt-main"><span class="tl">' + esc(lab) + "</span>" +
-              vhtml + '<span class="tx">' + esc(line) + '</span><span class="tm">詳しく見る ›</span></span>' +
+              vhtml + (opt.med ? '<span class="tmed">中央値 ' + esc(opt.med) + "</span>" : "") + '<span class="tx">' + esc(line) + '</span><span class="tm">詳しく見る ›</span></span>' +
               dr.rail + '<span class="tviz-capv">' + dr.cap + "</span></button>";
           }
           return '<button type="button" class="ux-tile' + (est ? " est" : "") + '" data-goto="' + esc(gotoKey) + '"><span class="tl">' + esc(lab) + "</span>" +
@@ -14165,7 +14240,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               var f = id === "shop" ? shopFact(code) : pickThemeFact(code, THEMES[id]);
               if (!f) return tileOffHtml(THEMES[id].label, "この分野のデータは、この町にはありませんでした。");
               if (f.src && srcs.indexOf(f.src) < 0) srcs.push(f.src);
-              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, pp: f.pp, tcls: f.tcls, viz: "dev", fid: f.id });
+              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, pp: f.pp, tcls: f.tcls, viz: "dev", fid: f.id, med: f.med });
             }).join("");
             // 買い物タイルの物差し（devscale-patch）: 店舗割合の分布の集計が届いたら、
             // 買い物タイルだけを2マーカーの物差しつきで描き直す（数字・一言は shopFact のまま）。
@@ -14182,7 +14257,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
                 var snb = document.createElement("div");
                 var shp = pctile(dist.nat, own);
                 var shtcls = (shp == null || shp === 50) ? "" : (shp > 50 ? "good" : "bad");
-                snb.innerHTML = tileHtml("買い物", sf.value, sf.line, "shop", { p: shp, pp: spp, tcls: shtcls, viz: "dev", fid: "shop" });
+                var smed = dist.nat && dist.nat.length ? pfMedian(dist.nat) : null;
+                snb.innerHTML = tileHtml("買い物", sf.value, sf.line, "shop", { p: shp, pp: spp, tcls: shtcls, viz: "dev", fid: "shop", med: smed != null ? smed.toFixed(1) + "%" : null });
                 var sbtn = snb.firstChild;
                 sbtn.addEventListener("click", function () { gotoInDetail("shop"); });
                 cur.replaceWith(sbtn);
@@ -14304,7 +14380,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             if (naV != null && v !== naV && !medSame) tcls = ((dspec.good === "high") === (v > naV)) ? "good" : "bad";
             else if (p != null && p !== 50) tcls = ((dspec.good === "high") === (p > 50)) ? "good" : "bad";
           }
-          return { id: id, label: cd.label, value: cd.fmt(v), line: parts.join("。") + "。", sub: subs.join("。") + (subs.length ? "。" : ""), src: cd.src, p: p, tcls: tcls };
+          var medV = pfMedian(pfDistCache[ck]);
+          return { id: id, label: cd.label, value: cd.fmt(v), line: parts.join("。") + "。", sub: subs.join("。") + (subs.length ? "。" : ""), src: cd.src, med: medV != null ? cd.fmt(medV) : null, p: p, tcls: tcls };
         }
         function pickPfThemeFact(pref, ids) {
           var best = null;
@@ -14362,18 +14439,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             // 取れない県があっても、その県を除いた分布で百分位を出す。全体が取れなければ
             // p は null（タイル側はマーカーなしの物差し枠だけを同じ寸法で出す）。
             var p = null;
+            var med = null;
             try {
               var counts = await Promise.all(prefList().map(function (pp) { return pfShopCount(pp).catch(function () { return null; }); }));
               var vals = [];
               counts.forEach(function (cc) { if (cc) vals.push(cc.share); });
               vals.sort(function (a, b) { return a - b; });
-              if (vals.length >= 2) p = pctile(vals, share);
+              if (vals.length >= 2) { p = pctile(vals, share); med = pfMedian(vals); }
             } catch (e) { p = null; }
             return {
               id: "shop", label: "店舗のある区画の割合", value: share.toFixed(1) + "%",
               line: "店舗のある区画は全体の " + share.toFixed(1) + "%（" + fmtInt(c.withShop) + "／" + fmtInt(c.total) + "区画）。店舗数は スーパー系 " + fmtInt(c.sup) + " ・ コンビニ " + fmtInt(c.conv) + " ・ 薬局系 " + fmtInt(c.chem) + " ・ 食料品小売等 " + fmtInt(c.groc) + "。",
               src: "OpenStreetMap（Geofabrik抽出）の店舗集計 © OpenStreetMap contributors",
               p: p,
+              med: med != null ? med.toFixed(1) + "%" : null,
               tcls: (p == null || p === 50) ? "" : (p > 50 ? "good" : "bad"),
             };
           })();
@@ -14440,7 +14519,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               var f = pickPfThemeFact(pref, PF_THEMES[id]);
               if (!f) return tileOffHtml(THEMES[id].label, "この分野のデータは、この県にはありませんでした。");
               if (f.src && pfSrcArr.indexOf(f.src) < 0) pfSrcArr.push(f.src);
-              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, tcls: f.tcls, viz: "dev", fid: f.id });
+              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, tcls: f.tcls, viz: "dev", fid: f.id, med: f.med });
             }).join("");
             el("ux-pf-src").textContent = pfSrcArr.length ? "出典: " + pfSrcArr.join(" / ") : "";
             tilesBox.querySelectorAll("[data-goto]").forEach(function (t) {
@@ -14452,7 +14531,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               if (!tile) return;
               if (!f) { tile.innerHTML = '<span class="tl">買い物</span><span class="tviz tviz-none" aria-hidden="true"></span><span class="tx">この分野のデータは、この県にはありませんでした。</span>'; return; }
               var nb = document.createElement("div");
-              nb.innerHTML = tileHtml("買い物", f.value, f.line, "shop", { p: f.p, tcls: f.tcls, viz: "dev", fid: "shop" });
+              nb.innerHTML = tileHtml("買い物", f.value, f.line, "shop", { p: f.p, tcls: f.tcls, viz: "dev", fid: "shop", med: f.med });
               var btn = nb.firstChild;
               btn.addEventListener("click", function () { gotoInPref("shop"); });
               tile.replaceWith(btn);
