@@ -2,7 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eTAQgCpTUmtT4WZj0WtG24RK4XscIpmWEfCMexoEaJs=' 'sha256-jWy2Ykq9dAcWu0h7Hzw46PQ/v/oGnDNyn+56LjWNbdQ=' 'sha256-wDoapJyqG1lJwQHR8qrm5EqMGh2lbaSl7o2XUoGH7tE=' 'sha256-lwuOBAK0li9vpTgM8PQhFKHwmFSlxOxE9MS95WCfAHM=' 'sha256-nSwp2Ji+2Qu58xgA1opzF5NekQrdMumc9w1QFAYkK74=' 'sha256-ZVVCUG6ItauZzxVvUgybXx19L02KbYwvwAcdUtlAAv4=' 'sha256-sbD/ci+V8nW2jZWtY/5HhHSj7S5Z//cXrv63ZpRp4NQ=' 'sha256-WvEvxb9+/kvYiX0JHKq1QhRvu04jvu+lZOcJHxZ+ofI=' 'sha256-xTDDDmgB0tp2tcJYDDdkKFjrOyKuwcqyEvN0YHqaus4=' 'sha256-ehwQPd6ZwrBk08EaiXc+zvTyqykX2c+NBiEM7KbFPWI=' 'sha256-8BaTpGV45rxxFZqu0bbl++yO8uA5YTxGF8uoXLCShuM=' 'sha256-aZOEufNCgi9wt/dSvE6nHtws1zwsjcBLlccM0dTtZKQ=' 'sha256-+ZD68+PI0yOPXkXMfuzeq6VZmki0mjj8qESwgQc6W6I=' 'sha256-temPgi8uJ3/IESA4MvI8d0gkoY8Mig/nxRc81J6UIHY=' 'sha256-k6/RUisY9O+WOYdRBKk0v7opilyc2cbynuBTXAg8xhg=' 'sha256-G29gIbEn8Ogpi/60cCFfrcgGTi4cwcXEQIdVnLrGNyE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://disaportaldata.gsi.go.jp; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eTAQgCpTUmtT4WZj0WtG24RK4XscIpmWEfCMexoEaJs=' 'sha256-jWy2Ykq9dAcWu0h7Hzw46PQ/v/oGnDNyn+56LjWNbdQ=' 'sha256-wDoapJyqG1lJwQHR8qrm5EqMGh2lbaSl7o2XUoGH7tE=' 'sha256-rsDu359nJ6bo/Utgcjp2750ABREzsJaom+k00ct6ZDY=' 'sha256-xXehyfh5dvjLJ+ScH+vjkBzYSCjpeU+w091Va/NFaxQ=' 'sha256-ZVVCUG6ItauZzxVvUgybXx19L02KbYwvwAcdUtlAAv4=' 'sha256-sbD/ci+V8nW2jZWtY/5HhHSj7S5Z//cXrv63ZpRp4NQ=' 'sha256-WvEvxb9+/kvYiX0JHKq1QhRvu04jvu+lZOcJHxZ+ofI=' 'sha256-xTDDDmgB0tp2tcJYDDdkKFjrOyKuwcqyEvN0YHqaus4=' 'sha256-RZ/x81weUqA4LYlT+R8BYiGm2/czOeDXgqJ1CNeYCg0=' 'sha256-8BaTpGV45rxxFZqu0bbl++yO8uA5YTxGF8uoXLCShuM=' 'sha256-aZOEufNCgi9wt/dSvE6nHtws1zwsjcBLlccM0dTtZKQ=' 'sha256-+ZD68+PI0yOPXkXMfuzeq6VZmki0mjj8qESwgQc6W6I=' 'sha256-temPgi8uJ3/IESA4MvI8d0gkoY8Mig/nxRc81J6UIHY=' 'sha256-k6/RUisY9O+WOYdRBKk0v7opilyc2cbynuBTXAg8xhg=' 'sha256-G29gIbEn8Ogpi/60cCFfrcgGTi4cwcXEQIdVnLrGNyE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://disaportaldata.gsi.go.jp; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, nofollow" />
@@ -754,7 +754,7 @@
       /* ===== design2-patch (2026-12-04): 確定デザイン＋見せ方改善 ===== */
       :root {
         /* designbatch2-patch: 深刻さ3色は C の低彩度版。地色はほぼ消す */
-        --zone-good: #386c43; --zone-mid: #c9a24a; --zone-mid-ink: #6f5929; --zone-bad: #AD3232;
+        --zone-good: #386c43; --zone-mid: #946b10; --zone-mid-ink: #946b10; --zone-bad: #AD3232;
         --zone-good-bg: #f7f9f7; --zone-mid-bg: #fdfbf8; --zone-bad-bg: #fcf7f7;
       }
       @media (prefers-color-scheme: dark) {
@@ -817,10 +817,10 @@
       .strong-badge { white-space: nowrap; }
       .crow .mid { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 0.4rem; }
       .crow .side { flex: 0 0 auto; text-align: right; }
-      .mgauge { position: relative; display: inline-block; flex: 1 1 auto; min-width: 7rem; height: 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(90deg, var(--zone-bad-bg) 0%, var(--zone-bad-bg) 40%, var(--zone-mid-bg) 40%, var(--zone-mid-bg) 60%, var(--zone-good-bg) 60%, var(--zone-good-bg) 100%); }
+      .mgauge { position: relative; display: inline-block; flex: 1 1 auto; min-width: 7rem; height: 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(90deg, var(--zone-bad-bg) 0%, var(--zone-bad-bg) 30%, var(--zone-mid-bg) 30%, var(--zone-mid-bg) 70%, var(--zone-good-bg) 70%, var(--zone-good-bg) 100%); }
       .mgauge::before, .mgauge::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--frame); opacity: 0.5; }
-      .mgauge::before { left: 40%; }
-      .mgauge::after { left: 60%; }
+      .mgauge::before { left: 30%; }
+      .mgauge::after { left: 70%; }
       .mgauge .mdot { position: absolute; top: 50%; width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 2px solid var(--surface); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,0.18); }
       .mgauge .mdot.z-good { background: var(--zone-good); }
       .mgauge .mdot.z-mid { background: var(--zone-mid); }
@@ -879,7 +879,7 @@
       .uscale .labrow { position: relative; display: block; height: 1.15rem; font-size: 0.8rem; }
       .uscale .lab { position: absolute; transform: translateX(-50%); white-space: nowrap; font-weight: 700; }
       .uscale .lab.med { font-weight: 400; color: var(--dim); font-size: 0.78rem; }
-      .uscale .bar { position: relative; display: block; height: 1.4rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(90deg, var(--zone-bad-bg) 0%, var(--zone-bad-bg) 40%, var(--zone-mid-bg) 40%, var(--zone-mid-bg) 60%, var(--zone-good-bg) 60%, var(--zone-good-bg) 100%); }
+      .uscale .bar { position: relative; display: block; height: 1.4rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(90deg, var(--zone-bad-bg) 0%, var(--zone-bad-bg) 30%, var(--zone-mid-bg) 30%, var(--zone-mid-bg) 70%, var(--zone-good-bg) 70%, var(--zone-good-bg) 100%); }
       .uscale .dens { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: 999px; overflow: hidden; }
       .uscale .dens svg { display: block; }
       .uscale .bnd { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--frame); opacity: 0.45; }
@@ -889,7 +889,7 @@
       .uscale .dot.z-mid { background: var(--zone-mid); }
       .uscale .dot.z-bad { background: var(--zone-bad); }
       .uscale .dot.z-neut { background: var(--accent); }
-      .uscale .under { position: relative; display: block; height: 1.2rem; font-size: 0.78rem; margin-top: 5px; }
+      .uscale .under { position: relative; display: block; height: 2.3rem; font-size: 0.78rem; margin-top: 5px; }
       .uscale .dev { position: absolute; transform: translateX(-50%); white-space: nowrap; font-weight: 700; }
       .uscale .end-l { position: absolute; left: 0; color: var(--dim); }
       .uscale .end-r { position: absolute; right: 0; color: var(--dim); }
@@ -903,6 +903,12 @@
         .uscale .dev { top: 0; }
         .uscale .end-l, .uscale .end-r { top: 1.18rem; }
       }
+      /* designbatch3-patch: ラベル分離（自分の値はバーの上・中央値はバーの下）と分布の読み方注記 */
+      .uscale .dev { top: 0; }
+      .uscale .end-l, .uscale .end-r { top: 1.18rem; }
+      .uscale .under .lab.med { top: 1.18rem; max-width: 96%; overflow: hidden; text-overflow: ellipsis; }
+      .uscale .unote { display: block; font-size: 0.72rem; color: var(--dim); margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .uscale .labrow { height: 1.35rem; }
     </style>
 
     <style id="headerband-style">
@@ -1973,9 +1979,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         if (m >= 1000) return (m / 1000).toFixed(1) + "km";
         return Math.round(m) + "m";
       }
-      const MAP_BLUE = ["#e8f1fe", "#c5d7fb", "#7096f8", "#3460fb", "#2456e6", "#0017c1"]; // designbatch2-patch: 量の塗り分けは青ランプ B で統一
+      const MAP_BLUE = ["#edf4ff", "#c2d8fc", "#87aef8", "#4b7ef0", "#1d46d8", "#0017c1"]; // designbatch3-patch: 量の塗り分けは知覚均等な青ランプ（designbatch2-patch の B を差し替え）
       // 候補スコア専用: キーカラー #0017c1 系の単一色相グラデーション（薄い青→濃い青、5段階）
-      const SCORE_BLUE = ["#e8f1fe", "#c5d7fb", "#7096f8", "#2456e6", "#0017c1"]; // designbatch2-patch: B 由来の5段
+      const SCORE_BLUE = ["#edf4ff", "#c2d8fc", "#87aef8", "#1d46d8", "#0017c1"]; // designbatch3-patch: 新ランプ由来の5段（MAP_BLUE の [0,1,2,4,5]）
       const SNOW_BLUE = ["#eef3f6", "#cfdde6", "#9fbccd", "#6f96b3", "#476f8c", "#2e4f68"];
       // 全国平均（表示専用の併記値）: 同梱データから算出した、自治体単位の単純平均。
       // 公開用スコア・診断・カードの計算と同梱データそのものには使わない。
@@ -5013,6 +5019,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           `<span class="item">目盛り: ${esc(anchors)}（色は目盛りの間でなめらかに変わります）</span>`;
         if (dtMetric === "blank") h += `<span class="item"><span class="sw" style="background:transparent; border:2px solid #7e2110"></span>空白（しきい値以上）のメッシュは濃い赤の枠で囲まれます</span>`;
         h += `<span class="item"><span class="sw" style="background:#dcdcdc"></span>データなし</span>`;
+        if (typeof MAP_BLUE !== "undefined" && mm.pairs.every((p) => MAP_BLUE.includes(p[1]))) h += `<span class="item">青の濃さ＝数の多さ</span>`; // designbatch3-patch: 量ランプの読み方
         return h;
       }
       function renderLegend() {
@@ -5055,6 +5062,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           html += `<span class="item"><span class="sw" style="background:${m.colors[i]}"></span>${esc(label)}</span>`;
         }
         html += `<span class="item"><span class="sw" style="background:#dcdcdc"></span>データなし</span>`;
+        html += `<span class="item">青の濃さ＝数の多さ</span>`; // designbatch3-patch: 量ランプの読み方
         html += ovOverlayItems();
         // 全国平均の位置を5階級のスケール上にマーカーで示す
         let sum = 0, cnt = 0;
@@ -8783,7 +8791,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         return Math.max(0, Math.min(100, ((dev - 25) / 50) * 100));
       }
       // designbatch2-patch: 統一スケール（偏差値換算）の共通部品。中心50・帯の
-      // 境界45/55（位置40%/60%）・右＝良い側。dir は "low"=低値が良い / "high"=
+      // 境界40/60（位置30%/70%）・右＝良い側。dir は "low"=低値が良い / "high"=
       // 高値が良い / "none"=中立（深刻さの端ラベルなし・丸は青）。
       function uDevOf(pc0) {
         const pc = Math.max(1, Math.min(99, pc0));
@@ -8829,12 +8837,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const gp = dir === "low" ? 100 - o.pct : o.pct;
         const dd = uDevOf(gp);
         const devR = Math.round(dd.dev);
-        const zone = dir === "none" ? "neut" : devR >= 55 ? "good" : devR <= 45 ? "bad" : "mid";
+        const zone = dir === "none" ? "neut" : devR >= 60 ? "good" : devR <= 40 ? "bad" : "mid";
         const posS = dd.pos.toFixed(1) + "%";
         const ownC = `left:clamp(2.6rem,${posS},calc(100% - 2.6rem))`;
         const devC = `left:clamp(3.4rem,${posS},calc(100% - 3.4rem))`;
         const ends = dir === "none" ? "" : '<span class="end-l">課題が深刻</span><span class="end-r">良い傾向</span>';
-        return `<span class="uscale" role="img" aria-label="全国での位置（偏差値換算 ${devR}）。真ん中が50"><span class="labrow"><span class="lab own" style="${ownC}">${esc(o.ownLab || "")}</span>${o.medLab ? `<span class="lab med" style="left:50%">${esc(o.medLab)}</span>` : ""}</span><span class="bar"><span class="dens">${uDensitySvg(o.bins)}</span><span class="bnd" style="left:40%"></span><span class="bnd" style="left:60%"></span><span class="ctr" style="left:50%"></span><span class="dot z-${zone}" style="left:${posS}"></span></span><span class="under">${ends}<span class="dev" style="${devC}">偏差値換算 ${devR}</span></span></span>`;
+        return `<span class="uscale" role="img" aria-label="全国での位置（偏差値換算 ${devR}）。真ん中が50"><span class="labrow"><span class="lab own" style="${ownC}">${esc(o.ownLab || "")}</span></span><span class="bar"><span class="dens">${uDensitySvg(o.bins)}</span><span class="bnd" style="left:30%"></span><span class="bnd" style="left:70%"></span><span class="ctr" style="left:50%"></span><span class="dot z-${zone}" style="left:${posS}"></span></span><span class="under">${ends}${o.medLab ? `<span class="lab med" style="left:50%">${esc(o.medLab)}</span>` : ""}<span class="dev" style="${devC}">偏差値換算 ${devR}</span></span><span class="unote">山＝全国の分布、丸＝この自治体の位置</span></span>`;
       }
       // 診断の指標キー → 向き（NH_DIR の good と同じ値。NH_DIR は一言側のスコープにあり診断側からは参照できないため、対応付けをここに持つ）。対応の無い指標は中立。
       const DIAG_DIR = { nurseryFar: "low", a17zero: "low", blankShare: "low", blankKidsShare: "low", schoolFar: "low", pedDist: "low", accPer: "low", slope: "low", spRate: "low", enrollRate: "none", kidsChange: "high", fillRate: "low", waiting: "low" };
@@ -9323,7 +9331,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const reason = reasons[e.reason] || "";
         const hl = st.highlight === e.code;
         const pos = crDevPos(e.s * 100);
-        const zone = pos < 40 ? "good" : pos < 60 ? "mid" : "bad";
+        const zone = pos < 30 ? "good" : pos < 70 ? "mid" : "bad";
         const upos = 100 - pos; // designbatch2-patch: 統一スケールに合わせ左=深刻へ反転（色は深刻度の帯のまま）
         return `<div class="crow ${hl ? "hl" : ""}" data-crow="${e.code}" ${hl ? 'id="cr-hl"' : ""}>
           <span class="rank">${i + 1}</span>
@@ -10097,7 +10105,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           ".gsi-controls{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0.25rem 0.75rem}" +
           ".gsi-lab{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.875rem;color:var(--text)}" +
           ".gsi-lab input[type=range]{width:5.5rem;min-height:2.75rem}" +
-          ".gsi-attr{position:absolute;right:0.5rem;bottom:0.5rem;z-index:5;pointer-events:none;font-size:0.875rem;line-height:1.4;color:var(--text);background:var(--surface);opacity:0.88;border:1px solid var(--border);border-radius:6px;padding:0.1rem 0.45rem}";
+          ".gsi-attr{position:absolute;right:0.5rem;bottom:0.5rem;z-index:5;pointer-events:none;font-size:0.875rem;line-height:1.4;color:var(--text);background:var(--surface);opacity:0.88;border:1px solid var(--border);border-radius:6px;padding:0.1rem 0.45rem}.gsi-hznote{font-size:0.75rem;color:var(--dim)}";
         document.head.appendChild(style);
         (function buildControls() {
           var anchor = document.getElementById("ov-names-toggle");
@@ -10111,7 +10119,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             '<label class="gsi-lab">不透明度 <input type="range" id="gsi-bgop" min="0.2" max="1" step="0.05" value="0.6" aria-label="背景地図の不透明度" /></label>' +
             '<label class="gsi-lab">ハザード <select id="gsi-hz" class="textin" aria-label="重ねるハザードの種類"><option value="">なし</option>' + hzOpts + "</select></label>" +
             '<label class="gsi-lab">不透明度 <input type="range" id="gsi-hzop" min="0.2" max="1" step="0.05" value="0.7" aria-label="ハザード重ねの不透明度" /></label>' +
-            '<button type="button" id="gsi-tsunami-btn" class="btn" style="min-height:2.75rem">津波を重ねる（避難の確認）</button>';
+            '<button type="button" id="gsi-tsunami-btn" class="btn" style="min-height:2.75rem">津波を重ねる（避難の確認）</button>' +
+            '<span class="gsi-hznote">ハザードの色は国土交通省の公式の信号色です</span>';
           anchor.parentNode.insertBefore(box, anchor.nextSibling);
           document.getElementById("gsi-bg").addEventListener("change", function (e) { tileState.bg = e.target.value; redrawMaps(); });
           document.getElementById("gsi-hz").addEventListener("change", function (e) { tileState.hz = e.target.value; redrawMaps(); });
@@ -14205,7 +14214,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             var dev = 50 + 10 * normInv(pc / 100);
             return Math.max(0, Math.min(100, ((dev - 25) / 50) * 100));
           };
-          var zoneOf = function (pos) { return pos < 40 ? "good" : pos < 60 ? "mid" : "bad"; };
+          var zoneOf = function (pos) { return pos < 30 ? "good" : pos < 70 ? "mid" : "bad"; };
           var posNat = sp != null && isFinite(sp) ? devPos(sp) : null;
           var posPref = spp != null && isFinite(spp) ? devPos(spp) : null;
           var zone = posNat != null && !neutral ? zoneOf(posNat) : null;
@@ -14214,7 +14223,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (posPref != null) marks += '<span class="tviz-vdot-pf z-' + zoneOf(posPref) + '" style="top:' + posPref.toFixed(1) + '%"></span>';
           if (posNat != null) marks += '<span class="tviz-vdot z-' + zoneOf(posNat) + '" style="top:' + posNat.toFixed(1) + '%"></span>';
           var rail = '<span class="tviz-devv">' + (sev ? '<span class="tviz-vlab">深刻度 小</span>' : "") +
-            '<span class="tviz-vtrack"' + (sev ? ' style="background:linear-gradient(180deg,var(--zone-good-bg) 0%,var(--zone-good-bg) 40%,var(--zone-mid-bg) 40%,var(--zone-mid-bg) 60%,var(--zone-bad-bg) 60%,var(--zone-bad-bg) 100%)"' : "") + ">" + ticks + marks + "</span>" + (sev ? '<span class="tviz-vlab">深刻度 大</span>' : "") + "</span>";
+            '<span class="tviz-vtrack"' + (sev ? ' style="background:linear-gradient(180deg,var(--zone-good-bg) 0%,var(--zone-good-bg) 30%,var(--zone-mid-bg) 30%,var(--zone-mid-bg) 70%,var(--zone-bad-bg) 70%,var(--zone-bad-bg) 100%)"' : "") + ">" + ticks + marks + "</span>" + (sev ? '<span class="tviz-vlab">深刻度 大</span>' : "") + "</span>";
           var devNum = null;
           if (posNat != null) { var dvv = 50 + 10 * normInv(Math.max(1, Math.min(99, sp)) / 100); devNum = Math.round(neutral ? dvv : 100 - dvv); }
           var cap = posNat == null && posPref == null ? "偏差値換算（位置の表示なし）" : (sev ? "偏差値換算" + (devNum != null ? " " + devNum : "") + "（下ほど課題が深刻・真ん中が 50）" : "偏差値換算" + (devNum != null ? " " + devNum : "") + "（真ん中が 50）");
