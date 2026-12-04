@@ -2,7 +2,7 @@
 // くらしにゃっぷ PRO Service Worker
 // シェルとアイコンは先読みし、データパックは取得したものをキャッシュする。
 // パックのファイル名には内容ハッシュが入っているため、キャッシュファーストでよい。
-const VERSION = "kurashinyappu-pro-v1-8bc92bc9";
+const VERSION = "kurashinyappu-pro-v1-12bb0373";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png", "./icons/header-icon.webp"];
