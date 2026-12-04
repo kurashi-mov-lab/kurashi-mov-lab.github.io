@@ -2,7 +2,7 @@
 // くらしにゃっぷ PRO Service Worker
 // シェルとアイコンは先読みし、データパックは取得したものをキャッシュする。
 // パックのファイル名には内容ハッシュが入っているため、キャッシュファーストでよい。
-const VERSION = "kurashinyappu-pro-v1-a4d90245";
+const VERSION = "kurashinyappu-pro-v1-2deed289";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png", "./icons/header-icon.webp"];
@@ -10,8 +10,9 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
+  // defix-patch (DEF-11): 削除は自前の名前空間（kurashinyappu-）だけに限る
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith("kurashinyappu-") && k !== VERSION).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
@@ -40,7 +41,7 @@ self.addEventListener("fetch", (e) => {
         caches.open(VERSION).then((c) => c.put("./index.html", copy));
       }
       return res;
-    }).catch(() => caches.match("./index.html")));
+    }).catch(() => caches.match("./index.html").then((h) => h || new Response("", { status: 504, statusText: "offline" }))));
     return;
   }
   e.respondWith(caches.match(req).then((hit) => {
@@ -50,7 +51,7 @@ self.addEventListener("fetch", (e) => {
         caches.open(VERSION).then((c) => c.put(req, copy));
       }
       return res;
-    }).catch(() => hit);
+    }).catch(() => hit || new Response("", { status: 504, statusText: "offline" }));
     return hit || net;
   }));
 });

@@ -2,6 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eTAQgCpTUmtT4WZj0WtG24RK4XscIpmWEfCMexoEaJs=' 'sha256-jWy2Ykq9dAcWu0h7Hzw46PQ/v/oGnDNyn+56LjWNbdQ=' 'sha256-wndQnS5iRLUr9TaRnVM2T4JXbfn1ry7Y8fte/yy7bEY=' 'sha256-rfSHOMDbnXPibBzg+qI2/gYHlc15SEN9i+ix3AD7Xf0=' 'sha256-nSwp2Ji+2Qu58xgA1opzF5NekQrdMumc9w1QFAYkK74=' 'sha256-j+V5GKNsu2y2zrKuJEYUUxwWUUuQQEfR4MCFpn9r/sM=' 'sha256-sbD/ci+V8nW2jZWtY/5HhHSj7S5Z//cXrv63ZpRp4NQ=' 'sha256-WvEvxb9+/kvYiX0JHKq1QhRvu04jvu+lZOcJHxZ+ofI=' 'sha256-xTDDDmgB0tp2tcJYDDdkKFjrOyKuwcqyEvN0YHqaus4=' 'sha256-rPsWYt06P0Xkh70lqkCyRt8WbpwwRCVtBBEa278GOJE=' 'sha256-8BaTpGV45rxxFZqu0bbl++yO8uA5YTxGF8uoXLCShuM=' 'sha256-aZOEufNCgi9wt/dSvE6nHtws1zwsjcBLlccM0dTtZKQ=' 'sha256-+ZD68+PI0yOPXkXMfuzeq6VZmki0mjj8qESwgQc6W6I=' 'sha256-temPgi8uJ3/IESA4MvI8d0gkoY8Mig/nxRc81J6UIHY=' 'sha256-dlOR8DkxOKqOlxjMybzDLqhQ96xIb6gltcZiGR4Snws='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://disaportaldata.gsi.go.jp; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, nofollow" />
@@ -471,7 +472,8 @@
       .dtcard-row { display: flex; width: 100%; align-items: center; gap: 0.75rem; padding: 0.6rem 0.25rem; min-height: 2.75rem; background: none; border: 0; border-top: 1px solid var(--border); text-align: left; cursor: pointer; color: var(--text); font-size: 0.875rem; }
       .dtcard-row:first-of-type { border-top: 0; }
       .dtcard-row .nm { flex: 1; font-weight: 600; }
-      .dtcard-row .vl { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .dtcard-row .vl { font-variant-numeric: tabular-nums; text-align: right; }
+      .dtcard-row .nm { min-width: 0; }
       /* 出力（レポート／CSV）の操作行 */
       .outbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
       .outbar .outbar-label { font-size: 0.875rem; font-weight: 600; color: var(--dim); }
@@ -994,7 +996,7 @@
           <div id="ux-say-all" style="margin-top: 0.4rem"><p class="note"><span class="spin"></span>一言を読み込んでいます…</p></div>
           <h4 class="ux-zone">分野ごとの一言</h4>
           <div class="ux-tiles" id="ux-say-tiles"></div>
-          <p class="note tviz-legend"><span class="lg-dot"></span>全国での位置<span class="lg-dot lg-pf"></span>県内での位置（タイルの物差しは偏差値換算＝順位からの換算で、真ん中が50。県内の位置は分野ごとの一言で、値のある自治体が県内に20以上ある指標でのみ出します）</p>
+          <p class="note tviz-legend"><span class="lg-dot"></span>全国での位置<span class="lg-dot lg-pf"></span>県内での位置（タイルの物差しは偏差値換算＝順位からの換算で、真ん中が50。向きは課題の深刻度で統一し、右へ行くほど深刻度が高くなります。県内の位置は分野ごとの一言で、値のある自治体が県内に20以上ある指標でのみ出します）</p>
           <h4 class="ux-zone">課題の領域（この町に当てはまるもの）</h4>
           <div class="ux-tiles" id="ux-say-domains"></div>
           <p class="note" id="ux-say-src" style="margin-top: 0.4rem"></p>
@@ -1076,7 +1078,7 @@
               </ol>
               <p class="note">Web版だけの機能（地理院タイルの背景地図・重ねるハザードマップの表示、GTFS-RTのリンク案内、表示URLの共有）は外部の読み込みが必要なため、通信がないときは使えません。地図の表示や診断・比較など、それ以外の機能は、保存された範囲でそのまま使えます。</p>
             </details>
-            <figure class="archd" role="img" aria-label="構成図：公開データ（e-Stat、国土数値情報、GTFS、OpenStreetMap、人流、警察庁）を取り込んで集計と指標計算を行い、データパックとしてGitHub Pagesから配信し、利用者の端末で地図・見立て診断・課題カード・比較・県の画面などの機能として使う。独自データは端末の中だけで処理され外に出ない"><style>.archd{margin:0.75rem 0 0;background:#fff;border:1px solid #c5d7fb;border-radius:12px;padding:10px}.archd svg{width:100%;height:auto;display:block}.archd .archd-narrow{display:none}@media (max-width:640px){.archd .archd-wide{display:none}.archd .archd-narrow{display:block}}</style><svg class="archd-wide" aria-hidden="true" focusable="false" viewBox="0 0 1120 780">
+            <figure class="archd" role="img" aria-label="構成図：公開データ（e-Stat、国土数値情報、GTFS、OpenStreetMap、人流、警察庁）を取り込んで集計と指標計算を行い、データパックとしてGitHub Pagesから配信し、利用者の端末で地図・見立て診断・課題カード・比較・県の画面などの機能として使う。独自データは端末の中だけで処理され外に出ない"><style>.archd{margin:0.75rem 0 0;background:#fff;color:#20242c;border:1px solid #c5d7fb;border-radius:12px;padding:10px}.archd svg{width:100%;height:auto;display:block}.archd .archd-narrow{display:none}@media (max-width:640px){.archd .archd-wide{display:none}.archd .archd-narrow{display:block}}</style><svg class="archd-wide" aria-hidden="true" focusable="false" viewBox="0 0 1120 780">
     <defs>
       <marker id="archd-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 z" fill="#3460FB"/>
@@ -1265,53 +1267,53 @@
             <h4 style="margin: 0.75rem 0 0.25rem; font-size: 0.875rem">これまで収録していたデータ</h4>
             <ul class="ledger-list">
               <li><strong>市区町村境界・人口・世帯・就業・住宅</strong><span class="st st-in">収録済み</span><br /><span class="src">総務省 国勢調査 地域メッシュ統計（e-Stat）。単一ファイル化のためメッシュ集計で同梱。2020年時点の値です。</span></li>
-              <li><strong>GTFS時刻表集計（便数・最終便・17時以降の便）</strong><span class="st st-in">収録済み</span><br /><span class="src">GTFSデータリポジトリ（gtfs-data.jp）経由の537フィード（413事業者）について、生フィードではなく集計値のみを同梱しています。ライセンスは事業者ごとに異なり、CC BY 4.0／CC0 1.0／CC BY 2.1 JP 等のCC系で、いずれも各フィードの条件に従います。事業者ごとのライセンスは下の折りたたみ一覧にまとめています。時刻表のある自治体は766（全体の約4割）で、残りの自治体は「時刻表データなし」と表示します。集計には、提供が終了したフィードの分も、取得した時点の値として含んでいます。</span><details><summary style="cursor: pointer; font-size: 0.8125rem; padding: 0.35rem 0">事業者ごとのライセンス一覧</summary><p class="src" style="margin: 0.25rem 0 0">HAKUBAVALLEY事務局（CC BY 4.0）、JR東日本盛岡支社（CC BY 4.0）、あおい交通（CC BY 4.0）、あま市（CC BY 4.0）、いなべ市（CC BY 4.0）、いの町（CC BY 4.0）、かつらぎ町（CC0 1.0）、くしもと観光周遊バス推進協議会（事務局：和歌山県立南紀熊野ジオパークセンター））（CC BY 4.0）、さいたま市（CC BY 4.0）、たつの市（CC BY 2.1 JP）、つがる市（CC BY 4.0）、つるぎ町（CC BY 4.0）、とさでん交通株式会社（CC BY 4.0）、ひたちなか市（CC BY 4.0）、みやま市（CC BY 4.0）、みよし市（CC0 1.0）、ジェイアール四国バス株式会社 高知支店（CC BY 4.0）、バスネット津（CC BY 4.0）、一関市（CC BY 4.0）、七ヶ浜町（CC BY 4.0）、七宗町（CC BY 4.0）、七戸町（CC BY 4.0）、万葉線（CC0 1.0）、三原村（CC BY 4.0）、三好市（CC BY 4.0）、三沢市（CC BY 4.0）、三芳町（CC0 1.0）、三豊市（CC BY 4.0）、三重交通（CC BY 4.0）、上士幌町（CC BY 4.0）、上山市（CC BY 4.0）、上市町（CC0 1.0）、上松町（CC0 1.0）、上田バス株式会社（CC BY 4.0）、上田市（CC BY 4.0）、上越市（CC BY 2.1 JP）、上郡町（CC BY 2.1 JP）、下北交通株式会社（CC BY 4.0）、下呂市（CC BY 4.0）、中土佐町（CC BY 4.0）、中山町（CC BY 4.0）、中泊町（CC BY 4.0）、中津川市（CC BY 4.0）、中津市（CC BY 4.0）、中紀バス（CC BY 4.0）、久山町（CC BY 4.0）、亀山市（CC BY 4.0）、二宮町（CC BY 4.0）、五所川原市（CC BY 4.0）、京成バス千葉ウエスト株式会社（CC BY 4.0）、仁淀川町（CC BY 4.0）、仙北市（CC BY 4.0）、伊万里市（CC0 1.0）、伊勢市（CC BY 4.0）、伊勢鉄道（CC BY 4.0）、伊賀市（CC BY 4.0）、佐川町（CC BY 4.0）、佐用町（CC BY 2.1 JP）、入善町（CC0 1.0）、八幡観光バス（CC BY 4.0）、八戸市（CC BY 4.0）、八戸市交通部（CC BY 4.0）、八百津町（CC BY 4.0）、八重瀬町（CC BY 4.0）、公益財団法人高知県観光コンベンション協会（CC BY 4.0）、内灘町（CC BY 4.0）、刈谷市（CC BY 4.0）、加古川市（CC BY 2.1 JP）、加茂市（CC BY 4.0）、加西市（CC BY 2.1 JP）、加越能バス（CC0 1.0）、勝央町（CC0 1.0）、北九州市（CC BY 4.0）、北名古屋市（CC BY 4.0）、北島町（CC BY 4.0）、北川村（CC BY 4.0）、北恵那交通（CC BY 4.0）、北振バス株式会社（CC0 1.0）、北杜市（CC BY 4.0）、北設楽郡公共交通活性化協議会（CC BY 4.0）、十和田市（CC BY 4.0）、十和田観光電鉄株式会社（CC BY 4.0）、千曲バス株式会社（CC BY 4.0）、千曲市（CC BY 4.0）、南あわじ市（CC BY 2.1 JP）、南伊勢町（CC BY 4.0）、南信州地域交通問題協議会（南信州広域連合）（CC BY 4.0）、南国市（CC BY 4.0）、南木曽町（CC BY 4.0）、南海りんかんバス株式会社（CC BY 4.0）、南知多町（CC BY 4.0）、南砺市（CC0 1.0）、南部町（CC BY 4.0）、南陽市（CC BY 4.0）、印西市（CC BY 4.0）、古賀市（CC BY 4.0）、可児市（CC BY 4.0）、合同会社やんばる急行バス（CC BY 4.0）、吉野川市（CC BY 4.0）、名張市（CC BY 4.0）、名鉄海上観光船株式会社（CC BY 4.0）、君津市（CC0 1.0）、和光市（CC BY 4.0）、嘉麻市（CC BY 4.0）、四万十市（CC BY 4.0）、四万十町（CC BY 4.0）、四日市市（CC BY 4.0）、四街道市（CC0 1.0）、国立市（CC BY 4.0／CC0 1.0）、土佐市（CC BY 4.0）、土佐清水市（CC BY 4.0）、土岐市（CC BY 4.0）、土浦市（CC BY 4.0）、塩尻市（CC BY 4.0）、壬生町（CC BY 4.0）、外ヶ浜町（CC BY 4.0）、多気町（CC BY 4.0）、多治見市（CC BY 4.0）、大利根交通自動車株式会社（CC BY 4.0）、大口町（CC BY 4.0）、大台町（CC BY 4.0）、大和郡山市（CC BY 4.0）、大和高田市（CC BY 4.0）、大垣市（CC BY 4.0）、大新東株式会社（CC0 1.0）、大月町（CC BY 4.0）、大桑村（CC0 1.0）、大江町（CC BY 4.0）、大泉町（CC BY 4.0）、大玉村（CC BY 4.0）、大田原市（CC BY 4.0）、大町市（CC BY 4.0）、大蔵村（CC BY 4.0）、大鰐町（CC BY 4.0）、天童市（CC BY 4.0）、太宰府市（CC BY 4.0）、太田市（CC BY 4.0）、太陽交通株式会社（CC BY 4.0）、奈義町（CC BY 4.0）、奥州市（CC BY 4.0）、姫路市（CC BY 2.1 JP）、守山市（CC BY 4.0）、安中市（CC BY 4.0）、安城市（CC BY 4.0）、安田町（CC BY 4.0）、安芸市（CC BY 4.0）、宍粟市（CC BY 2.1 JP）、宗像市（CC BY 4.0）、宝塚市（CC BY 2.1 JP）、宮若市（CC BY 4.0）、宿毛市（CC BY 4.0）、富山地方鉄道（CC0 1.0）、富山市（CC0 1.0）、富山県朝日町（CC0 1.0）、寒川町（CC BY 4.0）、寒河江市（CC BY 4.0）、射水市（CC0 1.0）、小松市（CC0 1.0）、小矢部市（CC0 1.0）、小笠原村（CC BY 4.0）、小菅村（CC0 1.0）、小野市（CC BY 2.1 JP）、尾張旭市（CC BY 4.0）、尾花沢市（CC BY 4.0）、尾鷲市（CC BY 4.0）、山形交通（CC BY 4.0）、山形市（CC BY 4.0）、山形県小国町（CC BY 4.0）、山形県金山町（CC BY 4.0）、山形鉄道株式会社（CC BY 4.0）、山県市（CC BY 4.0）、山辺町（CC BY 4.0）、岐阜市（CC BY 4.0）、岩出市（CC BY 4.0）、岩宇地域公共交通活性化協議会（CC BY 4.0）、島田市（CC BY 4.0）、川上村（CC BY 4.0）、川崎町（CC BY 4.0）、川越町（CC BY 4.0）、市川三郷町（CC BY 4.0）、市川町（CC BY 2.1 JP）、常滑市（CC0 1.0）、平内町（CC BY 4.0）、平川市（CC BY 4.0）、平戸市（CC BY 4.0）、庄内交通（CC BY 4.0）、庄内町（CC BY 4.0）、度会町（CC BY 4.0）、弘前市（CC BY 4.0）、御嵩町（CC BY 4.0）、徳島バス南部株式会社（CC BY 4.0）、徳島バス株式会社（CC BY 4.0）、徳島市（CC BY 4.0）、徳島市交通局（CC BY 4.0）、志摩市（CC BY 4.0）、恵那市（CC BY 4.0）、成田市（CC BY 4.0）、戸沢村（CC BY 4.0）、掛川市（CC-BY）、揖斐川町（CC BY 4.0）、新城市（CC BY 4.0）、新宮町（CC BY 4.0）、新常磐交通株式会社（CC BY 4.0）、新庄市（CC BY 4.0）、新見市（CC BY 4.0）、新郷村（CC BY 4.0）、日光市（CC BY 4.0）、日進市（CC BY 4.0）、日野町（CC BY 4.0）、日高村（CC BY 4.0）、早島町（CC BY 4.0）、明光バス株式会社（CC BY 4.0）、明和町（CC BY 4.0）、明知鉄道（CC BY 4.0）、明石市（CC BY 4.0）、春日井市（CC0 1.0）、春日市（CC BY 4.0）、昭島市（CC0 1.0）、最上川交通（CC BY 4.0）、有田川町（CC BY 4.0）、有限会社嶺北観光自動車（CC BY 4.0）、有限会社黒岩観光（CC BY 4.0）、朝日町（CC BY 4.0）、木曽岬町（CC BY 4.0）、木曽広域連合（CC BY 2.1 JP）、木曽町（CC BY 2.1 JP）、木祖村（CC BY 2.1 JP）、本宮市（CC BY 4.0）、本山町（CC BY 4.0）、本巣市（CC BY 4.0）、村上市（CC BY 4.0）、村山市（CC BY 4.0）、東みよし町（CC BY 4.0）、東信観光バス株式会社（CC0 1.0）、東北町（CC0 1.0）、東員町（CC BY 4.0）、東根市（CC BY 4.0）、東浦町（CC BY 4.0）、東海市（CC BY 4.0）、東濃鉄道（CC BY 4.0）、松戸市（CC BY 4.0）、松本市（CC BY 4.0）、松茂町（CC BY 4.0）、松阪市（CC BY 4.0）、柳川市（CC BY 4.0）、柳津町（CC BY 4.0）、株式会社タケヤ交通（CC BY 4.0）、株式会社四万十交通（CC BY 4.0）、株式会社甘木観光バス（CC BY 4.0）、株式会社県交北部交通（CC BY 4.0）、株式会社神園交通（CC0 1.0）、株式会社高知駅前観光（CC BY 4.0）、根室交通株式会社（CC0 1.0）、桑名市（CC BY 4.0）、横須賀市（CC BY 4.0）、武豊町（CC BY 4.0）、水巻町（CC BY 4.0）、永井運輸株式会社（CC BY 4.0）、池田町（CC BY 4.0）、河北町（CC BY 4.0）、津エアポートライン（CC BY 4.0）、津市（CC BY 4.0）、津野町（CC BY 4.0）、洲本市（CC BY 2.1 JP）、流山市（CC BY 4.0）、浜松バス株式会社（CC BY 4.0）、海津市（CC BY 4.0）、海陽町（CC BY 4.0）、淡路市（CC BY 2.1 JP）、深浦町（CC BY 4.0）、添田町（CC BY 4.0）、湖南市（CC BY 4.0）、滑川市（CC0 1.0）、濃飛バス（CC BY 4.0）、濃飛乗合自動車（濃飛バス）（CC BY 4.0）、瀬戸内市（CC BY 4.0／CC0 1.0）、瀬戸市（CC BY 4.0）、熊本バス（CC BY 4.0）、熊本市交通局（CC BY 2.1 JP）、熊本都市バス（CC BY 4.0）、熊本電鉄（CC BY 4.0／CC0 1.0）、熊谷市（CC BY 4.0）、熊野市（CC BY 4.0）、熊野御坊南海バス株式会社（CC BY 4.0）、燕市（CC BY 4.0）、猪名川町（CC BY 2.1 JP）、王滝村（CC0 1.0）、玖珠町（CC0 1.0）、琴参バス株式会社（CC BY 4.0）、瑞浪市（CC BY 4.0）、瑞穂町（CC BY 4.0）、生活バス四日市（CC BY 4.0）、産交バス（CC BY 4.0）、田川市（CC BY 4.0）、田辺市（CC BY 4.0）、田野町（CC BY 4.0）、甲斐市（CC0 1.0）、甲賀市（CC BY 4.0）、白山市（CC BY 4.0）、白鳥交通（CC BY 4.0）、白鷹町（CC BY 4.0）、益田市（CC BY 4.0）、直島町（CC BY 4.0）、直方市（CC BY 4.0）、真室川町（CC BY 4.0）、真庭市（CC0 1.0）、矢板市（CC BY 4.0）、知多乗合（知多バス）（CC BY 4.0）、知多市（CC BY 4.0）、知立市（CC BY 2.1 JP）、石狩湾新港地域公共交通サービス推進協議会（CC0 1.0）、砺波市（CC0 1.0）、碧南市（CC BY 4.0）、神姫観光（CC BY 4.0）、神戸市（CC BY 2.1 JP／CC BY 4.0）、神河町（CC BY 2.1 JP）、神津島村（CC BY 4.0）、福岡市（CC BY 4.0）、福崎町（CC BY 2.1 JP）、福津市（CC BY 4.0）、立山町（CC0 1.0）、立川市（CC BY 4.0）、笠松町（CC BY 4.0）、筑後市（CC BY 4.0）、築上町（CC BY 4.0）、米沢市（CC BY 4.0）、糸魚川バス株式会社（CC BY 4.0）、紀の川市（CC BY 4.0）、紀宝町（CC BY 4.0）、結城市（CC0 1.0）、美濃加茂市（CC BY 4.0）、羽島市（CC BY 4.0）、羽後交通株式会社（CC BY 4.0）、芦屋町（CC BY 4.0）、花巻市（CC BY 4.0）、芸西村（CC BY 4.0）、苅田町（CC BY 4.0）、茅ヶ崎市（CC BY 4.0）、草津市（CC BY 4.0）、草軽交通株式会社（CC BY 4.0）、荒川区（CC BY 4.0）、菰野町（CC BY 4.0）、葛飾区（CC BY 4.0）、蒲郡市（CC BY 4.0）、蓬田村（CC BY 4.0）、藤枝市（CC BY 4.0）、行方市（CC BY 4.0）、西宮市（CC BY 2.1 JP／CC BY 4.0）、西尾市（CC0 1.0）、西川町（CC BY 4.0）、西脇市（CC BY 2.1 JP）、西讃観光（CC BY 4.0）、観音寺市（CC0 1.0）、諏訪市（CC BY 4.0）、豊前市（CC BY 4.0）、豊山町（CC BY 4.0）、豊岡市（CC BY 2.1 JP）、豊明市（CC0 1.0）、豊田市（CC BY 4.0）、赤穂市（CC BY 2.1 JP）、足利市（CC BY 4.0）、軽井沢町（CC BY 4.0）、近江八幡市（CC BY 4.0）、遠賀町（CC BY 4.0）、那賀町（CC BY 4.0）、那須塩原市（CC BY 4.0）、那須町（CC BY 4.0）、郡上市（CC BY 4.0）、酒田市（CC BY 4.0）、野々市市（CC BY 4.0）、野洲市（CC BY 4.0）、鈴鹿市（CC BY 4.0）、鏡野町（CC BY 4.0）、長久手市（CC BY 4.0）、長井市（CC BY 4.0）、長崎県営バス（CC BY 4.0）、長浜市（CC BY 4.0）、長野市（CC BY 4.0）、長電バス株式会社（CC BY 4.0）、関市（CC BY 4.0）、阿佐海岸鉄道株式会社（CC BY 4.0）、階上町（CC0 1.0）、青木村（CC BY 4.0）、静岡市（CC BY 4.0）、鞍手町（CC BY 4.0）、須坂市（CC BY 2.1 JP）、須崎市（CC BY 4.0）、須恵町（CC BY 4.0）、飛騨市（CC BY 4.0）、飯山市（CC BY 4.0）、飯能市（CC0 1.0）、香南市（CC BY 4.0）、香取市（CC0 1.0）、香美市（CC BY 4.0）、高山市（CC BY 4.0）、高岡市（CC0 1.0）、高島市（CC BY 4.0）、高知東部交通株式会社（CC BY 4.0）、高知県（CC BY 4.0）、高知県航空利用促進協議会（CC BY 4.0）、高知西南交通株式会社（CC BY 4.0）、高知高陵交通株式会社（CC BY 4.0）、高砂市（CC BY 2.1 JP）、魚津市（CC0 1.0）、鮭川村（CC BY 4.0）、鳥羽市（CC BY 4.0）、鳴門市（CC BY 4.0）、鶴岡市（CC BY 4.0）、鶴田町（CC BY 4.0）、鹿児島市（CC BY 4.0）、黒石市（CC BY 4.0）、黒部市（CC0 1.0）、龍ケ崎市（CC BY 4.0）、龍神自動車株式会社（CC BY 4.0）</p></details></li>
+              <li><strong>GTFS時刻表集計（便数・最終便・17時以降の便）</strong><span class="st st-in">収録済み</span><br /><span class="src">GTFSデータリポジトリ（gtfs-data.jp）経由の537フィード（413事業者）について、生フィードではなく集計値のみを同梱しています。ライセンスは事業者ごとに異なり、CC BY 4.0／CC0 1.0／CC BY 2.1 JP 等のCC系で、いずれも各フィードの条件に従います。事業者ごとのライセンスは下の折りたたみ一覧にまとめています。時刻表のある自治体は766（全体の約4割）で、残りの自治体は「時刻表データなし」と表示します。集計には、提供が終了したフィードの分も、取得した時点の値として含んでいます。</span><details><summary style="cursor: pointer; font-size: 0.8125rem; padding: 0.35rem 0">事業者ごとのライセンス一覧</summary><p class="src" style="margin: 0.25rem 0 0">HAKUBAVALLEY事務局（CC BY 4.0）、JR東日本盛岡支社（CC BY 4.0）、あおい交通（CC BY 4.0）、あま市（CC BY 4.0）、いなべ市（CC BY 4.0）、いの町（CC BY 4.0）、かつらぎ町（CC0 1.0）、くしもと観光周遊バス推進協議会（事務局：和歌山県立南紀熊野ジオパークセンター）（CC BY 4.0）、さいたま市（CC BY 4.0）、たつの市（CC BY 2.1 JP）、つがる市（CC BY 4.0）、つるぎ町（CC BY 4.0）、とさでん交通株式会社（CC BY 4.0）、ひたちなか市（CC BY 4.0）、みやま市（CC BY 4.0）、みよし市（CC0 1.0）、ジェイアール四国バス株式会社 高知支店（CC BY 4.0）、バスネット津（CC BY 4.0）、一関市（CC BY 4.0）、七ヶ浜町（CC BY 4.0）、七宗町（CC BY 4.0）、七戸町（CC BY 4.0）、万葉線（CC0 1.0）、三原村（CC BY 4.0）、三好市（CC BY 4.0）、三沢市（CC BY 4.0）、三芳町（CC0 1.0）、三豊市（CC BY 4.0）、三重交通（CC BY 4.0）、上士幌町（CC BY 4.0）、上山市（CC BY 4.0）、上市町（CC0 1.0）、上松町（CC0 1.0）、上田バス株式会社（CC BY 4.0）、上田市（CC BY 4.0）、上越市（CC BY 2.1 JP）、上郡町（CC BY 2.1 JP）、下北交通株式会社（CC BY 4.0）、下呂市（CC BY 4.0）、中土佐町（CC BY 4.0）、中山町（CC BY 4.0）、中泊町（CC BY 4.0）、中津川市（CC BY 4.0）、中津市（CC BY 4.0）、中紀バス（CC BY 4.0）、久山町（CC BY 4.0）、亀山市（CC BY 4.0）、二宮町（CC BY 4.0）、五所川原市（CC BY 4.0）、京成バス千葉ウエスト株式会社（CC BY 4.0）、仁淀川町（CC BY 4.0）、仙北市（CC BY 4.0）、伊万里市（CC0 1.0）、伊勢市（CC BY 4.0）、伊勢鉄道（CC BY 4.0）、伊賀市（CC BY 4.0）、佐川町（CC BY 4.0）、佐用町（CC BY 2.1 JP）、入善町（CC0 1.0）、八幡観光バス（CC BY 4.0）、八戸市（CC BY 4.0）、八戸市交通部（CC BY 4.0）、八百津町（CC BY 4.0）、八重瀬町（CC BY 4.0）、公益財団法人高知県観光コンベンション協会（CC BY 4.0）、内灘町（CC BY 4.0）、刈谷市（CC BY 4.0）、加古川市（CC BY 2.1 JP）、加茂市（CC BY 4.0）、加西市（CC BY 2.1 JP）、加越能バス（CC0 1.0）、勝央町（CC0 1.0）、北九州市（CC BY 4.0）、北名古屋市（CC BY 4.0）、北島町（CC BY 4.0）、北川村（CC BY 4.0）、北恵那交通（CC BY 4.0）、北振バス株式会社（CC0 1.0）、北杜市（CC BY 4.0）、北設楽郡公共交通活性化協議会（CC BY 4.0）、十和田市（CC BY 4.0）、十和田観光電鉄株式会社（CC BY 4.0）、千曲バス株式会社（CC BY 4.0）、千曲市（CC BY 4.0）、南あわじ市（CC BY 2.1 JP）、南伊勢町（CC BY 4.0）、南信州地域交通問題協議会（南信州広域連合）（CC BY 4.0）、南国市（CC BY 4.0）、南木曽町（CC BY 4.0）、南海りんかんバス株式会社（CC BY 4.0）、南知多町（CC BY 4.0）、南砺市（CC0 1.0）、南部町（CC BY 4.0）、南陽市（CC BY 4.0）、印西市（CC BY 4.0）、古賀市（CC BY 4.0）、可児市（CC BY 4.0）、合同会社やんばる急行バス（CC BY 4.0）、吉野川市（CC BY 4.0）、名張市（CC BY 4.0）、名鉄海上観光船株式会社（CC BY 4.0）、君津市（CC0 1.0）、和光市（CC BY 4.0）、嘉麻市（CC BY 4.0）、四万十市（CC BY 4.0）、四万十町（CC BY 4.0）、四日市市（CC BY 4.0）、四街道市（CC0 1.0）、国立市（CC BY 4.0／CC0 1.0）、土佐市（CC BY 4.0）、土佐清水市（CC BY 4.0）、土岐市（CC BY 4.0）、土浦市（CC BY 4.0）、塩尻市（CC BY 4.0）、壬生町（CC BY 4.0）、外ヶ浜町（CC BY 4.0）、多気町（CC BY 4.0）、多治見市（CC BY 4.0）、大利根交通自動車株式会社（CC BY 4.0）、大口町（CC BY 4.0）、大台町（CC BY 4.0）、大和郡山市（CC BY 4.0）、大和高田市（CC BY 4.0）、大垣市（CC BY 4.0）、大新東株式会社（CC0 1.0）、大月町（CC BY 4.0）、大桑村（CC0 1.0）、大江町（CC BY 4.0）、大泉町（CC BY 4.0）、大玉村（CC BY 4.0）、大田原市（CC BY 4.0）、大町市（CC BY 4.0）、大蔵村（CC BY 4.0）、大鰐町（CC BY 4.0）、天童市（CC BY 4.0）、太宰府市（CC BY 4.0）、太田市（CC BY 4.0）、太陽交通株式会社（CC BY 4.0）、奈義町（CC BY 4.0）、奥州市（CC BY 4.0）、姫路市（CC BY 2.1 JP）、守山市（CC BY 4.0）、安中市（CC BY 4.0）、安城市（CC BY 4.0）、安田町（CC BY 4.0）、安芸市（CC BY 4.0）、宍粟市（CC BY 2.1 JP）、宗像市（CC BY 4.0）、宝塚市（CC BY 2.1 JP）、宮若市（CC BY 4.0）、宿毛市（CC BY 4.0）、富山地方鉄道（CC0 1.0）、富山市（CC0 1.0）、富山県朝日町（CC0 1.0）、寒川町（CC BY 4.0）、寒河江市（CC BY 4.0）、射水市（CC0 1.0）、小松市（CC0 1.0）、小矢部市（CC0 1.0）、小笠原村（CC BY 4.0）、小菅村（CC0 1.0）、小野市（CC BY 2.1 JP）、尾張旭市（CC BY 4.0）、尾花沢市（CC BY 4.0）、尾鷲市（CC BY 4.0）、山形交通（CC BY 4.0）、山形市（CC BY 4.0）、山形県小国町（CC BY 4.0）、山形県金山町（CC BY 4.0）、山形鉄道株式会社（CC BY 4.0）、山県市（CC BY 4.0）、山辺町（CC BY 4.0）、岐阜市（CC BY 4.0）、岩出市（CC BY 4.0）、岩宇地域公共交通活性化協議会（CC BY 4.0）、島田市（CC BY 4.0）、川上村（CC BY 4.0）、川崎町（CC BY 4.0）、川越町（CC BY 4.0）、市川三郷町（CC BY 4.0）、市川町（CC BY 2.1 JP）、常滑市（CC0 1.0）、平内町（CC BY 4.0）、平川市（CC BY 4.0）、平戸市（CC BY 4.0）、庄内交通（CC BY 4.0）、庄内町（CC BY 4.0）、度会町（CC BY 4.0）、弘前市（CC BY 4.0）、御嵩町（CC BY 4.0）、徳島バス南部株式会社（CC BY 4.0）、徳島バス株式会社（CC BY 4.0）、徳島市（CC BY 4.0）、徳島市交通局（CC BY 4.0）、志摩市（CC BY 4.0）、恵那市（CC BY 4.0）、成田市（CC BY 4.0）、戸沢村（CC BY 4.0）、掛川市（CC-BY）、揖斐川町（CC BY 4.0）、新城市（CC BY 4.0）、新宮町（CC BY 4.0）、新常磐交通株式会社（CC BY 4.0）、新庄市（CC BY 4.0）、新見市（CC BY 4.0）、新郷村（CC BY 4.0）、日光市（CC BY 4.0）、日進市（CC BY 4.0）、日野町（CC BY 4.0）、日高村（CC BY 4.0）、早島町（CC BY 4.0）、明光バス株式会社（CC BY 4.0）、明和町（CC BY 4.0）、明知鉄道（CC BY 4.0）、明石市（CC BY 4.0）、春日井市（CC0 1.0）、春日市（CC BY 4.0）、昭島市（CC0 1.0）、最上川交通（CC BY 4.0）、有田川町（CC BY 4.0）、有限会社嶺北観光自動車（CC BY 4.0）、有限会社黒岩観光（CC BY 4.0）、朝日町（CC BY 4.0）、木曽岬町（CC BY 4.0）、木曽広域連合（CC BY 2.1 JP）、木曽町（CC BY 2.1 JP）、木祖村（CC BY 2.1 JP）、本宮市（CC BY 4.0）、本山町（CC BY 4.0）、本巣市（CC BY 4.0）、村上市（CC BY 4.0）、村山市（CC BY 4.0）、東みよし町（CC BY 4.0）、東信観光バス株式会社（CC0 1.0）、東北町（CC0 1.0）、東員町（CC BY 4.0）、東根市（CC BY 4.0）、東浦町（CC BY 4.0）、東海市（CC BY 4.0）、東濃鉄道（CC BY 4.0）、松戸市（CC BY 4.0）、松本市（CC BY 4.0）、松茂町（CC BY 4.0）、松阪市（CC BY 4.0）、柳川市（CC BY 4.0）、柳津町（CC BY 4.0）、株式会社タケヤ交通（CC BY 4.0）、株式会社四万十交通（CC BY 4.0）、株式会社甘木観光バス（CC BY 4.0）、株式会社県交北部交通（CC BY 4.0）、株式会社神園交通（CC0 1.0）、株式会社高知駅前観光（CC BY 4.0）、根室交通株式会社（CC0 1.0）、桑名市（CC BY 4.0）、横須賀市（CC BY 4.0）、武豊町（CC BY 4.0）、水巻町（CC BY 4.0）、永井運輸株式会社（CC BY 4.0）、池田町（CC BY 4.0）、河北町（CC BY 4.0）、津エアポートライン（CC BY 4.0）、津市（CC BY 4.0）、津野町（CC BY 4.0）、洲本市（CC BY 2.1 JP）、流山市（CC BY 4.0）、浜松バス株式会社（CC BY 4.0）、海津市（CC BY 4.0）、海陽町（CC BY 4.0）、淡路市（CC BY 2.1 JP）、深浦町（CC BY 4.0）、添田町（CC BY 4.0）、湖南市（CC BY 4.0）、滑川市（CC0 1.0）、濃飛バス（CC BY 4.0）、濃飛乗合自動車（濃飛バス）（CC BY 4.0）、瀬戸内市（CC BY 4.0／CC0 1.0）、瀬戸市（CC BY 4.0）、熊本バス（CC BY 4.0）、熊本市交通局（CC BY 2.1 JP）、熊本都市バス（CC BY 4.0）、熊本電鉄（CC BY 4.0／CC0 1.0）、熊谷市（CC BY 4.0）、熊野市（CC BY 4.0）、熊野御坊南海バス株式会社（CC BY 4.0）、燕市（CC BY 4.0）、猪名川町（CC BY 2.1 JP）、王滝村（CC0 1.0）、玖珠町（CC0 1.0）、琴参バス株式会社（CC BY 4.0）、瑞浪市（CC BY 4.0）、瑞穂町（CC BY 4.0）、生活バス四日市（CC BY 4.0）、産交バス（CC BY 4.0）、田川市（CC BY 4.0）、田辺市（CC BY 4.0）、田野町（CC BY 4.0）、甲斐市（CC0 1.0）、甲賀市（CC BY 4.0）、白山市（CC BY 4.0）、白鳥交通（CC BY 4.0）、白鷹町（CC BY 4.0）、益田市（CC BY 4.0）、直島町（CC BY 4.0）、直方市（CC BY 4.0）、真室川町（CC BY 4.0）、真庭市（CC0 1.0）、矢板市（CC BY 4.0）、知多乗合（知多バス）（CC BY 4.0）、知多市（CC BY 4.0）、知立市（CC BY 2.1 JP）、石狩湾新港地域公共交通サービス推進協議会（CC0 1.0）、砺波市（CC0 1.0）、碧南市（CC BY 4.0）、神姫観光（CC BY 4.0）、神戸市（CC BY 2.1 JP／CC BY 4.0）、神河町（CC BY 2.1 JP）、神津島村（CC BY 4.0）、福岡市（CC BY 4.0）、福崎町（CC BY 2.1 JP）、福津市（CC BY 4.0）、立山町（CC0 1.0）、立川市（CC BY 4.0）、笠松町（CC BY 4.0）、筑後市（CC BY 4.0）、築上町（CC BY 4.0）、米沢市（CC BY 4.0）、糸魚川バス株式会社（CC BY 4.0）、紀の川市（CC BY 4.0）、紀宝町（CC BY 4.0）、結城市（CC0 1.0）、美濃加茂市（CC BY 4.0）、羽島市（CC BY 4.0）、羽後交通株式会社（CC BY 4.0）、芦屋町（CC BY 4.0）、花巻市（CC BY 4.0）、芸西村（CC BY 4.0）、苅田町（CC BY 4.0）、茅ヶ崎市（CC BY 4.0）、草津市（CC BY 4.0）、草軽交通株式会社（CC BY 4.0）、荒川区（CC BY 4.0）、菰野町（CC BY 4.0）、葛飾区（CC BY 4.0）、蒲郡市（CC BY 4.0）、蓬田村（CC BY 4.0）、藤枝市（CC BY 4.0）、行方市（CC BY 4.0）、西宮市（CC BY 2.1 JP／CC BY 4.0）、西尾市（CC0 1.0）、西川町（CC BY 4.0）、西脇市（CC BY 2.1 JP）、西讃観光（CC BY 4.0）、観音寺市（CC0 1.0）、諏訪市（CC BY 4.0）、豊前市（CC BY 4.0）、豊山町（CC BY 4.0）、豊岡市（CC BY 2.1 JP）、豊明市（CC0 1.0）、豊田市（CC BY 4.0）、赤穂市（CC BY 2.1 JP）、足利市（CC BY 4.0）、軽井沢町（CC BY 4.0）、近江八幡市（CC BY 4.0）、遠賀町（CC BY 4.0）、那賀町（CC BY 4.0）、那須塩原市（CC BY 4.0）、那須町（CC BY 4.0）、郡上市（CC BY 4.0）、酒田市（CC BY 4.0）、野々市市（CC BY 4.0）、野洲市（CC BY 4.0）、鈴鹿市（CC BY 4.0）、鏡野町（CC BY 4.0）、長久手市（CC BY 4.0）、長井市（CC BY 4.0）、長崎県営バス（CC BY 4.0）、長浜市（CC BY 4.0）、長野市（CC BY 4.0）、長電バス株式会社（CC BY 4.0）、関市（CC BY 4.0）、阿佐海岸鉄道株式会社（CC BY 4.0）、階上町（CC0 1.0）、青木村（CC BY 4.0）、静岡市（CC BY 4.0）、鞍手町（CC BY 4.0）、須坂市（CC BY 2.1 JP）、須崎市（CC BY 4.0）、須恵町（CC BY 4.0）、飛騨市（CC BY 4.0）、飯山市（CC BY 4.0）、飯能市（CC0 1.0）、香南市（CC BY 4.0）、香取市（CC0 1.0）、香美市（CC BY 4.0）、高山市（CC BY 4.0）、高岡市（CC0 1.0）、高島市（CC BY 4.0）、高知東部交通株式会社（CC BY 4.0）、高知県（CC BY 4.0）、高知県航空利用促進協議会（CC BY 4.0）、高知西南交通株式会社（CC BY 4.0）、高知高陵交通株式会社（CC BY 4.0）、高砂市（CC BY 2.1 JP）、魚津市（CC0 1.0）、鮭川村（CC BY 4.0）、鳥羽市（CC BY 4.0）、鳴門市（CC BY 4.0）、鶴岡市（CC BY 4.0）、鶴田町（CC BY 4.0）、鹿児島市（CC BY 4.0）、黒石市（CC BY 4.0）、黒部市（CC0 1.0）、龍ケ崎市（CC BY 4.0）、龍神自動車株式会社（CC BY 4.0）</p></details></li>
               <li><strong>施設地点（保育所等・小児科・公民館・学校・駅・バス停）</strong><span class="st st-in">収録済み</span><br /><span class="src">国土数値情報ほか。地点のまま収録。時点はデータごとに異なります。</span></li>
               <li><strong>気象メッシュ（積雪・降水・最高気温）</strong><span class="st st-out">公開用には未収録（ライセンス）</span><br /><span class="src">国土数値情報 G02（原典: 気象庁）。使用許諾が非商用で、値の再配布ができないため、公開用には値・レイヤーとも含めていません。公開用スコアにも積雪は入れていません。気象データを使う課題カード「冬・悪天候に移動が止まる」も、この版には収録していません。収録していないことは、対象地域で課題がないという意味ではありません。</span></li>
               <li><strong>交通事故地点（24歳以下、当事者）</strong><span class="st st-in">収録済み</span><br /><span class="src">警察庁「交通事故統計情報のオープンデータ」を加工して作成。年齢区分が0〜24歳のため「子ども」とは呼ばず24歳以下と明記しています。公共データ利用規約（第1.0版）（PDL1.0）に従って収録しています。</span></li>
               <li><strong>主要道路・町名代表点</strong><span class="st st-in">収録済み</span><br /><span class="src">国土数値情報 道路データ／位置参照情報。道路は主要道のみで生活道路は含みません。町名は代表点で、境界ではありません。</span></li>
               <li><strong>鉄道路線</strong><span class="st st-in">収録済み</span><br /><span class="src">国土数値情報 鉄道データN02（国土交通省、2024年度版）。路線の線形を収録し、俯瞰と自治体詳細で重ねて表示します。座標を小数4桁に丸め間引きして同梱し、県境をまたぐ区間は両県に収録しています。</span></li>
               <li><strong>バス路線形状（GTFS shapes）</strong><span class="st st-in">収録済み</span><br /><span class="src">GTFSデータリポジトリ（gtfs-data.jp）経由の各事業者GTFSの shapes。形状データを持つ事業者・路線だけが対象で、持たない事業者（例：濃飛バス）は表示されません。時刻表・停留所の情報とは別データです。自治体詳細で、その自治体を通る路線だけを重ねて表示します。</span></li>
-              <li><strong>将来人口推計（2050年）</strong><span class="st st-in">収録済み</span><br /><span class="src">国土数値情報「500mメッシュ別将来推計人口（令和6年版）」。年齢別の拡充は、今回追加した社人研推計で補っています。</span></li>
+              <li><strong>将来人口推計（2050年）</strong><span class="st st-in">収録済み</span><br /><span class="src">国土数値情報「500mメッシュ別将来推計人口（令和6年版）」。年齢別の拡充は、社人研推計で補っています。</span></li>
             </ul>
-            <h4 style="margin: 1rem 0 0.25rem; font-size: 0.875rem">今回追加したデータ</h4>
+            <h4 style="margin: 1rem 0 0.25rem; font-size: 0.875rem">追加収録したデータ</h4>
             <ul class="ledger-list">
-              <li><strong>交通分担率</strong><span class="st st-add">今回追加</span><br /><span class="src">総務省 令和2年国勢調査 従業地・通学地による人口・就業状態等集計（統計表ID 0003454513、e-Stat APIで取得）。全市区町村版（1,916コード）に差し替え済みです。分担率は利用交通手段の種類数による排他区分（徒歩のみ／自家用車のみ等）で算出し、複数手段の併用は「2種類」「3種類以上」にまとめて数えるため、手段別の割合の合計は100%になります。従前の集計方法とは異なるため、値は従前の表示と単純に比較できません。「その他」は「その他のみ＋2種類利用＋3種類以上利用」の合算です。浜松市の新区（中央区・浜名区・天竜区）は市全体の値を引き継いで表示します。この差し替えに合わせてカードK3「車を手放すと困る」を再計算し、対象は1,880自治体に広がりました。</span></li>
-              <li><strong>過疎フラグ</strong><span class="st st-add">今回追加</span><br /><span class="src">総務省「過疎地域市町村等一覧（令和4年4月1日現在）」。現行一覧と突合してフラグ化しました（2017年基準の国土数値情報A17は使っていません）。令和4年以降の追加公示は未反映の可能性があります。</span></li>
-              <li><strong>DID（人口集中地区）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土数値情報 A16（2020年）。市街地かどうかを切り分けるため、ポリゴンは同梱せず市区町村集計（人口・面積・地区数）のみ収録。DIDのない市区町村は収録がありません。</span></li>
-              <li><strong>避難所・避難場所（199,434地点）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土地理院の全国CSV。緊急時の移動の場面を広げるため地点のまま収録。市町村が登録し公開に同意した施設のみで、未掲載の市町村があります。</span></li>
-              <li><strong>要配慮者の受入を明示した避難所（912市区町村・8,543地点）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土地理院「指定避難所データ」の「受入対象者」欄に要配慮者・高齢者・障害者等の記載がある地点を抽出して収録。福祉避難所の指定そのものではなく、自由記述からの抽出のため、記載のない自治体では実際より少なく表示されます。</span></li>
-              <li><strong>保育定員充足率</strong><span class="st st-add">今回追加</span><br /><span class="src">こども家庭庁「保育提供体制に関するダッシュボード」（2024年度）。待機児童だけでは見えない逼迫度を見るため、定員と利用児童数から充足率を算出。既存の令和7年4月1日の取りまとめとは年度が異なります。</span></li>
-              <li><strong>要介護・要支援認定率</strong><span class="st st-add">今回追加</span><br /><span class="src">厚生労働省「介護保険事業状況報告（令和6年度年報）」。自力移動が難しい層の厚みを見る指標として市区町村表のまま収録。介護保険広域連合など42保険者は市区町村に割り当てできず未収録です。</span></li>
-              <li><strong>人流（2019年・市区町村）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土交通省「全国の人流オープンデータ」。夜の滞在の薄さを見るため、コロナ期を避けて2019年の月別値を平均し、昼・深夜の滞在人口と発地別構成に要約して収録。データは2019〜2021年で更新が終了しています。</span></li>
-              <li><strong>人流（2019年・1kmメッシュ）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土交通省「全国の人流オープンデータ」1kmメッシュ別滞在人口。市区町村版と同じデータセットの1kmメッシュ版で、平日・休日×終日・昼・夜の1日平均滞在人口を収録し、昼夜の構造をメッシュ単位で見られるようにしました。500mメッシュは親の1kmメッシュの値を継承します。政府標準利用規約2.0準拠・CC BY互換。2019年は平常年として採用し、データは2019〜2021年で更新が終了しています。Agoop換算人口です。</span></li>
-              <li><strong>GTFS時間帯別集計（時間帯別の便数・始発・最終便）</strong><span class="st st-add">今回追加</span><br /><span class="src">既存のGTFS時刻表集計（便数・最終便・17時以降の便）からの二次集計です。GTFSデータリポジトリ経由のフィードから、代表的な平日（原則2026年11月25日、期間外は期間内の直近の平日）について自治体内の全停留所の出発本数を時間帯別（早朝・朝・昼・夕・夜）に数え、始発・最終便とあわせて784自治体分を収録しました（取得・集計日: 2026年12月3日）。鉄道は対象外です。時刻表のない自治体は未確認であり、便がないこととは異なります。</span></li>
-              <li><strong>道路交通センサス集計</strong><span class="st st-add">今回追加</span><br /><span class="src">令和3年度 全国道路・街路交通情勢調査。「車の流れは太いのに公共交通が薄い」地域を見るため、区間値を市区町村集計に落として収録（生の区間データは容量過大のため同梱しません）。5年に1回の調査です。</span></li>
-              <li><strong>学校区（メッシュ帰属版）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土数値情報 A27・A32（令和5年度版）。通学の区域判定に使うため、ポリゴンは同梱せず500mメッシュ中心点の帰属に変換。利用条件が「オープンデータ公開」の自治体のみ収録し、商用不可・再配布不可などの自治体は除外しています。</span></li>
-              <li><strong>土地利用（500m集計）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土数値情報 L03-b（2021年度版）。地域の性格を出すため、100mメッシュの種別を500mメッシュの構成比に集計。収録は居住のあるメッシュを中心とした範囲です。2021年度版は衛星画像の判読で旧版と単純比較はできません。</span></li>
-              <li><strong>ハザード（メッシュ集計）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土数値情報 A31b（洪水）・A33（土砂）・A40（津波浸水想定、県別最新版2016〜2024年度）・A49（高潮浸水想定区域、県別最新版2020〜2024年度）・A51（雨水出水（内水）浸水想定区域、2025年度版）。ポリゴンは全国で大容量のため同梱せず、メッシュ中心点の判定による集計値のみ収録。浸水深は原典の区分を上限値でそろえた統一ランク（1=0.3m未満〜9=20m以上）で示し、土砂は現象種別（急傾斜地の崩壊・土石流・地すべり）の内訳も収録しています。京都府の土砂分と、京都府・長崎県・愛媛県・和歌山県・新潟県の津波分は利用条件のため除外しています。高潮は整備済みの15都府県のみ、内水は内水ハザードマップ公表済みの市区町村のみです。データのないメッシュは、想定区域外か未整備か区別できません。</span></li>
-              <li><strong>社人研推計（5歳階級別）</strong><span class="st st-add">今回追加</span><br /><span class="src">国立社会保障・人口問題研究所「日本の地域別将来推計人口（令和5（2023）年推計）」。将来の高齢化と学齢人口の変化を見るため、表示用に高齢化率（2035・2050年）と子ども人口の変化へ要約して収録。福島県浜通り13市町村は個別推計値がありません。</span></li>
-              <li><strong>福祉施設地点（324,358地点）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土数値情報 P14（2023年度版）。単一ファイルの容量のため、地点と分類コードのみ収録し、施設名称は収録していません。長崎県分は営業目的の直接使用が不可との注記があり、統計の可視化用途です。</span></li>
-              <li><strong>医療機関地点（診療科つき、180,441地点）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土数値情報 P04（2020年度版）。通院の行き先を可視化するため地点のまま収録し、診療科と病床数をポップアップで表示します。休止中・企業内施設を含む場合があります。</span></li>
-              <li><strong>給油所地点（26,508地点）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土数値情報 P07。車社会の前提を可視化するため地点のまま収録。データ基準は2016年1月時点のため、現在の営業状況とは異なる場合があります。</span></li>
-              <li><strong>店舗のメッシュ集計（OSM）</strong><span class="st st-add">今回追加</span><br /><span class="src">OpenStreetMap（© OpenStreetMap contributors、ODbL）。買い物施設の密度を見るため、500mメッシュ別の店舗数集計を収録しています。あわせて今回、店舗の地点も他のデータと分けた専用の収録として地図の重ね表示に使うことにしました（© OpenStreetMap contributors、ODbL）。地方の個人商店は収録が薄く、経済センサスの密度指標との併用が今後の課題です。</span></li>
-              <li><strong>学習塾の事業所数</strong><span class="st st-add">今回追加</span><br /><span class="src">総務省・経済産業省 令和3年経済センサス‐活動調査（統計表ID 0004005687、e-Stat APIで取得）。産業小分類823「学習塾」の事業所数を1,653市区町村について収録しました。事業所数が0か、秘匿のため非公表かは原典にセルがなく判別できないため、該当する自治体は「未収録」と表示します。政令市は市全体と区の双方を収録し、区は区の値をそのまま使います。自治体詳細での表示のみで、計算には使っていません。</span></li>
-              <li><strong>児童生徒数の推移</strong><span class="st st-add">今回追加</span><br /><span class="src">文部科学省 学校基本調査 市町村別集計（e-Stat APIで取得）。2010〜2015年度の小学校児童数・中学校生徒数・合計と、2010→2015年度の増減率を1,756コードについて収録しました。市町村別集計がAPIで提供されるのは2010〜2015年度分のみで、最新は2015年度であり、近年の推移ではありません。政令市は区を合算した市全体の値で、区の自治体では市全体の値を表示します。自治体詳細での表示のみで、計算には使っていません。</span></li>
-              <li><strong>観光POIの集計（OSM）</strong><span class="st st-add">今回追加</span><br /><span class="src">OpenStreetMap（© OpenStreetMap contributors、ODbL、2026年12月1日時点の抽出）。観光の集まりを見るため、地点そのものは同梱せず、500mメッシュ別（23,603メッシュ）と市区町村別（1,800市区町村）の集計値のみを収録しています（宿泊系＝ホテル・ゲストハウス等、訪問系＝観光スポット・博物館等）。自治体詳細・メッシュ詳細と地図の塗り分けでの表示のみで、計算には使っていません。</span></li>
-              <li><strong>宿泊業・飲食サービス業の事業所数・従業者数</strong><span class="st st-add">今回追加</span><br /><span class="src">総務省・経済産業省 令和3年経済センサス‐活動調査（2021年、政府標準利用規約）。旅館，ホテル（産業小分類751）の事業所数・従業者数と、宿泊業，飲食サービス業の全産業に占める構成比（観光依存度の代理指標）を1,918コードについて収録しました。宿泊容量そのもの（客室数・収容人員）ではなく、事業所数・従業者数による代理指標です。自治体詳細での表示のみで、計算には使っていません。</span></li>
+              <li><strong>交通分担率</strong><span class="st st-add">追加収録</span><br /><span class="src">総務省 令和2年国勢調査 従業地・通学地による人口・就業状態等集計（統計表ID 0003454513、e-Stat APIで取得）。全市区町村版（1,916コード）に差し替え済みです。分担率は利用交通手段の種類数による排他区分（徒歩のみ／自家用車のみ等）で算出し、複数手段の併用は「2種類」「3種類以上」にまとめて数えるため、手段別の割合の合計は100%になります。従前の集計方法とは異なるため、値は従前の表示と単純に比較できません。「その他」は「その他のみ＋2種類利用＋3種類以上利用」の合算です。浜松市の新区（中央区・浜名区・天竜区）は市全体の値を引き継いで表示します。この差し替えに合わせてカードK3「車を手放すと困る」を再計算し、対象は1,880自治体に広がりました。</span></li>
+              <li><strong>過疎フラグ</strong><span class="st st-add">追加収録</span><br /><span class="src">総務省「過疎地域市町村等一覧（令和4年4月1日現在）」。現行一覧と突合してフラグ化しました（2017年基準の国土数値情報A17は使っていません）。令和4年以降の追加公示は未反映の可能性があります。</span></li>
+              <li><strong>DID（人口集中地区）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土数値情報 A16（2020年）。市街地かどうかを切り分けるため、ポリゴンは同梱せず市区町村集計（人口・面積・地区数）のみ収録。DIDのない市区町村は収録がありません。</span></li>
+              <li><strong>避難所・避難場所（199,434地点）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土地理院の全国CSV。緊急時の移動の場面を広げるため地点のまま収録。市町村が登録し公開に同意した施設のみで、未掲載の市町村があります。</span></li>
+              <li><strong>要配慮者の受入を明示した避難所（912市区町村・8,543地点）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土地理院「指定避難所データ」の「受入対象者」欄に要配慮者・高齢者・障害者等の記載がある地点を抽出して収録。福祉避難所の指定そのものではなく、自由記述からの抽出のため、記載のない自治体では実際より少なく表示されます。</span></li>
+              <li><strong>保育定員充足率</strong><span class="st st-add">追加収録</span><br /><span class="src">こども家庭庁「保育提供体制に関するダッシュボード」（2024年度）。待機児童だけでは見えない逼迫度を見るため、定員と利用児童数から充足率を算出。既存の令和7年4月1日の取りまとめとは年度が異なります。</span></li>
+              <li><strong>要介護・要支援認定率</strong><span class="st st-add">追加収録</span><br /><span class="src">厚生労働省「介護保険事業状況報告（令和6年度年報）」。自力移動が難しい層の厚みを見る指標として市区町村表のまま収録。介護保険広域連合など42保険者は市区町村に割り当てできず未収録です。</span></li>
+              <li><strong>人流（2019年・市区町村）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土交通省「全国の人流オープンデータ」。夜の滞在の薄さを見るため、コロナ期を避けて2019年の月別値を平均し、昼・深夜の滞在人口と発地別構成に要約して収録。データは2019〜2021年で更新が終了しています。</span></li>
+              <li><strong>人流（2019年・1kmメッシュ）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土交通省「全国の人流オープンデータ」1kmメッシュ別滞在人口。市区町村版と同じデータセットの1kmメッシュ版で、平日・休日×終日・昼・夜の1日平均滞在人口を収録し、昼夜の構造をメッシュ単位で見られるようにしました。500mメッシュは親の1kmメッシュの値を継承します。政府標準利用規約2.0準拠・CC BY互換。2019年は平常年として採用し、データは2019〜2021年で更新が終了しています。Agoop換算人口です。</span></li>
+              <li><strong>GTFS時間帯別集計（時間帯別の便数・始発・最終便）</strong><span class="st st-add">追加収録</span><br /><span class="src">既存のGTFS時刻表集計（便数・最終便・17時以降の便）からの二次集計です。GTFSデータリポジトリ経由のフィードから、代表的な平日（原則2026年11月25日、期間外は期間内の直近の平日）について自治体内の全停留所の出発本数を時間帯別（早朝・朝・昼・夕・夜）に数え、始発・最終便とあわせて784自治体分を収録しました（取得・集計日: 2026年12月3日）。鉄道は対象外です。時刻表のない自治体は未確認であり、便がないこととは異なります。</span></li>
+              <li><strong>道路交通センサス集計</strong><span class="st st-add">追加収録</span><br /><span class="src">令和3年度 全国道路・街路交通情勢調査。「車の流れは太いのに公共交通が薄い」地域を見るため、区間値を市区町村集計に落として収録（生の区間データは容量過大のため同梱しません）。5年に1回の調査です。</span></li>
+              <li><strong>学校区（メッシュ帰属版）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土数値情報 A27・A32（令和5年度版）。通学の区域判定に使うため、ポリゴンは同梱せず500mメッシュ中心点の帰属に変換。利用条件が「オープンデータ公開」の自治体のみ収録し、商用不可・再配布不可などの自治体は除外しています。</span></li>
+              <li><strong>土地利用（500m集計）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土数値情報 L03-b（2021年度版）。地域の性格を出すため、100mメッシュの種別を500mメッシュの構成比に集計。収録は居住のあるメッシュを中心とした範囲です。2021年度版は衛星画像の判読で旧版と単純比較はできません。</span></li>
+              <li><strong>ハザード（メッシュ集計）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土数値情報 A31b（洪水）・A33（土砂）・A40（津波浸水想定、県別最新版2016〜2024年度）・A49（高潮浸水想定区域、県別最新版2020〜2024年度）・A51（雨水出水（内水）浸水想定区域、2025年度版）。ポリゴンは全国で大容量のため同梱せず、メッシュ中心点の判定による集計値のみ収録。浸水深は原典の区分を上限値でそろえた統一ランク（1=0.3m未満〜9=20m以上）で示し、土砂は現象種別（急傾斜地の崩壊・土石流・地すべり）の内訳も収録しています。京都府の土砂分と、京都府・長崎県・愛媛県・和歌山県・新潟県の津波分は利用条件のため除外しています。高潮は整備済みの15都府県のみ、内水は内水ハザードマップ公表済みの市区町村のみです。データのないメッシュは、想定区域外か未整備か区別できません。</span></li>
+              <li><strong>社人研推計（5歳階級別）</strong><span class="st st-add">追加収録</span><br /><span class="src">国立社会保障・人口問題研究所「日本の地域別将来推計人口（令和5（2023）年推計）」。将来の高齢化と学齢人口の変化を見るため、表示用に高齢化率（2035・2050年）と子ども人口の変化へ要約して収録。福島県浜通り13市町村は個別推計値がありません。</span></li>
+              <li><strong>福祉施設地点（324,358地点）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土数値情報 P14（2023年度版）。単一ファイルの容量のため、地点と分類コードのみ収録し、施設名称は収録していません。長崎県分は営業目的の直接使用が不可との注記があり、統計の可視化用途です。</span></li>
+              <li><strong>医療機関地点（診療科つき、180,441地点）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土数値情報 P04（2020年度版）。通院の行き先を可視化するため地点のまま収録し、診療科と病床数をポップアップで表示します。休止中・企業内施設を含む場合があります。</span></li>
+              <li><strong>給油所地点（26,508地点）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土数値情報 P07。車社会の前提を可視化するため地点のまま収録。データ基準は2016年1月時点のため、現在の営業状況とは異なる場合があります。</span></li>
+              <li><strong>店舗のメッシュ集計（OSM）</strong><span class="st st-add">追加収録</span><br /><span class="src">OpenStreetMap（© OpenStreetMap contributors、ODbL）。買い物施設の密度を見るため、500mメッシュ別の店舗数集計を収録しています。店舗の地点も他のデータと分けた専用の収録として地図の重ね表示に使うことにしました（© OpenStreetMap contributors、ODbL）。地方の個人商店は収録が薄く、経済センサスの密度指標との併用が今後の課題です。</span></li>
+              <li><strong>学習塾の事業所数</strong><span class="st st-add">追加収録</span><br /><span class="src">総務省・経済産業省 令和3年経済センサス‐活動調査（統計表ID 0004005687、e-Stat APIで取得）。産業小分類823「学習塾」の事業所数を1,653市区町村について収録しました。事業所数が0か、秘匿のため非公表かは原典にセルがなく判別できないため、該当する自治体は「未収録」と表示します。政令市は市全体と区の双方を収録し、区は区の値をそのまま使います。自治体詳細での表示のみで、計算には使っていません。</span></li>
+              <li><strong>児童生徒数の推移</strong><span class="st st-add">追加収録</span><br /><span class="src">文部科学省 学校基本調査 市町村別集計（e-Stat APIで取得）。2010〜2015年度の小学校児童数・中学校生徒数・合計と、2010→2015年度の増減率を1,756コードについて収録しました。市町村別集計がAPIで提供されるのは2010〜2015年度分のみで、最新は2015年度であり、近年の推移ではありません。政令市は区を合算した市全体の値で、区の自治体では市全体の値を表示します。自治体詳細での表示のみで、計算には使っていません。</span></li>
+              <li><strong>観光POIの集計（OSM）</strong><span class="st st-add">追加収録</span><br /><span class="src">OpenStreetMap（© OpenStreetMap contributors、ODbL、2026年12月1日時点の抽出）。観光の集まりを見るため、地点そのものは同梱せず、500mメッシュ別（23,603メッシュ）と市区町村別（1,800市区町村）の集計値のみを収録しています（宿泊系＝ホテル・ゲストハウス等、訪問系＝観光スポット・博物館等）。自治体詳細・メッシュ詳細と地図の塗り分けでの表示のみで、計算には使っていません。</span></li>
+              <li><strong>宿泊業・飲食サービス業の事業所数・従業者数</strong><span class="st st-add">追加収録</span><br /><span class="src">総務省・経済産業省 令和3年経済センサス‐活動調査（2021年、政府標準利用規約）。旅館，ホテル（産業小分類751）の事業所数・従業者数と、宿泊業，飲食サービス業の全産業に占める構成比（観光依存度の代理指標）を1,918コードについて収録しました。宿泊容量そのもの（客室数・収容人員）ではなく、事業所数・従業者数による代理指標です。自治体詳細での表示のみで、計算には使っていません。</span></li>
               <li><strong>簡易100mメッシュ人口</strong><span class="st st-out">未収録（加工待ち）</span><br /><span class="src">地域・交通データ研究所（CC BY 4.0）。500mより細かい人口として取得済みですが、原データが158MBあり単一ファイルに載らないため、市区町村・メッシュ集計への加工が前提の次工程です。16市区町村分は配布サーバにファイルがなく欠落しています。</span></li>
-              <li><strong>地理院タイル（背景地図）・重ねるハザードマップ（ハザード重ね）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土地理院の地理院タイル（標準地図・淡色地図）と、ハザードマップポータルサイト「重ねるハザードマップ」のタイル（洪水・高潮・津波・土砂・雪崩）。同梱データではなく、Web版でのみ外部から読み込んで地図の背景・重ねとして表示します（ダウンロード版では表示しません）。地図の操作で「なし」を選んでいるときは、外部への読み込みは発生しません。</span></li>
-              <li><strong>GTFS-RT（リアルタイム運行情報）のリンク案内</strong><span class="st st-add">今回追加</span><br /><span class="src">GTFSデータリポジトリ（gtfs-data.jp）のカタログで確認した、GTFS-RT（車両位置・遅延・運休など）を公開している50フィード・33事業者の一覧（事業者名とリンク先のみを同梱）。配信側にCORSの設定がないためアプリ内には読み込まず、自治体詳細のGTFSの節で、対応する事業者の公式サイトとデータへのリンクを案内するだけにしています（Web版のみ）。</span></li>
-              <li><strong>暮らしの実態指標（独自指標）</strong><span class="st st-add">今回追加</span><br /><span class="src">このアプリに収録済みのオープンデータ（人口メッシュ・国勢調査・保育・介護・交通分担率など）だけから、表示時に計算する相対指標です。新規の外部データは収録していません。6カテゴリー・18指標を全国分布のパーセンタイルに換算し、「高いほど実態が良い」向きに揃えて平均したもので、既存の地域幸福度指標の値や順位を取り込んだものではありません。住民の実感（主観的な満足度）については、内閣府「満足度・生活の質に関する調査」に都道府県別の公表データが存在しないため未収録で、全国平均だけを参考値として示します。</span></li>
-              <li><strong>高校等・特別支援学校の地点（6,290地点）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土数値情報 P29 学校（2023年度版、2026年9月修正版）。高等学校・中等教育学校・高等専門学校（5,061地点）と特別支援学校（1,229地点）を、小・中学校と同じ地点レイヤーに追加しました。あわせて課題カードF4「高校が遠くて通学が大変」を新設しています。学校名の検索索引には含めていません（索引の再構築は次回）。</span></li>
-              <li><strong>夫婦とも65歳以上の世帯</strong><span class="st st-add">今回追加</span><br /><span class="src">総務省「令和2年国勢調査 人口等基本集計」第33-2表。老老介護の受け皿を考える材料として、夫婦のみ世帯のうち夫婦とも65歳以上の世帯数と割合を、自治体詳細の表示のみで収録しました（診断・カードには使っていません）。2025年国勢調査にも同等の表（第38-2表）があり、次の差し替え候補です。</span></li>
-              <li><strong>学齢別の子どもの数（2025年）</strong><span class="st st-add">今回追加</span><br /><span class="src">総務省「令和7年国勢調査 人口等基本集計」第2-5表の年齢各歳から、就学前・小学生・中学生・高校生の区分で集計した実数です。これまでの5歳階級による目安と違い、学齢に沿った正確な人数が分かります。表示のみで、計算には使っていません。</span></li>
-              <li><strong>転入・転出（2025年）</strong><span class="st st-add">今回追加</span><br /><span class="src">総務省「住民基本台帳人口移動報告」2025年。市区町村別の転入・転出者数と、10〜20代の内訳を収録しました。年齢は10歳階級のため、15〜29歳ちょうどの集計はできません。表示のみで、計算には使っていません。</span></li>
-              <li><strong>交通空白の公式リスト（参照表示）</strong><span class="st st-add">今回追加</span><br /><span class="src">国土交通省の公式リスト（令和8年5月15日集計、2,740地区・892市区町村）を自治体単位で照合し、全地区数を原典と一致させて収録しました。自治体の判断に基づくリストで、このアプリの空白判定とは定義が違うため、別枠の参照表示とし、公開用スコア・診断・カードには使っていません。</span></li>
-              <li><strong>表層地盤の揺れやすさ（J-SHIS）</strong><span class="st st-add">今回追加</span><br /><span class="src">防災科学技術研究所 J-SHIS 表層地盤データ（250mメッシュ、バージョン4）。利用規約を確認し、生データ（メッシュ値そのもの）は収録せず、自治体単位の集計値（人口のあるメッシュでの増幅率の平均と、1.5以上のメッシュの割合）だけを収録しました。以前は線引きの懸念から見送っていましたが、集計値のみの形態で採用に切り替えました。表層地盤データの参考文献は若松・松岡（2020）ほか、増幅率の算定は藤本・翠川（2006）によります。</span></li>
-              <li><strong>店舗・警察署などの地点（OSM）</strong><span class="st st-add">今回追加</span><br /><span class="src">OpenStreetMap（© OpenStreetMap contributors、ODbL、2026年12月1日時点の抽出）。スーパー・コンビニ・ドラッグストア等の買い物の地点と、警察署・交番・駐在所、図書館の地点を、他のデータと分けた専用の収録として地図の重ね表示に使います。地点はノード（点）として登録されたものが対象で、建物の面として登録された店舗は含まれません。STANDARD版では地点ではなく件数だけを表示します。</span></li>
-              <li><strong>教養・技能教授業の事業所数</strong><span class="st st-add">今回追加</span><br /><span class="src">総務省・経済産業省 令和3年経済センサス‐活動調査 第9-1A表。学習塾以外の習い事（音楽・書道・外国語会話・スポーツ教室などを含む産業小分類824）の事業所数を、学習塾と同じ作法で収録しました。地点データは無料で再配布できるものが確認できなかったため、件数のみです。</span></li>
-              <li><strong>交通事故の件数（全年齢の集計）</strong><span class="st st-add">今回追加</span><br /><span class="src">警察庁「交通事故統計情報のオープンデータ」本票（2023〜2025年、885,845件）から、全年齢の事故件数を自治体別と1kmメッシュ別に集計して収録しました。件数は都市部ほど多くなるため、危険度の比較には使わず、事実の件数としてのみ表示します。</span></li>
+              <li><strong>地理院タイル（背景地図）・重ねるハザードマップ（ハザード重ね）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土地理院の地理院タイル（標準地図・淡色地図）と、ハザードマップポータルサイト「重ねるハザードマップ」のタイル（洪水・高潮・津波・土砂・雪崩）。同梱データではなく、Web版でのみ外部から読み込んで地図の背景・重ねとして表示します（ダウンロード版では表示しません）。地図の操作で「なし」を選んでいるときは、外部への読み込みは発生しません。</span></li>
+              <li><strong>GTFS-RT（リアルタイム運行情報）のリンク案内</strong><span class="st st-add">追加収録</span><br /><span class="src">GTFSデータリポジトリ（gtfs-data.jp）のカタログで確認した、GTFS-RT（車両位置・遅延・運休など）を公開している50フィード・33事業者の一覧（事業者名とリンク先のみを同梱）。配信側にCORSの設定がないためアプリ内には読み込まず、自治体詳細のGTFSの節で、対応する事業者の公式サイトとデータへのリンクを案内するだけにしています（Web版のみ）。</span></li>
+              <li><strong>暮らしの実態指標（独自指標）</strong><span class="st st-add">追加収録</span><br /><span class="src">このアプリに収録済みのオープンデータ（人口メッシュ・国勢調査・保育・介護・交通分担率など）だけから、表示時に計算する相対指標です。新規の外部データは収録していません。6カテゴリー・18指標を全国分布のパーセンタイルに換算し、「高いほど実態が良い」向きに揃えて平均したもので、既存の地域幸福度指標の値や順位を取り込んだものではありません。住民の実感（主観的な満足度）については、内閣府「満足度・生活の質に関する調査」に都道府県別の公表データが存在しないため未収録で、全国平均だけを参考値として示します。</span></li>
+              <li><strong>高校等・特別支援学校の地点（6,290地点）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土数値情報 P29 学校（2023年度版、2026年9月修正版）。高等学校・中等教育学校・高等専門学校（5,061地点）と特別支援学校（1,229地点）を、小・中学校と同じ地点レイヤーに追加しました。あわせて課題カードF4「高校が遠くて通学が大変」を新設しています。学校名の検索索引には含めていません。</span></li>
+              <li><strong>夫婦とも65歳以上の世帯</strong><span class="st st-add">追加収録</span><br /><span class="src">総務省「令和2年国勢調査 人口等基本集計」第33-2表。老老介護の受け皿を考える材料として、夫婦のみ世帯のうち夫婦とも65歳以上の世帯数と割合を、自治体詳細の表示のみで収録しました（診断・カードには使っていません）。2025年国勢調査にも同等の表（第38-2表）があり、次の差し替え候補です。</span></li>
+              <li><strong>学齢別の子どもの数（2025年）</strong><span class="st st-add">追加収録</span><br /><span class="src">総務省「令和7年国勢調査 人口等基本集計」第2-5表の年齢各歳から、就学前・小学生・中学生・高校生の区分で集計した実数です。これまでの5歳階級による目安と違い、学齢に沿った正確な人数が分かります。表示のみで、計算には使っていません。</span></li>
+              <li><strong>転入・転出（2025年）</strong><span class="st st-add">追加収録</span><br /><span class="src">総務省「住民基本台帳人口移動報告」2025年。市区町村別の転入・転出者数と、10〜20代の内訳を収録しました。年齢は10歳階級のため、15〜29歳ちょうどの集計はできません。表示のみで、計算には使っていません。</span></li>
+              <li><strong>交通空白の公式リスト（参照表示）</strong><span class="st st-add">追加収録</span><br /><span class="src">国土交通省の公式リスト（令和8年5月15日集計、2,740地区・892市区町村）を自治体単位で照合し、全地区数を原典と一致させて収録しました。自治体の判断に基づくリストで、このアプリの空白判定とは定義が違うため、別枠の参照表示とし、公開用スコア・診断・カードには使っていません。</span></li>
+              <li><strong>表層地盤の揺れやすさ（J-SHIS）</strong><span class="st st-add">追加収録</span><br /><span class="src">防災科学技術研究所 J-SHIS 表層地盤データ（250mメッシュ、バージョン4）。利用規約を確認し、生データ（メッシュ値そのもの）は収録せず、自治体単位の集計値（人口のあるメッシュでの増幅率の平均と、1.5以上のメッシュの割合）だけを収録しました。以前は線引きの懸念から見送っていましたが、集計値のみの形態で採用に切り替えました。表層地盤データの参考文献は若松・松岡（2020）ほか、増幅率の算定は藤本・翠川（2006）によります。</span></li>
+              <li><strong>店舗・警察署などの地点（OSM）</strong><span class="st st-add">追加収録</span><br /><span class="src">OpenStreetMap（© OpenStreetMap contributors、ODbL、2026年12月1日時点の抽出）。スーパー・コンビニ・ドラッグストア等の買い物の地点と、警察署・交番・駐在所、図書館の地点を、他のデータと分けた専用の収録として地図の重ね表示に使います。地点はノード（点）として登録されたものが対象で、建物の面として登録された店舗は含まれません。STANDARD版では地点ではなく件数だけを表示します。</span></li>
+              <li><strong>教養・技能教授業の事業所数</strong><span class="st st-add">追加収録</span><br /><span class="src">総務省・経済産業省 令和3年経済センサス‐活動調査 第9-1A表。学習塾以外の習い事（音楽・書道・外国語会話・スポーツ教室などを含む産業小分類824）の事業所数を、学習塾と同じ作法で収録しました。地点データは無料で再配布できるものが確認できなかったため、件数のみです。</span></li>
+              <li><strong>交通事故の件数（全年齢の集計）</strong><span class="st st-add">追加収録</span><br /><span class="src">警察庁「交通事故統計情報のオープンデータ」本票（2023〜2025年、885,845件）から、全年齢の事故件数を自治体別と1kmメッシュ別に集計して収録しました。件数は都市部ほど多くなるため、危険度の比較には使わず、事実の件数としてのみ表示します。</span></li>
             </ul>
             <h4 style="margin: 1rem 0 0.25rem; font-size: 0.875rem">探したが入れなかったデータ</h4>
             <ul class="ledger-list">
@@ -1599,7 +1601,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               <li>主要道路: 国土数値情報 道路データ（国土交通省、2024年度版）を加工して作成（CC BY 4.0）。高速自動車国道等・国道・都道府県道のみで、市区町村道などの生活道路は含みません。形状は表示用に簡略化しています。県境付近では、振り分けの都合で隣県の道路が一部混入・欠落する場合があります。</li>
               <li>町名: 位置参照情報（国土交通省、令和7年版）の大字・町丁目レベルの代表点です。代表点は区域の代表位置であり、境界ではありません。</li>
               <li>郵便番号と自治体の対応: 日本郵便「郵便番号データ」（2026年10月30日更新分）から作成した対応表（120,725件）を同梱しています。複数の自治体にまたがる郵便番号（134件）は、最も多く含まれる自治体に寄せています。郵便番号からは自治体までが分かり、町域までは特定しません。</li>
-              <li>検索の索引: 学校31,225件・駅9,680件・保育所等／児童館54,465件の名称と地点を、同梱データ（学校はP29-13、駅はN02-24、保育所等・児童館はP14）から索引化しています。</li>
+              <li>検索の索引: 学校42,896件・駅9,680件・保育所等／児童館54,465件の名称と地点を、同梱データ（学校はP29（2023年度版）、駅はN02-24、保育所等・児童館はP14）から索引化しています。</li>
               <li>条件のしきい値と診断の全国位置: 全国の自治体分布から計算した四分位（上位・下位25%）と10%ごとの区切り値を同梱し、実行時に照合しています。17時以降のバスの自治体集計は、GTFS節のメッシュ別便数から「人口のあるメッシュのうち最寄り停留所の17時以降の便が0本のメッシュの割合」として計算しています。</li>
               <li>交通分担率: 総務省 令和2年国勢調査 従業地・通学地による人口・就業状態等集計「利用交通手段の種類数・利用交通手段，常住地又は従業地・通学地別通勤者・通学者数（15歳以上）」（統計表ID 0003454513、e-Stat APIで取得）。常住地ベースの通勤・通学者（15歳以上）について、利用交通手段の種類数による排他区分（徒歩のみ／自家用車のみ等）の人数から分担率を算出しています。複数手段の併用は「2種類」「3種類以上」にまとめるため、手段別の合計は100%になります。「その他」は「その他のみ＋2種類利用＋3種類以上利用」の合算です。全市区町村を収録し、浜松市の新区は市全体の値を引き継いでいます。</li>
               <li>学習塾の事業所数: 総務省・経済産業省 令和3年経済センサス‐活動調査「産業(小分類)別全事業所数－全国、都道府県、市区町村」（統計表ID 0004005687、e-Stat APIで取得）。産業小分類823「学習塾」の事業所数です。原典にセルがない自治体（事業所数が0か、秘匿のため非公表かは判別できません）は未収録として表示します。</li>
@@ -1700,8 +1702,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
     <!-- ================= 同梱データ（gzip + Base64） ================= -->
         <script>
       // データパック対応表（チャンクID -> ハッシュ付きファイル名）
-      window.__PACK_FILES = {"chunk-meta":"chunk-meta.2ad181d1.gz","chunk-bounds":"chunk-bounds.62a57494.gz","chunk-gtfs":"chunk-gtfs.eade7c79.gz","chunk-gtfsrt":"chunk-gtfsrt.3f9dcd10.gz","chunk-det-01":"chunk-det-01.ebbc30ba.gz","chunk-det-02":"chunk-det-02.c665f871.gz","chunk-det-03":"chunk-det-03.521b676d.gz","chunk-det-04":"chunk-det-04.d7e8c8ed.gz","chunk-det-05":"chunk-det-05.7a209020.gz","chunk-det-06":"chunk-det-06.305d06ab.gz","chunk-det-07":"chunk-det-07.5529dc86.gz","chunk-det-08":"chunk-det-08.850b7bf0.gz","chunk-det-09":"chunk-det-09.d4505515.gz","chunk-det-10":"chunk-det-10.79a48381.gz","chunk-det-11":"chunk-det-11.935ef158.gz","chunk-det-12":"chunk-det-12.b30a510b.gz","chunk-det-13":"chunk-det-13.ed02c5de.gz","chunk-det-14":"chunk-det-14.bc977135.gz","chunk-det-15":"chunk-det-15.54820bd1.gz","chunk-det-16":"chunk-det-16.f1c150cd.gz","chunk-det-17":"chunk-det-17.fc74fe47.gz","chunk-det-18":"chunk-det-18.78dca622.gz","chunk-det-19":"chunk-det-19.cf2fb3e5.gz","chunk-det-20":"chunk-det-20.91bd4742.gz","chunk-det-21":"chunk-det-21.01bd0132.gz","chunk-det-22":"chunk-det-22.3576d3a5.gz","chunk-det-23":"chunk-det-23.e1775e42.gz","chunk-det-24":"chunk-det-24.f085bb4f.gz","chunk-det-25":"chunk-det-25.e8a3029d.gz","chunk-det-26":"chunk-det-26.16fff75b.gz","chunk-det-27":"chunk-det-27.abdb9669.gz","chunk-det-28":"chunk-det-28.539cf1de.gz","chunk-det-29":"chunk-det-29.4d89a55a.gz","chunk-det-30":"chunk-det-30.1ff324bb.gz","chunk-det-31":"chunk-det-31.6625f10d.gz","chunk-det-32":"chunk-det-32.2f2625dd.gz","chunk-det-33":"chunk-det-33.874686de.gz","chunk-det-34":"chunk-det-34.d5997b9b.gz","chunk-det-35":"chunk-det-35.68b4846d.gz","chunk-det-36":"chunk-det-36.b2459afc.gz","chunk-det-37":"chunk-det-37.0087d13a.gz","chunk-det-38":"chunk-det-38.dd6ee390.gz","chunk-det-39":"chunk-det-39.d389fb43.gz","chunk-det-40":"chunk-det-40.41520b66.gz","chunk-det-41":"chunk-det-41.36c00bbc.gz","chunk-det-42":"chunk-det-42.b5084128.gz","chunk-det-43":"chunk-det-43.70cd2549.gz","chunk-det-44":"chunk-det-44.a1b29fdf.gz","chunk-det-45":"chunk-det-45.08b6230e.gz","chunk-det-46":"chunk-det-46.87abe487.gz","chunk-det-47":"chunk-det-47.b4dbfb79.gz","chunk-rich-01":"chunk-rich-01.29067896.gz","chunk-rich-02":"chunk-rich-02.68611ae3.gz","chunk-rich-03":"chunk-rich-03.0bb2325b.gz","chunk-rich-04":"chunk-rich-04.894250d7.gz","chunk-rich-05":"chunk-rich-05.9c257b4d.gz","chunk-rich-06":"chunk-rich-06.d4548b13.gz","chunk-rich-07":"chunk-rich-07.4eccec3b.gz","chunk-rich-08":"chunk-rich-08.eb9e272c.gz","chunk-rich-09":"chunk-rich-09.6b80d52f.gz","chunk-rich-10":"chunk-rich-10.afe96d5b.gz","chunk-rich-11":"chunk-rich-11.d45dc412.gz","chunk-rich-12":"chunk-rich-12.a9f53dcb.gz","chunk-rich-13":"chunk-rich-13.ec0a14e9.gz","chunk-rich-14":"chunk-rich-14.ff939eed.gz","chunk-rich-15":"chunk-rich-15.fe028b46.gz","chunk-rich-16":"chunk-rich-16.eb83aaa8.gz","chunk-rich-17":"chunk-rich-17.e327e9de.gz","chunk-rich-18":"chunk-rich-18.cfc62967.gz","chunk-rich-19":"chunk-rich-19.14ac206c.gz","chunk-rich-20":"chunk-rich-20.b1376756.gz","chunk-rich-21":"chunk-rich-21.74ddadd3.gz","chunk-rich-22":"chunk-rich-22.4cbadbbe.gz","chunk-rich-23":"chunk-rich-23.ffd3a409.gz","chunk-rich-24":"chunk-rich-24.9ac27b4d.gz","chunk-rich-25":"chunk-rich-25.9c4fdb33.gz","chunk-rich-26":"chunk-rich-26.426fba20.gz","chunk-rich-27":"chunk-rich-27.248e0f82.gz","chunk-rich-28":"chunk-rich-28.1ed08016.gz","chunk-rich-29":"chunk-rich-29.79a052e1.gz","chunk-rich-30":"chunk-rich-30.a43ddc32.gz","chunk-rich-31":"chunk-rich-31.db3ef478.gz","chunk-rich-32":"chunk-rich-32.f14f141f.gz","chunk-rich-33":"chunk-rich-33.f3f3d9b9.gz","chunk-rich-34":"chunk-rich-34.2c1e1de6.gz","chunk-rich-35":"chunk-rich-35.2915f4b2.gz","chunk-rich-36":"chunk-rich-36.f96bf2f6.gz","chunk-rich-37":"chunk-rich-37.05f8de1f.gz","chunk-rich-38":"chunk-rich-38.7504041d.gz","chunk-rich-39":"chunk-rich-39.bfddd6ae.gz","chunk-rich-40":"chunk-rich-40.53aec985.gz","chunk-rich-41":"chunk-rich-41.6fbf5ea2.gz","chunk-rich-42":"chunk-rich-42.10d3eacc.gz","chunk-rich-43":"chunk-rich-43.86406a34.gz","chunk-rich-44":"chunk-rich-44.36755db8.gz","chunk-rich-45":"chunk-rich-45.6aab7fe9.gz","chunk-rich-46":"chunk-rich-46.fd13f654.gz","chunk-rich-47":"chunk-rich-47.e39dcdfa.gz","chunk-calc":"chunk-calc.27639443.gz","chunk-extra":"chunk-extra.39c11887.gz","chunk-issues":"chunk-issues.7ec073c3.gz","chunk-pro-overview":"chunk-pro-overview.5da58281.gz","chunk-pro-01":"chunk-pro-01.8aed0afe.gz","chunk-pro-02":"chunk-pro-02.a42dac0f.gz","chunk-pro-03":"chunk-pro-03.9d5033dd.gz","chunk-pro-04":"chunk-pro-04.69dfc9b3.gz","chunk-pro-05":"chunk-pro-05.217c377c.gz","chunk-pro-06":"chunk-pro-06.5039aca1.gz","chunk-pro-07":"chunk-pro-07.a99195fa.gz","chunk-pro-08":"chunk-pro-08.a18994b6.gz","chunk-pro-09":"chunk-pro-09.a8010b24.gz","chunk-pro-10":"chunk-pro-10.bfc226b9.gz","chunk-pro-11":"chunk-pro-11.981e9ecb.gz","chunk-pro-12":"chunk-pro-12.cb157199.gz","chunk-pro-13":"chunk-pro-13.c238e33b.gz","chunk-pro-14":"chunk-pro-14.fd409eee.gz","chunk-pro-15":"chunk-pro-15.40c5f7cb.gz","chunk-pro-16":"chunk-pro-16.fac206e4.gz","chunk-pro-17":"chunk-pro-17.660b0511.gz","chunk-pro-18":"chunk-pro-18.e7b8cd29.gz","chunk-pro-19":"chunk-pro-19.cf46d223.gz","chunk-pro-20":"chunk-pro-20.82c88d3a.gz","chunk-pro-21":"chunk-pro-21.8f53269e.gz","chunk-pro-22":"chunk-pro-22.d7345166.gz","chunk-pro-23":"chunk-pro-23.cef39a84.gz","chunk-pro-24":"chunk-pro-24.118fb905.gz","chunk-pro-25":"chunk-pro-25.a25de5e1.gz","chunk-pro-26":"chunk-pro-26.676be6c6.gz","chunk-pro-27":"chunk-pro-27.bb9ffdf4.gz","chunk-pro-28":"chunk-pro-28.c77671c9.gz","chunk-pro-29":"chunk-pro-29.fc942b51.gz","chunk-pro-30":"chunk-pro-30.d64a300d.gz","chunk-pro-31":"chunk-pro-31.d714215f.gz","chunk-pro-32":"chunk-pro-32.b502b936.gz","chunk-pro-33":"chunk-pro-33.fc8904a4.gz","chunk-pro-34":"chunk-pro-34.fce14522.gz","chunk-pro-35":"chunk-pro-35.0042a7c3.gz","chunk-pro-36":"chunk-pro-36.f590db1d.gz","chunk-pro-37":"chunk-pro-37.8d3fd1f0.gz","chunk-pro-38":"chunk-pro-38.c9cdd630.gz","chunk-pro-39":"chunk-pro-39.9d3ac101.gz","chunk-pro-40":"chunk-pro-40.feb5b962.gz","chunk-pro-41":"chunk-pro-41.68cbb882.gz","chunk-pro-42":"chunk-pro-42.9017c44d.gz","chunk-pro-43":"chunk-pro-43.ada77d0a.gz","chunk-pro-44":"chunk-pro-44.2ae90d82.gz","chunk-pro-45":"chunk-pro-45.81ddc8a1.gz","chunk-pro-46":"chunk-pro-46.3fbf392c.gz","chunk-pro-47":"chunk-pro-47.9b35129f.gz","chunk-add-city":"chunk-add-city.092d52a1.gz","chunk-add-sheltercare":"chunk-add-sheltercare.9a8f1a3a.gz","chunk-add-mesh":"chunk-add-mesh.f4bcc439.gz","chunk-add-school":"chunk-add-school.f08b4407.gz","chunk-add-landuse":"chunk-add-landuse.dda3db28.gz","chunk-add-welfare":"chunk-add-welfare.0c9f4f3d.gz","chunk-addfac-01":"chunk-addfac-01.048373fd.gz","chunk-addfac-02":"chunk-addfac-02.9283c477.gz","chunk-addfac-03":"chunk-addfac-03.ef74b4f6.gz","chunk-addfac-04":"chunk-addfac-04.200371d7.gz","chunk-addfac-05":"chunk-addfac-05.cb2a730d.gz","chunk-addfac-06":"chunk-addfac-06.ce82bd75.gz","chunk-addfac-07":"chunk-addfac-07.eff2e227.gz","chunk-addfac-08":"chunk-addfac-08.c0530c1f.gz","chunk-addfac-09":"chunk-addfac-09.a795d6ce.gz","chunk-addfac-10":"chunk-addfac-10.a5b30a04.gz","chunk-addfac-11":"chunk-addfac-11.9346a5e5.gz","chunk-addfac-12":"chunk-addfac-12.3d88d94a.gz","chunk-addfac-13":"chunk-addfac-13.e3c887bb.gz","chunk-addfac-14":"chunk-addfac-14.ace1b32d.gz","chunk-addfac-15":"chunk-addfac-15.bd8f4d00.gz","chunk-addfac-16":"chunk-addfac-16.1d19eb04.gz","chunk-addfac-17":"chunk-addfac-17.a72ecb85.gz","chunk-addfac-18":"chunk-addfac-18.ed016a8b.gz","chunk-addfac-19":"chunk-addfac-19.3b603693.gz","chunk-addfac-20":"chunk-addfac-20.b38d2c42.gz","chunk-addfac-21":"chunk-addfac-21.70d7c378.gz","chunk-addfac-22":"chunk-addfac-22.7e0950ee.gz","chunk-addfac-23":"chunk-addfac-23.2a10a690.gz","chunk-addfac-24":"chunk-addfac-24.eae18aa5.gz","chunk-addfac-25":"chunk-addfac-25.84b86b49.gz","chunk-addfac-26":"chunk-addfac-26.fb915f65.gz","chunk-addfac-27":"chunk-addfac-27.070f5c0b.gz","chunk-addfac-28":"chunk-addfac-28.0308eb38.gz","chunk-addfac-29":"chunk-addfac-29.8dd4a06a.gz","chunk-addfac-30":"chunk-addfac-30.65f25f5e.gz","chunk-addfac-31":"chunk-addfac-31.708213b5.gz","chunk-addfac-32":"chunk-addfac-32.c70b2304.gz","chunk-addfac-33":"chunk-addfac-33.3afeb850.gz","chunk-addfac-34":"chunk-addfac-34.de2b02e2.gz","chunk-addfac-35":"chunk-addfac-35.c1e5b116.gz","chunk-addfac-36":"chunk-addfac-36.5731ae5f.gz","chunk-addfac-37":"chunk-addfac-37.7d6acc3a.gz","chunk-addfac-38":"chunk-addfac-38.010f8a0e.gz","chunk-addfac-39":"chunk-addfac-39.dedf91c6.gz","chunk-addfac-40":"chunk-addfac-40.7d4a09cb.gz","chunk-addfac-41":"chunk-addfac-41.b6e55541.gz","chunk-addfac-42":"chunk-addfac-42.a6a17fee.gz","chunk-addfac-43":"chunk-addfac-43.1aa2f010.gz","chunk-addfac-44":"chunk-addfac-44.ff84442a.gz","chunk-addfac-45":"chunk-addfac-45.0e05920c.gz","chunk-addfac-46":"chunk-addfac-46.387a4567.gz","chunk-addfac-47":"chunk-addfac-47.730e0973.gz","chunk-cards":"chunk-cards.14dc77b7.gz","chunk-bus-01":"chunk-bus-01.0d4efe51.gz","chunk-bus-02":"chunk-bus-02.a6a9d374.gz","chunk-bus-03":"chunk-bus-03.d53894b4.gz","chunk-bus-04":"chunk-bus-04.8699fffe.gz","chunk-bus-05":"chunk-bus-05.4f9bfdcf.gz","chunk-bus-06":"chunk-bus-06.96cfe318.gz","chunk-bus-07":"chunk-bus-07.9d39293a.gz","chunk-bus-08":"chunk-bus-08.7cf42015.gz","chunk-bus-09":"chunk-bus-09.6d1a490e.gz","chunk-bus-10":"chunk-bus-10.2165e654.gz","chunk-bus-11":"chunk-bus-11.0e244071.gz","chunk-bus-12":"chunk-bus-12.6c108f00.gz","chunk-bus-13":"chunk-bus-13.d3d9d0c0.gz","chunk-bus-14":"chunk-bus-14.dd699bd4.gz","chunk-bus-15":"chunk-bus-15.96e39029.gz","chunk-bus-16":"chunk-bus-16.1a9d2eee.gz","chunk-bus-17":"chunk-bus-17.e5dc51f2.gz","chunk-bus-18":"chunk-bus-18.d7c77ead.gz","chunk-bus-19":"chunk-bus-19.2518b0b6.gz","chunk-bus-20":"chunk-bus-20.b85d6b82.gz","chunk-bus-21":"chunk-bus-21.68d2e8be.gz","chunk-bus-22":"chunk-bus-22.2777275e.gz","chunk-bus-23":"chunk-bus-23.bd33b061.gz","chunk-bus-24":"chunk-bus-24.f29ad208.gz","chunk-bus-25":"chunk-bus-25.23a2cb08.gz","chunk-bus-26":"chunk-bus-26.1790e6c0.gz","chunk-bus-27":"chunk-bus-27.91e8822c.gz","chunk-bus-28":"chunk-bus-28.f3b63d88.gz","chunk-bus-29":"chunk-bus-29.4bd37ff0.gz","chunk-bus-30":"chunk-bus-30.42960322.gz","chunk-bus-33":"chunk-bus-33.03abd585.gz","chunk-bus-34":"chunk-bus-34.8667278a.gz","chunk-bus-36":"chunk-bus-36.1e6efebb.gz","chunk-bus-37":"chunk-bus-37.2c2edcc7.gz","chunk-bus-38":"chunk-bus-38.9c8c8c88.gz","chunk-bus-39":"chunk-bus-39.88cce696.gz","chunk-bus-40":"chunk-bus-40.d0bee1d9.gz","chunk-bus-41":"chunk-bus-41.6dfbe30b.gz","chunk-bus-42":"chunk-bus-42.0589c7dd.gz","chunk-bus-43":"chunk-bus-43.02967dd1.gz","chunk-bus-44":"chunk-bus-44.9e236778.gz","chunk-bus-47":"chunk-bus-47.10cf3e63.gz","chunk-rail-01":"chunk-rail-01.b8d486a3.gz","chunk-rail-02":"chunk-rail-02.926d65aa.gz","chunk-rail-03":"chunk-rail-03.d5237425.gz","chunk-rail-04":"chunk-rail-04.95aa4567.gz","chunk-rail-05":"chunk-rail-05.d6f196bf.gz","chunk-rail-06":"chunk-rail-06.de14f0af.gz","chunk-rail-07":"chunk-rail-07.6c36b8bd.gz","chunk-rail-08":"chunk-rail-08.a8359fff.gz","chunk-rail-09":"chunk-rail-09.ee994eb6.gz","chunk-rail-10":"chunk-rail-10.bfa061a5.gz","chunk-rail-11":"chunk-rail-11.534149fe.gz","chunk-rail-12":"chunk-rail-12.577ae479.gz","chunk-rail-13":"chunk-rail-13.067d1ffc.gz","chunk-rail-14":"chunk-rail-14.1f20323c.gz","chunk-rail-15":"chunk-rail-15.f32503dc.gz","chunk-rail-16":"chunk-rail-16.efe8a77e.gz","chunk-rail-17":"chunk-rail-17.f3da723c.gz","chunk-rail-18":"chunk-rail-18.257dba3a.gz","chunk-rail-19":"chunk-rail-19.92058bb3.gz","chunk-rail-20":"chunk-rail-20.bc9fa8ed.gz","chunk-rail-21":"chunk-rail-21.09a9b3bf.gz","chunk-rail-22":"chunk-rail-22.317cd53c.gz","chunk-rail-23":"chunk-rail-23.e86006a6.gz","chunk-rail-24":"chunk-rail-24.38506758.gz","chunk-rail-25":"chunk-rail-25.8858a074.gz","chunk-rail-26":"chunk-rail-26.a449ee1e.gz","chunk-rail-27":"chunk-rail-27.a2e254d1.gz","chunk-rail-28":"chunk-rail-28.17daf047.gz","chunk-rail-29":"chunk-rail-29.2b17bf1a.gz","chunk-rail-30":"chunk-rail-30.5439f180.gz","chunk-rail-31":"chunk-rail-31.a75c71d4.gz","chunk-rail-32":"chunk-rail-32.87b01932.gz","chunk-rail-33":"chunk-rail-33.a16ef8f6.gz","chunk-rail-34":"chunk-rail-34.d9417d2a.gz","chunk-rail-35":"chunk-rail-35.6614f829.gz","chunk-rail-36":"chunk-rail-36.39f4cf7a.gz","chunk-rail-37":"chunk-rail-37.89d6b4f9.gz","chunk-rail-38":"chunk-rail-38.cfca7d11.gz","chunk-rail-39":"chunk-rail-39.56ab1589.gz","chunk-rail-40":"chunk-rail-40.39d98e14.gz","chunk-rail-41":"chunk-rail-41.93b7b50c.gz","chunk-rail-42":"chunk-rail-42.be872771.gz","chunk-rail-43":"chunk-rail-43.54970482.gz","chunk-rail-44":"chunk-rail-44.a30c6b91.gz","chunk-rail-45":"chunk-rail-45.4f6f1db8.gz","chunk-rail-46":"chunk-rail-46.4a34a086.gz","chunk-rail-47":"chunk-rail-47.2105db08.gz","chunk-rail-overview":"chunk-rail-overview.f5cf5708.gz"};
-      window.__PACK_INTEGRITY = {"chunk-meta":"2ad181d1da79e64001cb0628001033f83540d7861cfc42686be4a31f27297100","chunk-bounds":"62a57494ed3a01f8fce1295c0dc56fd5f5eeb149f05a917140f7e941a09cc6fc","chunk-gtfs":"eade7c794b081954073b29cce1934f3ec38558d41f4225d4fb18a7b68b69061e","chunk-gtfsrt":"3f9dcd10be6883885fb4fffbc653235761a90d2049ad3c0bc1a0a6a35a67c2ab","chunk-det-01":"ebbc30ba4d4a9f5ac3ee42d40f775ae624017de642b40c93e39164cc9b3f7e78","chunk-det-02":"c665f871932a74fc0259faea11a3405b7a132660a4c2c90dc891287dadde336a","chunk-det-03":"521b676d9b339476d467f20859cb8f04417fe6883ef86226dd81667c75630ab8","chunk-det-04":"d7e8c8ed7d2e8d225a56be0d2a3b7ee9b3bd8c0a5f03296257c6765c37a72c49","chunk-det-05":"7a2090206b006b67c859f5ac7565944686abe5e9adc1e0110d353728918853b5","chunk-det-06":"305d06ab22d6e101ed0e2e064a3ab55f7f7f22f40e08038884b59a20c8b5cbd0","chunk-det-07":"5529dc86821936e8a0bac03446ee0de8bfc6a02e4ddb0e2dfdada8be5e63b2e9","chunk-det-08":"850b7bf0dea26761cfd088d6c850c9a68df2aee7d6e748dc5062a84130d7ec6b","chunk-det-09":"d4505515e31c8e767df4462d4b2c74e5ddae857e42721d9abfdab1baac1da6ad","chunk-det-10":"79a48381b0f741dc6afc65744f819b131dcc85cd8b2f591716941eadc0e8e26c","chunk-det-11":"935ef158b8703bd4989098f4bb24a0754ab4c2356b521e98eca180768efb3e02","chunk-det-12":"b30a510b17e4918bfad75796a0be5eb767fc18e89938a5a19b1cfb453fcf2def","chunk-det-13":"ed02c5deb0d576400ed3b597d68fc7b915780e15337cf1699347c70778e8c15f","chunk-det-14":"bc977135253c90b2a473d1fbc77a2a89ee43c762a638eef8a6757b1e7a8ef6c2","chunk-det-15":"54820bd1629dc83af0dc4675018fceedf905199456291254331759aa80b0b808","chunk-det-16":"f1c150cdbc9c0d230f7829054b971cb2f3e60e0ef656722d27ef8ef8b3ee1039","chunk-det-17":"fc74fe4732f12198c626210967c2304b5371a067fdcf854d3f0d45b87c56d95f","chunk-det-18":"78dca6229cc0eb72ab7cf49a388ff7644fa3a7501fd436fc196dd8082181f55c","chunk-det-19":"cf2fb3e519c90c688543b31963eb683c0ffdfc67a5006f88c4ff86d73c69856a","chunk-det-20":"91bd47428907277e178947f24a10ce248a5e3d391da4fc101cb8488fe2630f67","chunk-det-21":"01bd013279d7a0113eb947b7056a8a5bad51a8165d227f33c8f122757b93d56a","chunk-det-22":"3576d3a5510029f2cc44940456b16daf86f77f6dbd66b6ccfb72d7bd67cb5789","chunk-det-23":"e1775e42246df889c62f6f6373fa148127720993ddd1dc42f8c7141fba979226","chunk-det-24":"f085bb4f7933871ea81cbda863a97b0b7cc252272f5c75a272ed1502a101b936","chunk-det-25":"e8a3029d0df2e05efe06563588bc8e365b4115246dade062b20a42e3f34dbd7f","chunk-det-26":"16fff75be02e8bd093e630e406ac8ebb6178ccf66cf6bb9a978fe595c411a819","chunk-det-27":"abdb9669de57dc471f3b178ec43368674efc6c2cd084b040f24f44aebdd7efa7","chunk-det-28":"539cf1de9db1d343d7396010208a5f367e035b582bd83a5d2dfda30abb78beb7","chunk-det-29":"4d89a55a49a7a9ff637bdf7cbb0c0f2280e253af4794a45563c5f2b121f34e2e","chunk-det-30":"1ff324bba7fd88326ced2de8a63e0f0cd3db174399d2df5bd0989cd8dfc09472","chunk-det-31":"6625f10d27e8de1693a6107729904c88f7ad9af6c4c9c0c7d3372f9bb44fd3e9","chunk-det-32":"2f2625ddcd05c6750c854d503b79024b03ed227b9b3079f5f6b45d1307971fa2","chunk-det-33":"874686de1286c9a3a2ebdc609df847a184e4d0829de6926f426bfe0b15fb18cb","chunk-det-34":"d5997b9b9445fa84754d65691e0415e14bd5c683d5209fab1391205f761c64be","chunk-det-35":"68b4846dcf79dd2519ec7e864dc0f7a97a93193f7da1ebab9ef8b89990bab6a5","chunk-det-36":"b2459afc257d8152424931256af2719dcc35d3d80e32a284c88c3b9c69c8f4e7","chunk-det-37":"0087d13a8d6f02872a46b1a9247f72acf729e7c7c678f7aab0d0602b69b397f3","chunk-det-38":"dd6ee39094a80393264bafa9da6e010b018da032eb1786572815693cef07feb0","chunk-det-39":"d389fb439a9403215d314d8cb8f2645239ba5bb39baa54cefd3eebce7f7e05ef","chunk-det-40":"41520b6602ef72edcf2f2749ba38f9dd01205007af51b654ea16752057febca3","chunk-det-41":"36c00bbcc9cd06791ec05d17b5b88e291292969e281f448fbd21443d8b1ba635","chunk-det-42":"b508412862ea0c0859de8add59f1388440211dd6f0a6368743b5e28d9b3a26c2","chunk-det-43":"70cd254916382df4b7c1b2837966ca1c4a131cd6deac799a3dfd3e639b7d48fd","chunk-det-44":"a1b29fdf3b9ac07ed1fc45e02e668e32b596fc8e6a4f347d1d4553538249a1c3","chunk-det-45":"08b6230e548a54b985a1d879b12c7d7633f4398a4ec6c1282cdb108accae55db","chunk-det-46":"87abe48734a4368e39cb2b59853951980f391233a2ec44407eb1253aa43b34fe","chunk-det-47":"b4dbfb790a4d220956c885208cb66011cc8ab76577ee53b9a31185e7842b765e","chunk-rich-01":"2906789642e207950cae2e6f70a137171f171bdc901372e97ddfb77b48ec32fe","chunk-rich-02":"68611ae3982d1bac302f4df77239d86de31a2e0a227dc2b6d6a0d6a27868d1ff","chunk-rich-03":"0bb2325bd939d591e25f81bc3d92b8918c8544cf0ba56d7f3d57c1a2e43f725e","chunk-rich-04":"894250d7f41f57d605269004745da29b2b4b3c92ac6500d59753caeb04cc9dd7","chunk-rich-05":"9c257b4d48a58e5852d5d4bdb6de12f7cfa0acee0bdb05e0dced9c3f1e37d375","chunk-rich-06":"d4548b13f6be0a2410e9b3297e50cd850ee12b26d35b41affaeb2d9dbd2520ba","chunk-rich-07":"4eccec3ba946dd98be3174a6fc4ae811f9e2abec43d1ce247d2f3ff0cf5e3f87","chunk-rich-08":"eb9e272c01368e018fdc3a7eefb0193d86ae164400f90070cbd9a79a0e61c9e7","chunk-rich-09":"6b80d52fee283dc6ec8e0f6f3b9af6bd54e44d5cfcf1066d85a0212a86b9723f","chunk-rich-10":"afe96d5b05c08186a593f1189f7c13f6b1322d9993c9f78adb9161e456ca96af","chunk-rich-11":"d45dc41278a1806a2763943ebbb8f141bc18f1c905431c248486744c443761ad","chunk-rich-12":"a9f53dcbe373bbb51ee4ad6a108d8613ca66cfb92214078a7c440fabfd2b3d06","chunk-rich-13":"ec0a14e921ba9d7c1bf4784d95ab7843ac4990e266508bc2a2f865a425d966d1","chunk-rich-14":"ff939eed9afa519335b80ceca299928167d5a95bb291635cacf5f9421f64bb94","chunk-rich-15":"fe028b46baef52dbc07cbd6560ed641c0ef46db483eb88a6fcf992afa1b2c6b4","chunk-rich-16":"eb83aaa86d0df7cada21acab803259cb3f749a8f65b0192b859a630b65a657d5","chunk-rich-17":"e327e9de4d1670cf5b5043e136a550c73d7ac89589cd6c151c8f1ca1135e7fc1","chunk-rich-18":"cfc629674bf931f9ebbe219081aa2b04a32c5d11ca92966152bacbebc408a7ec","chunk-rich-19":"14ac206c62f55b9d87ddfa60cf8211e5f1b33ed141dd794f06739d320419b776","chunk-rich-20":"b1376756c7b8f446dca21644d1369964c85eaac9d99e1ed94698f4c7acf6e6b6","chunk-rich-21":"74ddadd3c899a53f102a3fcd44285ea8f529bbd6f642815fbb61bb6edbb32157","chunk-rich-22":"4cbadbbe71e36c8bd169bc12d46a48ba1c1ae21b94502b25e285f435870154f9","chunk-rich-23":"ffd3a4095591df61d799616b26cabb23ba697519b23071ed7cbd7fe784215a9c","chunk-rich-24":"9ac27b4d271dd313173683c984acb2315d98fa8281e4cce7f39c37b8e4f94489","chunk-rich-25":"9c4fdb33d981d5d40ddc538e8c4aedb86e1a3cd8397d5e071ad6fb34484a5358","chunk-rich-26":"426fba204a2f084f4aac8b35335762393da57515a7878917e600ec8d9911d48a","chunk-rich-27":"248e0f825d6fdda54d21a21f3ebdce005bda33b3aade9e2e878cb7368774c5a5","chunk-rich-28":"1ed08016d8ae1ea2a712f578ae089ddb5299ebed2ed3e1c558e7498d5332bc29","chunk-rich-29":"79a052e10a508c35d3bba729ea08617e49fb37bd2e14f1383381cae83be49e43","chunk-rich-30":"a43ddc325a11cc5e6e634a46faac7c881aae02de67917083dc9e714a1c371305","chunk-rich-31":"db3ef478c8d9bfc7c08d968b6b07741c52ac1ec80ae3175b469b4d201502d28d","chunk-rich-32":"f14f141f7b50497f930f42168272e27a9059d808068b87690e1bf9e42da7b196","chunk-rich-33":"f3f3d9b918b1be085b0669857e7cc34fec6c456156363d1db7bb310e2a36c6d5","chunk-rich-34":"2c1e1de67945981ae502c1b0fcda31d5c57e2dc9892eacf3aa861cf81b262a80","chunk-rich-35":"2915f4b2393768b4bd840284a4037acac3be630622389002d8c39f3adfb020ac","chunk-rich-36":"f96bf2f6255d749ef14beac7a0d0d6620c40160f7f983e13dd6f4b46de00956e","chunk-rich-37":"05f8de1f7bbfc1cb1c8ed93e5523001b4792aeec1c1a8182795918e792e4eda8","chunk-rich-38":"7504041d963c4b33e0a26a456a2b76ec2c658cecaa3302b40813a3d04eff8ab9","chunk-rich-39":"bfddd6ae277b745beb99ebcc8e64ff3124605d4a54a7cda888ed9adcb0d00fdd","chunk-rich-40":"53aec985b7154bb2b14c38851bdf4eb2ffeddf13ad29e05a78c14abfc342ae34","chunk-rich-41":"6fbf5ea2908af2da6c6ea7f24bbc469ca7897509e1d8c2c9b9d3cc6ff5fc7cf5","chunk-rich-42":"10d3eaccb0b24fb6acbef31983cd7252203fc7465a56c88dc121212fe1d15e07","chunk-rich-43":"86406a344107e1b222b6b3794bec2b2b84ae979945481465fea1ef03384548aa","chunk-rich-44":"36755db842efac66159b2736ccaca7ab9b393332406f4a0a6d375ce5daa87d70","chunk-rich-45":"6aab7fe911f71537cc3175bb7aa815543bf1554bc7f9c74e95f854a22edf81d7","chunk-rich-46":"fd13f654c3b3854f1afca587e4eb5f4727d3982850bbaf3c11bae2a1f68b5809","chunk-rich-47":"e39dcdfa8b438d90a85ff9000df72d7d6a05b8483f2f002f0786b4ba54d5740c","chunk-calc":"2763944397d879584ac4e732a7d09ddbbd4cf06fe3a970e420e14947aaaa42c4","chunk-extra":"39c11887216c8a45bce4233310607a58cc76a40a1cc61df151168b8a7cc8defc","chunk-issues":"7ec073c3b3c5516f657e9d28c6e92efcb1bd232c2c90db119d4e742419402a61","chunk-pro-overview":"5da58281f406e097109c920830d99808c15e2339214aa3ec9579f4aa50b26928","chunk-pro-01":"8aed0afeaa33f9489588d6df677ff0fd1758b24a01a21413a231ecf84e6cbcc0","chunk-pro-02":"a42dac0fc845706a85e7f656b88ad2a3c931e06bf63fc8568ac7ecb9e6628f6a","chunk-pro-03":"9d5033ddef09a491c2aa48874885f0cd00f41cf6290bd914adbd96430a1dc4dc","chunk-pro-04":"69dfc9b353919de08884d84a61d9592da52925839f2e85c8f6033ff4471da340","chunk-pro-05":"217c377cadbff5812a25344383893385898bbdb7b534d98b511dc2156239fe8b","chunk-pro-06":"5039aca1991e8213d9b216fa92d683f8425843b6219376d13c278ef476c1c6f0","chunk-pro-07":"a99195faf526b912cf9dc6d9adc44f850ad87f969c86f3c96999622b7451b90d","chunk-pro-08":"a18994b6780fc92473c2e692e2a7ad0db6d2a6f605969c6313b4badaea1254c5","chunk-pro-09":"a8010b24f239fd863c647d8ea9f0c8cd438a4c8f6835fb6670596137f07427db","chunk-pro-10":"bfc226b95b473dee3489d584c8a703229063e8328851eb488a7a53b44c0ac0eb","chunk-pro-11":"981e9ecb7cd3fc743e670e1fcbb632227baa12134f443fc219e652e9d08fad1c","chunk-pro-12":"cb1571999141e393d5865e4a09fd7cd432e4c9be88db00a7c88c6a8ba2f8f1b1","chunk-pro-13":"c238e33bf9f6456ae2dc29381d17ebb385e556eb4c7b1369899beb7ddcc1c944","chunk-pro-14":"fd409eee9c4226d8268a754bfcf23f30818680efc1caba6b413eb818de0551b3","chunk-pro-15":"40c5f7cb681961fe712416cbdabc78887d26b28db95729ae09ec4dd25a9322b1","chunk-pro-16":"fac206e452a4723c550d6e042430223b83107f081e5f3e748fca0ca980ecba84","chunk-pro-17":"660b05114b7bd1b25a643cfe6902e38f87b17f82d016bb8471a87cbb10ceb203","chunk-pro-18":"e7b8cd29c444735d43f251f12285e04e4cac93425c6fa54adee2f6ea2e6fe9ed","chunk-pro-19":"cf46d22301a73eaeb66a3bf24e13b4686370735e16d705754fe8bc65faf06aa1","chunk-pro-20":"82c88d3adfc8289adee9a46e3e9f7bda93c07e7d8f7e1c854a1e190cab83413a","chunk-pro-21":"8f53269ef69a0ccb33263ef702ff1f4ce2ce5e7da88428aca4a2a43aa051d6e4","chunk-pro-22":"d7345166e304e93a38255d007ab8fdd3e0539f9486aaaaa3269f0217bf627d82","chunk-pro-23":"cef39a84cc8558b7f03f2db30b9e1d34055c7e184a1edf9e1b392169a47eab07","chunk-pro-24":"118fb9058cc4f02daef57b549efb3e7e476c1c72cdd767d2c0aa81a7db842fc1","chunk-pro-25":"a25de5e1908085e4586d9051805bb9373a2c393ef5fde0695e63db3159000219","chunk-pro-26":"676be6c6a031164111c9af7b5efd1a2dbfccbf8e37479fe8afc4f9adcccee66a","chunk-pro-27":"bb9ffdf49f4cc0de67cc16545a243308510cff647812782deb2e8826ab0fbc75","chunk-pro-28":"c77671c978df029589e82cf3d7adac90b36a10ea7720eaee7d803bccd451a617","chunk-pro-29":"fc942b5199f1935f11e3f6f9bd284a6b87f85d0efb03d029a426e734edb0b795","chunk-pro-30":"d64a300df749674f49b95d3c06cfaaccac52ba9540d4a46ea46be91a39b5d9a3","chunk-pro-31":"d714215f120292600adb40dae6af30fc3e3a6d038372aa8c1e5d93e2c8cfe987","chunk-pro-32":"b502b93609ab51a7281c3bad29bf465f04b9a97647cdc10bcb1ad91d516adc2e","chunk-pro-33":"fc8904a4a7a4f07f19f8702d9cb4c2d6878035080b36537a20347abf9723702e","chunk-pro-34":"fce1452219f7c76bdb9c74bbfc4d8a0ef9a229c19fcfb67d8d42091e05c9dd81","chunk-pro-35":"0042a7c38f805cfc38cd230e5d28da023efb03d37757cfa58c76c0b8f29d546a","chunk-pro-36":"f590db1d5662f38460d10c36b55c0e20a67d500ae1c5277bca56c254f2e46908","chunk-pro-37":"8d3fd1f094a41f1497db2fee37110ff7a5fa9734326869a0339f3f69b6e1aaa5","chunk-pro-38":"c9cdd6301df6af3be3b40b73c5b0af4cd36e4181cb1ca79d28235b4dbfd431cd","chunk-pro-39":"9d3ac1016b9d39e2d37a7e1ec8a85764ded7c733519d3d422066334644d3d915","chunk-pro-40":"feb5b962978d85f515f726233dce461db1c44601405c489f14a91b122533292b","chunk-pro-41":"68cbb882b18fad37a73cbe43dd8609085f46b9e7f64a938744b637d5e976c0f9","chunk-pro-42":"9017c44df3116b491beb3364a370ac098ff37c4c84e0abc49b6fbac1a1342134","chunk-pro-43":"ada77d0a9880bc0d1e87e3ec5ebc571f73b9670e1aea06dc2d6b40fd733697aa","chunk-pro-44":"2ae90d8263d6cfbc8b5116a7b89ea450c7cf2514d8fcd6ea510556f80672fd4b","chunk-pro-45":"81ddc8a196a44776e3b582876b5b7f004a0bc4e5140edc26803086af419b83a8","chunk-pro-46":"3fbf392c2bebf24c55842c635ec8282a6a0ba391542eb689199a4d73648e3948","chunk-pro-47":"9b35129f66f11fa9e7146ea1ebd40bc9fc706e9294a5441730b67214560ba7e7","chunk-add-city":"092d52a1330ec9a4c7df991a817951cf3eabd02208d310bb468c4be969af9f94","chunk-add-sheltercare":"9a8f1a3ad01e5f1599413ce10a8ed6277e65f862c476b6fc0c4aa32f07ec9b06","chunk-add-mesh":"f4bcc439668724027414f4477393418573e00e9948465cd05ead96b167b42e1d","chunk-add-school":"f08b4407aa21824e3e2b31a92450845dc902aeb8da0407187eafed6b108686e8","chunk-add-landuse":"dda3db285d4743b1bf61e2e4b2e6b63872eceb193137446e220ba993e6319500","chunk-add-welfare":"0c9f4f3d6960361353b82efbb2c72baecac902742389b354c34138d5b5003bc4","chunk-addfac-01":"048373fdb7c48a9b4376a0629e228a45235cc1d62bc9aa223806da05383443e8","chunk-addfac-02":"9283c4776fdfd9f4fdbce2dfc6c07c22954afa0e740397b0fa9838bc027a9b0a","chunk-addfac-03":"ef74b4f63557ccbd9e919817513236dc3e3d434b3996fd869ad48f1cefea8f3f","chunk-addfac-04":"200371d7011ec2cc6a9b9e246aca0d72be8e19a91cc538379150fe306df1a28b","chunk-addfac-05":"cb2a730dd35e6bc2b39c1258f4bda91354aeac7f7608893a61e2f63306a4a745","chunk-addfac-06":"ce82bd758e53681acfe73205dccf78a15578553718119bfc0d6bb3f3aa73bcbf","chunk-addfac-07":"eff2e227f8ca36b8185e727a82a76347082da459688626b49d85e4ebb8ab67b6","chunk-addfac-08":"c0530c1f1c28e8c0fad2a3549c680324af9cd975135de812ee3cfe0f96fb4429","chunk-addfac-09":"a795d6ce212317f6b62d84ceb3f3652277d094bd9378278a3a8d1d9969f2a27a","chunk-addfac-10":"a5b30a0424f852fc24556fc550788a2c8f8de19fe024857c101e1ae602302bfa","chunk-addfac-11":"9346a5e58322cdec202cb84b5cc7e3428dd9db5530019d982c32cf67aa0ecb30","chunk-addfac-12":"3d88d94a4cfdfb66017260efdba26d093a23e4feec3e8d6ad755e693fbdcfcf7","chunk-addfac-13":"e3c887bbdb7a19f24a97fef4748a71e215b9ab05d6eb8df5f3d65ab308030b66","chunk-addfac-14":"ace1b32d085bf8d1f7e8ff94163de965d8bac2258afa85367f1a16cde409d508","chunk-addfac-15":"bd8f4d00be6ab88efbe85155d70086f3d17657eccdfb7a10382fcf5a46aa5450","chunk-addfac-16":"1d19eb04d600f8a4a5208a00806f8f054844811bb2205c21a8bead027e44a7dc","chunk-addfac-17":"a72ecb856641d2f0aeda584964db616ded1528a5c887286465101c190f5c8e8b","chunk-addfac-18":"ed016a8bf5fef1529bdb931040239fd3027755c97ea1b3fc3d3727775cc0ee83","chunk-addfac-19":"3b603693d2b34b42a5ffbeb3aca0505919d568527dd4eee65f281556fc199398","chunk-addfac-20":"b38d2c42175ac35ecf8caca1edf455f48f3583191dd80606a6a96081b82a283f","chunk-addfac-21":"70d7c3784433bbce23a8682a1eab52c5ee1aa21045a0dfbd808b074d539875cf","chunk-addfac-22":"7e0950eea7d529ed20a17cf9d7a3691523ea17295330bfab260f3982b30375a5","chunk-addfac-23":"2a10a690db89f01bb78c11fcccd8dcf463117b5f2285371e61b6c9ca90ad2239","chunk-addfac-24":"eae18aa5e23ac5fe2710822b63c273ed109a82586feed0e74ac98913b630074d","chunk-addfac-25":"84b86b49e5aeaafe27b447afe5fce756b935e9094da6b4d2da0f44a9450e2f6c","chunk-addfac-26":"fb915f650cd75eaea071f38af57235ba6ffb933d3b42c8f813af35d8f27f94cf","chunk-addfac-27":"070f5c0b3eed82a17b77742775e657ab2d895cc2d20d524a5cde25a906072c61","chunk-addfac-28":"0308eb3840a8ef8bc6fd532ab906f649ffdfc61d01f91c80e738de63d118164a","chunk-addfac-29":"8dd4a06a8f33dbffc2f6819ce5a186a32ae022acc8c8a68bd57aebb8c1996313","chunk-addfac-30":"65f25f5e5143fe4a461cf4e946662a90d97787b892095dac22495093e615b79e","chunk-addfac-31":"708213b5e34f1c96e30d613148eb2690e3b7c57ca00e08f536d19cf3a0674f24","chunk-addfac-32":"c70b23040da17166aefc502a610c178f84f65f5453089c955395f43df90df531","chunk-addfac-33":"3afeb85016412070834b23f568e066ee2d203c0ca7d0cbafc06e363b7cd5f33f","chunk-addfac-34":"de2b02e2fbbf5c77977133a0e1163a053ed7df63b58591b9fc240a3c2c683e48","chunk-addfac-35":"c1e5b116df10d87e0d7782f577adc19f2d9705a0b86e0d9a9543553a32d9990b","chunk-addfac-36":"5731ae5fb5fd29760a8c5f77d67d836e765e6bf83fb044ba269649a2a182ca99","chunk-addfac-37":"7d6acc3af54bc51e778b7543f2a9952673919dbe2a2143f248408f08406410ad","chunk-addfac-38":"010f8a0ef0335106ad31e644f038b54553df569899f49d95bd30598c52674de1","chunk-addfac-39":"dedf91c6c66d33715553f7287931ea7ac62cd0b95fed1a530562acc13bac71f1","chunk-addfac-40":"7d4a09cb3c4363b0e0f9e2b9540084490899adb4652a173329638b4736190f88","chunk-addfac-41":"b6e55541f287bbdde8c98eaef87427a17be936a9cef0818db5f26b603f512de1","chunk-addfac-42":"a6a17feed9424e74cbd5166ca7e0dca85f841321142c1cb5d7c85e55ad031181","chunk-addfac-43":"1aa2f010167019476d1e69afb3a11ec60646632afeaef42f277c4219945d2837","chunk-addfac-44":"ff84442afe84def003bf18887ce4694dd00a708fee38a0dba9754da8055a0fe1","chunk-addfac-45":"0e05920c2c4ed81c6240c993ef2d089ce69d60f887b27476f1c7a65411f31b3f","chunk-addfac-46":"387a456762de023d20e859382aa8e85a27b16faf3d9040ab5424218a5a786a7b","chunk-addfac-47":"730e0973d5b8033c222ff9552517aa96f831feb5b9760a8046d0b1b35a3dbf5f","chunk-cards":"14dc77b74607e92f2fd3e36dfaf1adc515d85e9141cb60c070b0ffcb588b2583","chunk-bus-01":"0d4efe51726618180fcdc0c0a2a156981ff96d0255ffb279453fa817bf8391ef","chunk-bus-02":"a6a9d374cef3c88312ed530bd2550a9132abd1b312a930cb56d5255b9c19e7f6","chunk-bus-03":"d53894b445b915b4f036a5f09553d4b6ae3386f4360bad38bcad68907ebd5e9a","chunk-bus-04":"8699fffee866da7bf5457977d27669971cf30642244e5a9d0025da259df6c661","chunk-bus-05":"4f9bfdcfade8618ff01d6a6f2a2248899bdebada5a4b0aeece08bb2a9de533d3","chunk-bus-06":"96cfe318b456098d49b40f644a7c041d96d21786f723f67bd4d3d8f2274fa641","chunk-bus-07":"9d39293ac7999b073c39ca18114caf19bae88f8f1b3be55bc127c42f567bdd82","chunk-bus-08":"7cf420153cf170ced4e47f68ae7ee4bab35906ab8851cfefa784df19e935050f","chunk-bus-09":"6d1a490ed6eccfd7a4c7b18c9f024d0102544a061c29da5a53fed9c2cd1e0401","chunk-bus-10":"2165e654417fa74ee139603328ef68bcd5f1bf27a4c4346efb1b1c0d8a0a9c9e","chunk-bus-11":"0e2440718d28e4604d255a86b583a6f00c0b63dc4e7f31e258570146ccf46a74","chunk-bus-12":"6c108f009ad9bf905e55cc003446930e5a2e08a493fba2633ace6ec84c829658","chunk-bus-13":"d3d9d0c0706a2bb159b0d4b17a33b3ee6806c92b2aa444e0a77419d4aa6c1990","chunk-bus-14":"dd699bd49ee37bb3276b5bc53c65ea632ca682ff74e9eb0bcc7462ec6bdf2a85","chunk-bus-15":"96e39029b465a56647f7b7271da0b74fc6cc10ae3f8b8284d7ec49354fc8db8b","chunk-bus-16":"1a9d2eee4074baee16c9ffb72841f314d104bbe46be41f4f18cd26ebd11444bc","chunk-bus-17":"e5dc51f26c0d27b810c0df73124d3f7fbc0df9a916d02a6ee868075e117e5d90","chunk-bus-18":"d7c77ead894e96ac4bd2f880402afdcc117d9f397be8e4fb7abcea285deb596f","chunk-bus-19":"2518b0b690b4707f79b6c13d7d8c6a7b159f01bb0df1153e7d435dddec1254b5","chunk-bus-20":"b85d6b824316b9ecb86098d3568883ec6c4754ae3711ff98937e37a67ae41fc8","chunk-bus-21":"68d2e8be09dbe2d35cf9c914a2639f4a816ac16cc7368a12b060c2572b3f78f4","chunk-bus-22":"2777275e11e2d9e6f2c273126fe5cfbdd365232a7a9ffe5325e568799e8433b6","chunk-bus-23":"bd33b0613504abc5e52aa944774ddd70413f008bc8cb475765be7b8e85dab56d","chunk-bus-24":"f29ad2083d1eee1d442a38409cd30cd40bfde30630fd8e0ad35cf8bb7dacfe51","chunk-bus-25":"23a2cb08b90747d9402db0b520497554febd2b0d960d76eccf379ca58a8b6072","chunk-bus-26":"1790e6c0eac5b3459470994a1091f6229676fb3f14069c55b128846448b8d17d","chunk-bus-27":"91e8822c224ef3f780e8d9056527086c24f1ca16861370ed0b1fb15172878f15","chunk-bus-28":"f3b63d880dff896a04b92db266e3dd976b4e5eb49772f6161e9f818a38f34655","chunk-bus-29":"4bd37ff09dd85eed33aec7dbc3b0b1197a7c35d4864696c77c6fdd94e83c50eb","chunk-bus-30":"4296032221f27c5bdde011ffba4c7c5ac9279377297dee2470522b5ed10dd8cf","chunk-bus-33":"03abd585db68c4e839837f4d63e7af41b82afd5c972570d22e0076c42b947497","chunk-bus-34":"8667278a318cd54becedd859e42c498fb8cbe520ca11313e100fd44d35bb2b81","chunk-bus-36":"1e6efebb1cb30c2e6d40355fe9e4dba578980578115c5e778776afa69bc284c7","chunk-bus-37":"2c2edcc7ef02ba3dd6cb72b2ad2309e2d15704b60578c23e1c99a13a815c7d2b","chunk-bus-38":"9c8c8c8803202e00d1d6b4eec26283a0795367e85c27f5247b02012f4e3fd0d0","chunk-bus-39":"88cce696c6e3595f387dcac5b6cf98b200ac943dabe43b8d187a4593c282d92a","chunk-bus-40":"d0bee1d938fbf3477213e3976042f6cb29d6035b80381c3f0154d3c408021322","chunk-bus-41":"6dfbe30b90cdc430b859382bf747f01e418e79572f92d41f394b7419c37ecb24","chunk-bus-42":"0589c7dd9b2bd76c7a87bafb5368f7cb47d848b78c1ccdaf842ede3414916b48","chunk-bus-43":"02967dd190bc3c575ad731e4568ed73a5f0f976146317b92afd58b4ffcdf3e5b","chunk-bus-44":"9e236778ed920511e8db47b432bd23fdd0e427d0ca880976f1983b6b4e0bdc54","chunk-bus-47":"10cf3e6330fd61bae876c8c4142a78e0d56b437d463c5dfa101a8af5f44ecad4","chunk-rail-01":"b8d486a38adeac1e4cb1c7b799f50382ff239bdd6811d47a5d81d89326b21ba8","chunk-rail-02":"926d65aaa9dd304b2ebe4e72793e9c5e8cf46f273633f00af10e79c86f8cc1e2","chunk-rail-03":"d52374256b3b648fbb2c3eb25f36db9a22716f7298eeb29ea2d1a22331431b0a","chunk-rail-04":"95aa456762e80fc6c59d6d25dbcb62f8e7958659604ff759451b4f6ac9221bd3","chunk-rail-05":"d6f196bfeaa3357eaf7048674ac64d9b04817d91afcf77444f696e1b430ccd1b","chunk-rail-06":"de14f0af3094efbd6816e0b7f0d2931e40dbbc001d9d41d9bc70ed9f0639daa4","chunk-rail-07":"6c36b8bda0ac2c588a8cafa30ccbb2b1d6d5fa42b470a66f89cb7ce742e81b65","chunk-rail-08":"a8359fff6023aeac95cb5cc2e9810130ab44a0748df4b27dab36682fb19efe65","chunk-rail-09":"ee994eb6e5d8a5b760bc5dc02d82402f6237f1a0506e03fa1447265d186fca0b","chunk-rail-10":"bfa061a5e68e40a673edb451518c293a4b4ba95ccc868d163448479571850847","chunk-rail-11":"534149feca8760cada97ff9e0c58d47f6884ef0d4f6c652346dcf1851473eadc","chunk-rail-12":"577ae479958739b47b8c1c1a81d354fba2e66f38f2902064f1bdb2c8b86cbbd7","chunk-rail-13":"067d1ffca0e18a2c3d3fea8b1d29d2a6482e278410c1083f63d06811e2846eaa","chunk-rail-14":"1f20323c755a7128c8fd6536c0f8cea192f945bcf284153db2bb5acfaab7b28a","chunk-rail-15":"f32503dc29824e6fe2bdd92e2d03806583f172f9a73f8a16f581b85fa78bf5a4","chunk-rail-16":"efe8a77edb7015a0f1c28c16a8a8f8bb22f5c25453eacde5c13692ed8c035cb2","chunk-rail-17":"f3da723c7cc4a2e306e27a32aabdae3255d9b75c3fbfbd58bf2604de98e7ed33","chunk-rail-18":"257dba3a647966edb11ff3238691bc7bdddc0d78d7c23e2d9f0b62a13a661945","chunk-rail-19":"92058bb3cbfe877b9513dc1fb4d5194db1bc56b9b618dfbc184720cf3cac2093","chunk-rail-20":"bc9fa8ed51fc23b27def556c667df4c3759a9c798a4f7cb5b0aa9127b2aea220","chunk-rail-21":"09a9b3bf3add2add9e0cb5a0a7837dd8c67e48ec48146cbe15e3a5de9ab2aa5b","chunk-rail-22":"317cd53cf6c12cb289ee3e3eabe58b06e04055fdd8eaa8e7df20b8c7974baf66","chunk-rail-23":"e86006a6fb737dfe35df1d6c46dd43ac110a633410474eb999dd83d6562ab45f","chunk-rail-24":"385067580ab21268ad22e0cb9e1d890f1a697511b8edd03447aecd11a33c3d48","chunk-rail-25":"8858a0745d3195d34d964d9fd8e11d2c30fbfa6c2b0d9f79be9208bb55864e08","chunk-rail-26":"a449ee1e85293d34700cbb64f410e095c6df2d6db7313ac697a7f6a3f90363b1","chunk-rail-27":"a2e254d12dd5e30efb28de533e833fdb0a168d91370693101f8c79855b7a96a7","chunk-rail-28":"17daf0476a105230d83afeb44c23c18dbd7e50bd3ca6a46ba2746c6996d8bfc3","chunk-rail-29":"2b17bf1a2ed384440c4b5e424a54f8863b01dda699449d95eca3b29008bf1790","chunk-rail-30":"5439f1807d20026690db4eb876038a5e8a28f2483e9e361a376d21cf97cda50d","chunk-rail-31":"a75c71d4f03a4863b27575cbe194124b63cbda204f3b10036b5903d6b9f158cb","chunk-rail-32":"87b019329924141dfa44df03baa1c09efa28a852dc6df7eddf2e27e28c958c46","chunk-rail-33":"a16ef8f66a9fe6ee648d5240af0cfb649cb7b6148ddce72e8caa6e770637806c","chunk-rail-34":"d9417d2af37f86455b41ebc92b6cee77b8b7dc48f0c7c1c095f1d70836262305","chunk-rail-35":"6614f82935b4a9653f2d757134bbd5134065b48eca12fcef40bd11bdfbc38de7","chunk-rail-36":"39f4cf7abbcac99d9b6897544a990a4d61f9e9a42e1adf7eadd1c7edb01cda19","chunk-rail-37":"89d6b4f9e941889437445645255f1934da799b4c4484f9d39c2efeb3b7bff71d","chunk-rail-38":"cfca7d11dbbccfedecdcc4de3a56bb6606d421428d553a8c0f68b8a9fc0e2052","chunk-rail-39":"56ab158949252450c78d4d44d6cf1aef16cb51df9634bf4094f6053cbeee371b","chunk-rail-40":"39d98e14f16dd320359d68b3f84b959f5ccd464010aac23e6ffc1a7d553ca56d","chunk-rail-41":"93b7b50caf20091abef289ea882a6a2d23bcb4587d369caf929473eb5466eb65","chunk-rail-42":"be8727715c34f623a9992cb6cab1b42ba9a3a6e6fe763ad5350a7f6b84b8b2e0","chunk-rail-43":"5497048202d0accda18af9a972fa1842fef64d245d4fd255cdb62df291494bb4","chunk-rail-44":"a30c6b915d1da4690f5c19b7647c612fd61117e2ea5897856e9cc88b80532506","chunk-rail-45":"4f6f1db87a5b31c0b3ba4105e3e18384f5a39ac3e6968b613f2564ee62cea9f8","chunk-rail-46":"4a34a086b36495dfaccbb93a0bf1f56b84425c6589817e46e17348fa15f1653e","chunk-rail-47":"2105db08bca6c41c47143df8ac0edca0ddf86e0d4cc7ad34aa3dde1ee7020972","chunk-rail-overview":"f5cf570860ceeb7233956680c31f34eb9c5f3bb997793d5d2b9fca9ee10cc60b"};
+      window.__PACK_FILES = {"chunk-meta":"chunk-meta.2ad181d1.gz","chunk-bounds":"chunk-bounds.62a57494.gz","chunk-gtfs":"chunk-gtfs.eade7c79.gz","chunk-gtfsrt":"chunk-gtfsrt.3f9dcd10.gz","chunk-det-01":"chunk-det-01.ebbc30ba.gz","chunk-det-02":"chunk-det-02.c665f871.gz","chunk-det-03":"chunk-det-03.521b676d.gz","chunk-det-04":"chunk-det-04.d7e8c8ed.gz","chunk-det-05":"chunk-det-05.7a209020.gz","chunk-det-06":"chunk-det-06.305d06ab.gz","chunk-det-07":"chunk-det-07.5529dc86.gz","chunk-det-08":"chunk-det-08.850b7bf0.gz","chunk-det-09":"chunk-det-09.d4505515.gz","chunk-det-10":"chunk-det-10.79a48381.gz","chunk-det-11":"chunk-det-11.935ef158.gz","chunk-det-12":"chunk-det-12.b30a510b.gz","chunk-det-13":"chunk-det-13.ed02c5de.gz","chunk-det-14":"chunk-det-14.bc977135.gz","chunk-det-15":"chunk-det-15.54820bd1.gz","chunk-det-16":"chunk-det-16.f1c150cd.gz","chunk-det-17":"chunk-det-17.fc74fe47.gz","chunk-det-18":"chunk-det-18.78dca622.gz","chunk-det-19":"chunk-det-19.cf2fb3e5.gz","chunk-det-20":"chunk-det-20.91bd4742.gz","chunk-det-21":"chunk-det-21.01bd0132.gz","chunk-det-22":"chunk-det-22.987794a4.gz","chunk-det-23":"chunk-det-23.e1775e42.gz","chunk-det-24":"chunk-det-24.f085bb4f.gz","chunk-det-25":"chunk-det-25.e8a3029d.gz","chunk-det-26":"chunk-det-26.16fff75b.gz","chunk-det-27":"chunk-det-27.abdb9669.gz","chunk-det-28":"chunk-det-28.539cf1de.gz","chunk-det-29":"chunk-det-29.4d89a55a.gz","chunk-det-30":"chunk-det-30.1ff324bb.gz","chunk-det-31":"chunk-det-31.6625f10d.gz","chunk-det-32":"chunk-det-32.2f2625dd.gz","chunk-det-33":"chunk-det-33.874686de.gz","chunk-det-34":"chunk-det-34.d5997b9b.gz","chunk-det-35":"chunk-det-35.68b4846d.gz","chunk-det-36":"chunk-det-36.b2459afc.gz","chunk-det-37":"chunk-det-37.0087d13a.gz","chunk-det-38":"chunk-det-38.dd6ee390.gz","chunk-det-39":"chunk-det-39.d389fb43.gz","chunk-det-40":"chunk-det-40.41520b66.gz","chunk-det-41":"chunk-det-41.36c00bbc.gz","chunk-det-42":"chunk-det-42.b5084128.gz","chunk-det-43":"chunk-det-43.70cd2549.gz","chunk-det-44":"chunk-det-44.a1b29fdf.gz","chunk-det-45":"chunk-det-45.08b6230e.gz","chunk-det-46":"chunk-det-46.87abe487.gz","chunk-det-47":"chunk-det-47.b4dbfb79.gz","chunk-rich-01":"chunk-rich-01.29067896.gz","chunk-rich-02":"chunk-rich-02.68611ae3.gz","chunk-rich-03":"chunk-rich-03.0bb2325b.gz","chunk-rich-04":"chunk-rich-04.894250d7.gz","chunk-rich-05":"chunk-rich-05.9c257b4d.gz","chunk-rich-06":"chunk-rich-06.d4548b13.gz","chunk-rich-07":"chunk-rich-07.4eccec3b.gz","chunk-rich-08":"chunk-rich-08.eb9e272c.gz","chunk-rich-09":"chunk-rich-09.6b80d52f.gz","chunk-rich-10":"chunk-rich-10.afe96d5b.gz","chunk-rich-11":"chunk-rich-11.d45dc412.gz","chunk-rich-12":"chunk-rich-12.a9f53dcb.gz","chunk-rich-13":"chunk-rich-13.ec0a14e9.gz","chunk-rich-14":"chunk-rich-14.ff939eed.gz","chunk-rich-15":"chunk-rich-15.fe028b46.gz","chunk-rich-16":"chunk-rich-16.eb83aaa8.gz","chunk-rich-17":"chunk-rich-17.e327e9de.gz","chunk-rich-18":"chunk-rich-18.cfc62967.gz","chunk-rich-19":"chunk-rich-19.14ac206c.gz","chunk-rich-20":"chunk-rich-20.b1376756.gz","chunk-rich-21":"chunk-rich-21.74ddadd3.gz","chunk-rich-22":"chunk-rich-22.4cbadbbe.gz","chunk-rich-23":"chunk-rich-23.ffd3a409.gz","chunk-rich-24":"chunk-rich-24.9ac27b4d.gz","chunk-rich-25":"chunk-rich-25.9c4fdb33.gz","chunk-rich-26":"chunk-rich-26.426fba20.gz","chunk-rich-27":"chunk-rich-27.248e0f82.gz","chunk-rich-28":"chunk-rich-28.1ed08016.gz","chunk-rich-29":"chunk-rich-29.79a052e1.gz","chunk-rich-30":"chunk-rich-30.a43ddc32.gz","chunk-rich-31":"chunk-rich-31.db3ef478.gz","chunk-rich-32":"chunk-rich-32.f14f141f.gz","chunk-rich-33":"chunk-rich-33.f3f3d9b9.gz","chunk-rich-34":"chunk-rich-34.2c1e1de6.gz","chunk-rich-35":"chunk-rich-35.2915f4b2.gz","chunk-rich-36":"chunk-rich-36.f96bf2f6.gz","chunk-rich-37":"chunk-rich-37.05f8de1f.gz","chunk-rich-38":"chunk-rich-38.7504041d.gz","chunk-rich-39":"chunk-rich-39.bfddd6ae.gz","chunk-rich-40":"chunk-rich-40.53aec985.gz","chunk-rich-41":"chunk-rich-41.6fbf5ea2.gz","chunk-rich-42":"chunk-rich-42.10d3eacc.gz","chunk-rich-43":"chunk-rich-43.86406a34.gz","chunk-rich-44":"chunk-rich-44.36755db8.gz","chunk-rich-45":"chunk-rich-45.6aab7fe9.gz","chunk-rich-46":"chunk-rich-46.fd13f654.gz","chunk-rich-47":"chunk-rich-47.e39dcdfa.gz","chunk-calc":"chunk-calc.27639443.gz","chunk-extra":"chunk-extra.9eea510c.gz","chunk-issues":"chunk-issues.7ec073c3.gz","chunk-pro-overview":"chunk-pro-overview.5da58281.gz","chunk-pro-01":"chunk-pro-01.8aed0afe.gz","chunk-pro-02":"chunk-pro-02.a42dac0f.gz","chunk-pro-03":"chunk-pro-03.9d5033dd.gz","chunk-pro-04":"chunk-pro-04.69dfc9b3.gz","chunk-pro-05":"chunk-pro-05.217c377c.gz","chunk-pro-06":"chunk-pro-06.5039aca1.gz","chunk-pro-07":"chunk-pro-07.a99195fa.gz","chunk-pro-08":"chunk-pro-08.a18994b6.gz","chunk-pro-09":"chunk-pro-09.a8010b24.gz","chunk-pro-10":"chunk-pro-10.bfc226b9.gz","chunk-pro-11":"chunk-pro-11.981e9ecb.gz","chunk-pro-12":"chunk-pro-12.cb157199.gz","chunk-pro-13":"chunk-pro-13.c238e33b.gz","chunk-pro-14":"chunk-pro-14.fd409eee.gz","chunk-pro-15":"chunk-pro-15.40c5f7cb.gz","chunk-pro-16":"chunk-pro-16.fac206e4.gz","chunk-pro-17":"chunk-pro-17.660b0511.gz","chunk-pro-18":"chunk-pro-18.e7b8cd29.gz","chunk-pro-19":"chunk-pro-19.cf46d223.gz","chunk-pro-20":"chunk-pro-20.82c88d3a.gz","chunk-pro-21":"chunk-pro-21.8f53269e.gz","chunk-pro-22":"chunk-pro-22.d7345166.gz","chunk-pro-23":"chunk-pro-23.cef39a84.gz","chunk-pro-24":"chunk-pro-24.118fb905.gz","chunk-pro-25":"chunk-pro-25.a25de5e1.gz","chunk-pro-26":"chunk-pro-26.676be6c6.gz","chunk-pro-27":"chunk-pro-27.bb9ffdf4.gz","chunk-pro-28":"chunk-pro-28.c77671c9.gz","chunk-pro-29":"chunk-pro-29.fc942b51.gz","chunk-pro-30":"chunk-pro-30.d64a300d.gz","chunk-pro-31":"chunk-pro-31.d714215f.gz","chunk-pro-32":"chunk-pro-32.b502b936.gz","chunk-pro-33":"chunk-pro-33.fc8904a4.gz","chunk-pro-34":"chunk-pro-34.fce14522.gz","chunk-pro-35":"chunk-pro-35.0042a7c3.gz","chunk-pro-36":"chunk-pro-36.f590db1d.gz","chunk-pro-37":"chunk-pro-37.8d3fd1f0.gz","chunk-pro-38":"chunk-pro-38.c9cdd630.gz","chunk-pro-39":"chunk-pro-39.9d3ac101.gz","chunk-pro-40":"chunk-pro-40.feb5b962.gz","chunk-pro-41":"chunk-pro-41.68cbb882.gz","chunk-pro-42":"chunk-pro-42.9017c44d.gz","chunk-pro-43":"chunk-pro-43.ada77d0a.gz","chunk-pro-44":"chunk-pro-44.2ae90d82.gz","chunk-pro-45":"chunk-pro-45.81ddc8a1.gz","chunk-pro-46":"chunk-pro-46.3fbf392c.gz","chunk-pro-47":"chunk-pro-47.9b35129f.gz","chunk-add-city":"chunk-add-city.82439dbe.gz","chunk-add-sheltercare":"chunk-add-sheltercare.9a8f1a3a.gz","chunk-add-mesh":"chunk-add-mesh.f4bcc439.gz","chunk-add-school":"chunk-add-school.f08b4407.gz","chunk-add-landuse":"chunk-add-landuse.dda3db28.gz","chunk-add-welfare":"chunk-add-welfare.0c9f4f3d.gz","chunk-addfac-01":"chunk-addfac-01.048373fd.gz","chunk-addfac-02":"chunk-addfac-02.9283c477.gz","chunk-addfac-03":"chunk-addfac-03.ef74b4f6.gz","chunk-addfac-04":"chunk-addfac-04.200371d7.gz","chunk-addfac-05":"chunk-addfac-05.cb2a730d.gz","chunk-addfac-06":"chunk-addfac-06.ce82bd75.gz","chunk-addfac-07":"chunk-addfac-07.c4ff3d35.gz","chunk-addfac-08":"chunk-addfac-08.c0530c1f.gz","chunk-addfac-09":"chunk-addfac-09.a795d6ce.gz","chunk-addfac-10":"chunk-addfac-10.a5b30a04.gz","chunk-addfac-11":"chunk-addfac-11.9346a5e5.gz","chunk-addfac-12":"chunk-addfac-12.3d88d94a.gz","chunk-addfac-13":"chunk-addfac-13.e3c887bb.gz","chunk-addfac-14":"chunk-addfac-14.ace1b32d.gz","chunk-addfac-15":"chunk-addfac-15.bd8f4d00.gz","chunk-addfac-16":"chunk-addfac-16.1d19eb04.gz","chunk-addfac-17":"chunk-addfac-17.a72ecb85.gz","chunk-addfac-18":"chunk-addfac-18.ed016a8b.gz","chunk-addfac-19":"chunk-addfac-19.3b603693.gz","chunk-addfac-20":"chunk-addfac-20.b38d2c42.gz","chunk-addfac-21":"chunk-addfac-21.70d7c378.gz","chunk-addfac-22":"chunk-addfac-22.01d76dc3.gz","chunk-addfac-23":"chunk-addfac-23.2a10a690.gz","chunk-addfac-24":"chunk-addfac-24.eae18aa5.gz","chunk-addfac-25":"chunk-addfac-25.84b86b49.gz","chunk-addfac-26":"chunk-addfac-26.fb915f65.gz","chunk-addfac-27":"chunk-addfac-27.070f5c0b.gz","chunk-addfac-28":"chunk-addfac-28.0308eb38.gz","chunk-addfac-29":"chunk-addfac-29.8dd4a06a.gz","chunk-addfac-30":"chunk-addfac-30.65f25f5e.gz","chunk-addfac-31":"chunk-addfac-31.708213b5.gz","chunk-addfac-32":"chunk-addfac-32.c70b2304.gz","chunk-addfac-33":"chunk-addfac-33.3afeb850.gz","chunk-addfac-34":"chunk-addfac-34.de2b02e2.gz","chunk-addfac-35":"chunk-addfac-35.c1e5b116.gz","chunk-addfac-36":"chunk-addfac-36.5731ae5f.gz","chunk-addfac-37":"chunk-addfac-37.7d6acc3a.gz","chunk-addfac-38":"chunk-addfac-38.010f8a0e.gz","chunk-addfac-39":"chunk-addfac-39.dedf91c6.gz","chunk-addfac-40":"chunk-addfac-40.7d4a09cb.gz","chunk-addfac-41":"chunk-addfac-41.b6e55541.gz","chunk-addfac-42":"chunk-addfac-42.a6a17fee.gz","chunk-addfac-43":"chunk-addfac-43.1aa2f010.gz","chunk-addfac-44":"chunk-addfac-44.ff84442a.gz","chunk-addfac-45":"chunk-addfac-45.0e05920c.gz","chunk-addfac-46":"chunk-addfac-46.387a4567.gz","chunk-addfac-47":"chunk-addfac-47.730e0973.gz","chunk-cards":"chunk-cards.2678b680.gz","chunk-bus-01":"chunk-bus-01.0d4efe51.gz","chunk-bus-02":"chunk-bus-02.a6a9d374.gz","chunk-bus-03":"chunk-bus-03.d53894b4.gz","chunk-bus-04":"chunk-bus-04.8699fffe.gz","chunk-bus-05":"chunk-bus-05.4f9bfdcf.gz","chunk-bus-06":"chunk-bus-06.96cfe318.gz","chunk-bus-07":"chunk-bus-07.9d39293a.gz","chunk-bus-08":"chunk-bus-08.7cf42015.gz","chunk-bus-09":"chunk-bus-09.6d1a490e.gz","chunk-bus-10":"chunk-bus-10.2165e654.gz","chunk-bus-11":"chunk-bus-11.0e244071.gz","chunk-bus-12":"chunk-bus-12.6c108f00.gz","chunk-bus-13":"chunk-bus-13.d3d9d0c0.gz","chunk-bus-14":"chunk-bus-14.dd699bd4.gz","chunk-bus-15":"chunk-bus-15.96e39029.gz","chunk-bus-16":"chunk-bus-16.1a9d2eee.gz","chunk-bus-17":"chunk-bus-17.e5dc51f2.gz","chunk-bus-18":"chunk-bus-18.d7c77ead.gz","chunk-bus-19":"chunk-bus-19.2518b0b6.gz","chunk-bus-20":"chunk-bus-20.b85d6b82.gz","chunk-bus-21":"chunk-bus-21.68d2e8be.gz","chunk-bus-22":"chunk-bus-22.2777275e.gz","chunk-bus-23":"chunk-bus-23.bd33b061.gz","chunk-bus-24":"chunk-bus-24.f29ad208.gz","chunk-bus-25":"chunk-bus-25.23a2cb08.gz","chunk-bus-26":"chunk-bus-26.1790e6c0.gz","chunk-bus-27":"chunk-bus-27.91e8822c.gz","chunk-bus-28":"chunk-bus-28.f3b63d88.gz","chunk-bus-29":"chunk-bus-29.4bd37ff0.gz","chunk-bus-30":"chunk-bus-30.42960322.gz","chunk-bus-33":"chunk-bus-33.03abd585.gz","chunk-bus-34":"chunk-bus-34.8667278a.gz","chunk-bus-36":"chunk-bus-36.1e6efebb.gz","chunk-bus-37":"chunk-bus-37.2c2edcc7.gz","chunk-bus-38":"chunk-bus-38.9c8c8c88.gz","chunk-bus-39":"chunk-bus-39.88cce696.gz","chunk-bus-40":"chunk-bus-40.d0bee1d9.gz","chunk-bus-41":"chunk-bus-41.6dfbe30b.gz","chunk-bus-42":"chunk-bus-42.0589c7dd.gz","chunk-bus-43":"chunk-bus-43.02967dd1.gz","chunk-bus-44":"chunk-bus-44.9e236778.gz","chunk-bus-47":"chunk-bus-47.10cf3e63.gz","chunk-rail-01":"chunk-rail-01.b8d486a3.gz","chunk-rail-02":"chunk-rail-02.926d65aa.gz","chunk-rail-03":"chunk-rail-03.d5237425.gz","chunk-rail-04":"chunk-rail-04.95aa4567.gz","chunk-rail-05":"chunk-rail-05.d6f196bf.gz","chunk-rail-06":"chunk-rail-06.de14f0af.gz","chunk-rail-07":"chunk-rail-07.6c36b8bd.gz","chunk-rail-08":"chunk-rail-08.a8359fff.gz","chunk-rail-09":"chunk-rail-09.ee994eb6.gz","chunk-rail-10":"chunk-rail-10.bfa061a5.gz","chunk-rail-11":"chunk-rail-11.534149fe.gz","chunk-rail-12":"chunk-rail-12.577ae479.gz","chunk-rail-13":"chunk-rail-13.067d1ffc.gz","chunk-rail-14":"chunk-rail-14.1f20323c.gz","chunk-rail-15":"chunk-rail-15.f32503dc.gz","chunk-rail-16":"chunk-rail-16.efe8a77e.gz","chunk-rail-17":"chunk-rail-17.f3da723c.gz","chunk-rail-18":"chunk-rail-18.257dba3a.gz","chunk-rail-19":"chunk-rail-19.92058bb3.gz","chunk-rail-20":"chunk-rail-20.bc9fa8ed.gz","chunk-rail-21":"chunk-rail-21.09a9b3bf.gz","chunk-rail-22":"chunk-rail-22.317cd53c.gz","chunk-rail-23":"chunk-rail-23.e86006a6.gz","chunk-rail-24":"chunk-rail-24.38506758.gz","chunk-rail-25":"chunk-rail-25.8858a074.gz","chunk-rail-26":"chunk-rail-26.a449ee1e.gz","chunk-rail-27":"chunk-rail-27.a2e254d1.gz","chunk-rail-28":"chunk-rail-28.17daf047.gz","chunk-rail-29":"chunk-rail-29.2b17bf1a.gz","chunk-rail-30":"chunk-rail-30.5439f180.gz","chunk-rail-31":"chunk-rail-31.a75c71d4.gz","chunk-rail-32":"chunk-rail-32.87b01932.gz","chunk-rail-33":"chunk-rail-33.a16ef8f6.gz","chunk-rail-34":"chunk-rail-34.d9417d2a.gz","chunk-rail-35":"chunk-rail-35.6614f829.gz","chunk-rail-36":"chunk-rail-36.39f4cf7a.gz","chunk-rail-37":"chunk-rail-37.89d6b4f9.gz","chunk-rail-38":"chunk-rail-38.cfca7d11.gz","chunk-rail-39":"chunk-rail-39.56ab1589.gz","chunk-rail-40":"chunk-rail-40.39d98e14.gz","chunk-rail-41":"chunk-rail-41.93b7b50c.gz","chunk-rail-42":"chunk-rail-42.be872771.gz","chunk-rail-43":"chunk-rail-43.54970482.gz","chunk-rail-44":"chunk-rail-44.a30c6b91.gz","chunk-rail-45":"chunk-rail-45.4f6f1db8.gz","chunk-rail-46":"chunk-rail-46.4a34a086.gz","chunk-rail-47":"chunk-rail-47.2105db08.gz","chunk-rail-overview":"chunk-rail-overview.f5cf5708.gz"};
+      window.__PACK_INTEGRITY = {"chunk-meta":"2ad181d1da79e64001cb0628001033f83540d7861cfc42686be4a31f27297100","chunk-bounds":"62a57494ed3a01f8fce1295c0dc56fd5f5eeb149f05a917140f7e941a09cc6fc","chunk-gtfs":"eade7c794b081954073b29cce1934f3ec38558d41f4225d4fb18a7b68b69061e","chunk-gtfsrt":"3f9dcd10be6883885fb4fffbc653235761a90d2049ad3c0bc1a0a6a35a67c2ab","chunk-det-01":"ebbc30ba4d4a9f5ac3ee42d40f775ae624017de642b40c93e39164cc9b3f7e78","chunk-det-02":"c665f871932a74fc0259faea11a3405b7a132660a4c2c90dc891287dadde336a","chunk-det-03":"521b676d9b339476d467f20859cb8f04417fe6883ef86226dd81667c75630ab8","chunk-det-04":"d7e8c8ed7d2e8d225a56be0d2a3b7ee9b3bd8c0a5f03296257c6765c37a72c49","chunk-det-05":"7a2090206b006b67c859f5ac7565944686abe5e9adc1e0110d353728918853b5","chunk-det-06":"305d06ab22d6e101ed0e2e064a3ab55f7f7f22f40e08038884b59a20c8b5cbd0","chunk-det-07":"5529dc86821936e8a0bac03446ee0de8bfc6a02e4ddb0e2dfdada8be5e63b2e9","chunk-det-08":"850b7bf0dea26761cfd088d6c850c9a68df2aee7d6e748dc5062a84130d7ec6b","chunk-det-09":"d4505515e31c8e767df4462d4b2c74e5ddae857e42721d9abfdab1baac1da6ad","chunk-det-10":"79a48381b0f741dc6afc65744f819b131dcc85cd8b2f591716941eadc0e8e26c","chunk-det-11":"935ef158b8703bd4989098f4bb24a0754ab4c2356b521e98eca180768efb3e02","chunk-det-12":"b30a510b17e4918bfad75796a0be5eb767fc18e89938a5a19b1cfb453fcf2def","chunk-det-13":"ed02c5deb0d576400ed3b597d68fc7b915780e15337cf1699347c70778e8c15f","chunk-det-14":"bc977135253c90b2a473d1fbc77a2a89ee43c762a638eef8a6757b1e7a8ef6c2","chunk-det-15":"54820bd1629dc83af0dc4675018fceedf905199456291254331759aa80b0b808","chunk-det-16":"f1c150cdbc9c0d230f7829054b971cb2f3e60e0ef656722d27ef8ef8b3ee1039","chunk-det-17":"fc74fe4732f12198c626210967c2304b5371a067fdcf854d3f0d45b87c56d95f","chunk-det-18":"78dca6229cc0eb72ab7cf49a388ff7644fa3a7501fd436fc196dd8082181f55c","chunk-det-19":"cf2fb3e519c90c688543b31963eb683c0ffdfc67a5006f88c4ff86d73c69856a","chunk-det-20":"91bd47428907277e178947f24a10ce248a5e3d391da4fc101cb8488fe2630f67","chunk-det-21":"01bd013279d7a0113eb947b7056a8a5bad51a8165d227f33c8f122757b93d56a","chunk-det-22":"987794a421937d745d01f6b788328c4488c5ad548c72ee32992de579e10834d4","chunk-det-23":"e1775e42246df889c62f6f6373fa148127720993ddd1dc42f8c7141fba979226","chunk-det-24":"f085bb4f7933871ea81cbda863a97b0b7cc252272f5c75a272ed1502a101b936","chunk-det-25":"e8a3029d0df2e05efe06563588bc8e365b4115246dade062b20a42e3f34dbd7f","chunk-det-26":"16fff75be02e8bd093e630e406ac8ebb6178ccf66cf6bb9a978fe595c411a819","chunk-det-27":"abdb9669de57dc471f3b178ec43368674efc6c2cd084b040f24f44aebdd7efa7","chunk-det-28":"539cf1de9db1d343d7396010208a5f367e035b582bd83a5d2dfda30abb78beb7","chunk-det-29":"4d89a55a49a7a9ff637bdf7cbb0c0f2280e253af4794a45563c5f2b121f34e2e","chunk-det-30":"1ff324bba7fd88326ced2de8a63e0f0cd3db174399d2df5bd0989cd8dfc09472","chunk-det-31":"6625f10d27e8de1693a6107729904c88f7ad9af6c4c9c0c7d3372f9bb44fd3e9","chunk-det-32":"2f2625ddcd05c6750c854d503b79024b03ed227b9b3079f5f6b45d1307971fa2","chunk-det-33":"874686de1286c9a3a2ebdc609df847a184e4d0829de6926f426bfe0b15fb18cb","chunk-det-34":"d5997b9b9445fa84754d65691e0415e14bd5c683d5209fab1391205f761c64be","chunk-det-35":"68b4846dcf79dd2519ec7e864dc0f7a97a93193f7da1ebab9ef8b89990bab6a5","chunk-det-36":"b2459afc257d8152424931256af2719dcc35d3d80e32a284c88c3b9c69c8f4e7","chunk-det-37":"0087d13a8d6f02872a46b1a9247f72acf729e7c7c678f7aab0d0602b69b397f3","chunk-det-38":"dd6ee39094a80393264bafa9da6e010b018da032eb1786572815693cef07feb0","chunk-det-39":"d389fb439a9403215d314d8cb8f2645239ba5bb39baa54cefd3eebce7f7e05ef","chunk-det-40":"41520b6602ef72edcf2f2749ba38f9dd01205007af51b654ea16752057febca3","chunk-det-41":"36c00bbcc9cd06791ec05d17b5b88e291292969e281f448fbd21443d8b1ba635","chunk-det-42":"b508412862ea0c0859de8add59f1388440211dd6f0a6368743b5e28d9b3a26c2","chunk-det-43":"70cd254916382df4b7c1b2837966ca1c4a131cd6deac799a3dfd3e639b7d48fd","chunk-det-44":"a1b29fdf3b9ac07ed1fc45e02e668e32b596fc8e6a4f347d1d4553538249a1c3","chunk-det-45":"08b6230e548a54b985a1d879b12c7d7633f4398a4ec6c1282cdb108accae55db","chunk-det-46":"87abe48734a4368e39cb2b59853951980f391233a2ec44407eb1253aa43b34fe","chunk-det-47":"b4dbfb790a4d220956c885208cb66011cc8ab76577ee53b9a31185e7842b765e","chunk-rich-01":"2906789642e207950cae2e6f70a137171f171bdc901372e97ddfb77b48ec32fe","chunk-rich-02":"68611ae3982d1bac302f4df77239d86de31a2e0a227dc2b6d6a0d6a27868d1ff","chunk-rich-03":"0bb2325bd939d591e25f81bc3d92b8918c8544cf0ba56d7f3d57c1a2e43f725e","chunk-rich-04":"894250d7f41f57d605269004745da29b2b4b3c92ac6500d59753caeb04cc9dd7","chunk-rich-05":"9c257b4d48a58e5852d5d4bdb6de12f7cfa0acee0bdb05e0dced9c3f1e37d375","chunk-rich-06":"d4548b13f6be0a2410e9b3297e50cd850ee12b26d35b41affaeb2d9dbd2520ba","chunk-rich-07":"4eccec3ba946dd98be3174a6fc4ae811f9e2abec43d1ce247d2f3ff0cf5e3f87","chunk-rich-08":"eb9e272c01368e018fdc3a7eefb0193d86ae164400f90070cbd9a79a0e61c9e7","chunk-rich-09":"6b80d52fee283dc6ec8e0f6f3b9af6bd54e44d5cfcf1066d85a0212a86b9723f","chunk-rich-10":"afe96d5b05c08186a593f1189f7c13f6b1322d9993c9f78adb9161e456ca96af","chunk-rich-11":"d45dc41278a1806a2763943ebbb8f141bc18f1c905431c248486744c443761ad","chunk-rich-12":"a9f53dcbe373bbb51ee4ad6a108d8613ca66cfb92214078a7c440fabfd2b3d06","chunk-rich-13":"ec0a14e921ba9d7c1bf4784d95ab7843ac4990e266508bc2a2f865a425d966d1","chunk-rich-14":"ff939eed9afa519335b80ceca299928167d5a95bb291635cacf5f9421f64bb94","chunk-rich-15":"fe028b46baef52dbc07cbd6560ed641c0ef46db483eb88a6fcf992afa1b2c6b4","chunk-rich-16":"eb83aaa86d0df7cada21acab803259cb3f749a8f65b0192b859a630b65a657d5","chunk-rich-17":"e327e9de4d1670cf5b5043e136a550c73d7ac89589cd6c151c8f1ca1135e7fc1","chunk-rich-18":"cfc629674bf931f9ebbe219081aa2b04a32c5d11ca92966152bacbebc408a7ec","chunk-rich-19":"14ac206c62f55b9d87ddfa60cf8211e5f1b33ed141dd794f06739d320419b776","chunk-rich-20":"b1376756c7b8f446dca21644d1369964c85eaac9d99e1ed94698f4c7acf6e6b6","chunk-rich-21":"74ddadd3c899a53f102a3fcd44285ea8f529bbd6f642815fbb61bb6edbb32157","chunk-rich-22":"4cbadbbe71e36c8bd169bc12d46a48ba1c1ae21b94502b25e285f435870154f9","chunk-rich-23":"ffd3a4095591df61d799616b26cabb23ba697519b23071ed7cbd7fe784215a9c","chunk-rich-24":"9ac27b4d271dd313173683c984acb2315d98fa8281e4cce7f39c37b8e4f94489","chunk-rich-25":"9c4fdb33d981d5d40ddc538e8c4aedb86e1a3cd8397d5e071ad6fb34484a5358","chunk-rich-26":"426fba204a2f084f4aac8b35335762393da57515a7878917e600ec8d9911d48a","chunk-rich-27":"248e0f825d6fdda54d21a21f3ebdce005bda33b3aade9e2e878cb7368774c5a5","chunk-rich-28":"1ed08016d8ae1ea2a712f578ae089ddb5299ebed2ed3e1c558e7498d5332bc29","chunk-rich-29":"79a052e10a508c35d3bba729ea08617e49fb37bd2e14f1383381cae83be49e43","chunk-rich-30":"a43ddc325a11cc5e6e634a46faac7c881aae02de67917083dc9e714a1c371305","chunk-rich-31":"db3ef478c8d9bfc7c08d968b6b07741c52ac1ec80ae3175b469b4d201502d28d","chunk-rich-32":"f14f141f7b50497f930f42168272e27a9059d808068b87690e1bf9e42da7b196","chunk-rich-33":"f3f3d9b918b1be085b0669857e7cc34fec6c456156363d1db7bb310e2a36c6d5","chunk-rich-34":"2c1e1de67945981ae502c1b0fcda31d5c57e2dc9892eacf3aa861cf81b262a80","chunk-rich-35":"2915f4b2393768b4bd840284a4037acac3be630622389002d8c39f3adfb020ac","chunk-rich-36":"f96bf2f6255d749ef14beac7a0d0d6620c40160f7f983e13dd6f4b46de00956e","chunk-rich-37":"05f8de1f7bbfc1cb1c8ed93e5523001b4792aeec1c1a8182795918e792e4eda8","chunk-rich-38":"7504041d963c4b33e0a26a456a2b76ec2c658cecaa3302b40813a3d04eff8ab9","chunk-rich-39":"bfddd6ae277b745beb99ebcc8e64ff3124605d4a54a7cda888ed9adcb0d00fdd","chunk-rich-40":"53aec985b7154bb2b14c38851bdf4eb2ffeddf13ad29e05a78c14abfc342ae34","chunk-rich-41":"6fbf5ea2908af2da6c6ea7f24bbc469ca7897509e1d8c2c9b9d3cc6ff5fc7cf5","chunk-rich-42":"10d3eaccb0b24fb6acbef31983cd7252203fc7465a56c88dc121212fe1d15e07","chunk-rich-43":"86406a344107e1b222b6b3794bec2b2b84ae979945481465fea1ef03384548aa","chunk-rich-44":"36755db842efac66159b2736ccaca7ab9b393332406f4a0a6d375ce5daa87d70","chunk-rich-45":"6aab7fe911f71537cc3175bb7aa815543bf1554bc7f9c74e95f854a22edf81d7","chunk-rich-46":"fd13f654c3b3854f1afca587e4eb5f4727d3982850bbaf3c11bae2a1f68b5809","chunk-rich-47":"e39dcdfa8b438d90a85ff9000df72d7d6a05b8483f2f002f0786b4ba54d5740c","chunk-calc":"2763944397d879584ac4e732a7d09ddbbd4cf06fe3a970e420e14947aaaa42c4","chunk-extra":"9eea510c7dc8bc30f82f90c2ea11775f10f341ef59c8b30da7262a7a4b6aaf88","chunk-issues":"7ec073c3b3c5516f657e9d28c6e92efcb1bd232c2c90db119d4e742419402a61","chunk-pro-overview":"5da58281f406e097109c920830d99808c15e2339214aa3ec9579f4aa50b26928","chunk-pro-01":"8aed0afeaa33f9489588d6df677ff0fd1758b24a01a21413a231ecf84e6cbcc0","chunk-pro-02":"a42dac0fc845706a85e7f656b88ad2a3c931e06bf63fc8568ac7ecb9e6628f6a","chunk-pro-03":"9d5033ddef09a491c2aa48874885f0cd00f41cf6290bd914adbd96430a1dc4dc","chunk-pro-04":"69dfc9b353919de08884d84a61d9592da52925839f2e85c8f6033ff4471da340","chunk-pro-05":"217c377cadbff5812a25344383893385898bbdb7b534d98b511dc2156239fe8b","chunk-pro-06":"5039aca1991e8213d9b216fa92d683f8425843b6219376d13c278ef476c1c6f0","chunk-pro-07":"a99195faf526b912cf9dc6d9adc44f850ad87f969c86f3c96999622b7451b90d","chunk-pro-08":"a18994b6780fc92473c2e692e2a7ad0db6d2a6f605969c6313b4badaea1254c5","chunk-pro-09":"a8010b24f239fd863c647d8ea9f0c8cd438a4c8f6835fb6670596137f07427db","chunk-pro-10":"bfc226b95b473dee3489d584c8a703229063e8328851eb488a7a53b44c0ac0eb","chunk-pro-11":"981e9ecb7cd3fc743e670e1fcbb632227baa12134f443fc219e652e9d08fad1c","chunk-pro-12":"cb1571999141e393d5865e4a09fd7cd432e4c9be88db00a7c88c6a8ba2f8f1b1","chunk-pro-13":"c238e33bf9f6456ae2dc29381d17ebb385e556eb4c7b1369899beb7ddcc1c944","chunk-pro-14":"fd409eee9c4226d8268a754bfcf23f30818680efc1caba6b413eb818de0551b3","chunk-pro-15":"40c5f7cb681961fe712416cbdabc78887d26b28db95729ae09ec4dd25a9322b1","chunk-pro-16":"fac206e452a4723c550d6e042430223b83107f081e5f3e748fca0ca980ecba84","chunk-pro-17":"660b05114b7bd1b25a643cfe6902e38f87b17f82d016bb8471a87cbb10ceb203","chunk-pro-18":"e7b8cd29c444735d43f251f12285e04e4cac93425c6fa54adee2f6ea2e6fe9ed","chunk-pro-19":"cf46d22301a73eaeb66a3bf24e13b4686370735e16d705754fe8bc65faf06aa1","chunk-pro-20":"82c88d3adfc8289adee9a46e3e9f7bda93c07e7d8f7e1c854a1e190cab83413a","chunk-pro-21":"8f53269ef69a0ccb33263ef702ff1f4ce2ce5e7da88428aca4a2a43aa051d6e4","chunk-pro-22":"d7345166e304e93a38255d007ab8fdd3e0539f9486aaaaa3269f0217bf627d82","chunk-pro-23":"cef39a84cc8558b7f03f2db30b9e1d34055c7e184a1edf9e1b392169a47eab07","chunk-pro-24":"118fb9058cc4f02daef57b549efb3e7e476c1c72cdd767d2c0aa81a7db842fc1","chunk-pro-25":"a25de5e1908085e4586d9051805bb9373a2c393ef5fde0695e63db3159000219","chunk-pro-26":"676be6c6a031164111c9af7b5efd1a2dbfccbf8e37479fe8afc4f9adcccee66a","chunk-pro-27":"bb9ffdf49f4cc0de67cc16545a243308510cff647812782deb2e8826ab0fbc75","chunk-pro-28":"c77671c978df029589e82cf3d7adac90b36a10ea7720eaee7d803bccd451a617","chunk-pro-29":"fc942b5199f1935f11e3f6f9bd284a6b87f85d0efb03d029a426e734edb0b795","chunk-pro-30":"d64a300df749674f49b95d3c06cfaaccac52ba9540d4a46ea46be91a39b5d9a3","chunk-pro-31":"d714215f120292600adb40dae6af30fc3e3a6d038372aa8c1e5d93e2c8cfe987","chunk-pro-32":"b502b93609ab51a7281c3bad29bf465f04b9a97647cdc10bcb1ad91d516adc2e","chunk-pro-33":"fc8904a4a7a4f07f19f8702d9cb4c2d6878035080b36537a20347abf9723702e","chunk-pro-34":"fce1452219f7c76bdb9c74bbfc4d8a0ef9a229c19fcfb67d8d42091e05c9dd81","chunk-pro-35":"0042a7c38f805cfc38cd230e5d28da023efb03d37757cfa58c76c0b8f29d546a","chunk-pro-36":"f590db1d5662f38460d10c36b55c0e20a67d500ae1c5277bca56c254f2e46908","chunk-pro-37":"8d3fd1f094a41f1497db2fee37110ff7a5fa9734326869a0339f3f69b6e1aaa5","chunk-pro-38":"c9cdd6301df6af3be3b40b73c5b0af4cd36e4181cb1ca79d28235b4dbfd431cd","chunk-pro-39":"9d3ac1016b9d39e2d37a7e1ec8a85764ded7c733519d3d422066334644d3d915","chunk-pro-40":"feb5b962978d85f515f726233dce461db1c44601405c489f14a91b122533292b","chunk-pro-41":"68cbb882b18fad37a73cbe43dd8609085f46b9e7f64a938744b637d5e976c0f9","chunk-pro-42":"9017c44df3116b491beb3364a370ac098ff37c4c84e0abc49b6fbac1a1342134","chunk-pro-43":"ada77d0a9880bc0d1e87e3ec5ebc571f73b9670e1aea06dc2d6b40fd733697aa","chunk-pro-44":"2ae90d8263d6cfbc8b5116a7b89ea450c7cf2514d8fcd6ea510556f80672fd4b","chunk-pro-45":"81ddc8a196a44776e3b582876b5b7f004a0bc4e5140edc26803086af419b83a8","chunk-pro-46":"3fbf392c2bebf24c55842c635ec8282a6a0ba391542eb689199a4d73648e3948","chunk-pro-47":"9b35129f66f11fa9e7146ea1ebd40bc9fc706e9294a5441730b67214560ba7e7","chunk-add-city":"82439dbeaf1f3606e95ae939ec3578211fffd61351a496d4f48d9acd8eca4f50","chunk-add-sheltercare":"9a8f1a3ad01e5f1599413ce10a8ed6277e65f862c476b6fc0c4aa32f07ec9b06","chunk-add-mesh":"f4bcc439668724027414f4477393418573e00e9948465cd05ead96b167b42e1d","chunk-add-school":"f08b4407aa21824e3e2b31a92450845dc902aeb8da0407187eafed6b108686e8","chunk-add-landuse":"dda3db285d4743b1bf61e2e4b2e6b63872eceb193137446e220ba993e6319500","chunk-add-welfare":"0c9f4f3d6960361353b82efbb2c72baecac902742389b354c34138d5b5003bc4","chunk-addfac-01":"048373fdb7c48a9b4376a0629e228a45235cc1d62bc9aa223806da05383443e8","chunk-addfac-02":"9283c4776fdfd9f4fdbce2dfc6c07c22954afa0e740397b0fa9838bc027a9b0a","chunk-addfac-03":"ef74b4f63557ccbd9e919817513236dc3e3d434b3996fd869ad48f1cefea8f3f","chunk-addfac-04":"200371d7011ec2cc6a9b9e246aca0d72be8e19a91cc538379150fe306df1a28b","chunk-addfac-05":"cb2a730dd35e6bc2b39c1258f4bda91354aeac7f7608893a61e2f63306a4a745","chunk-addfac-06":"ce82bd758e53681acfe73205dccf78a15578553718119bfc0d6bb3f3aa73bcbf","chunk-addfac-07":"c4ff3d35a8c8280afc59b9f9077f6bde34bbc11e3ab7c2ed7c4370878cfa08b2","chunk-addfac-08":"c0530c1f1c28e8c0fad2a3549c680324af9cd975135de812ee3cfe0f96fb4429","chunk-addfac-09":"a795d6ce212317f6b62d84ceb3f3652277d094bd9378278a3a8d1d9969f2a27a","chunk-addfac-10":"a5b30a0424f852fc24556fc550788a2c8f8de19fe024857c101e1ae602302bfa","chunk-addfac-11":"9346a5e58322cdec202cb84b5cc7e3428dd9db5530019d982c32cf67aa0ecb30","chunk-addfac-12":"3d88d94a4cfdfb66017260efdba26d093a23e4feec3e8d6ad755e693fbdcfcf7","chunk-addfac-13":"e3c887bbdb7a19f24a97fef4748a71e215b9ab05d6eb8df5f3d65ab308030b66","chunk-addfac-14":"ace1b32d085bf8d1f7e8ff94163de965d8bac2258afa85367f1a16cde409d508","chunk-addfac-15":"bd8f4d00be6ab88efbe85155d70086f3d17657eccdfb7a10382fcf5a46aa5450","chunk-addfac-16":"1d19eb04d600f8a4a5208a00806f8f054844811bb2205c21a8bead027e44a7dc","chunk-addfac-17":"a72ecb856641d2f0aeda584964db616ded1528a5c887286465101c190f5c8e8b","chunk-addfac-18":"ed016a8bf5fef1529bdb931040239fd3027755c97ea1b3fc3d3727775cc0ee83","chunk-addfac-19":"3b603693d2b34b42a5ffbeb3aca0505919d568527dd4eee65f281556fc199398","chunk-addfac-20":"b38d2c42175ac35ecf8caca1edf455f48f3583191dd80606a6a96081b82a283f","chunk-addfac-21":"70d7c3784433bbce23a8682a1eab52c5ee1aa21045a0dfbd808b074d539875cf","chunk-addfac-22":"01d76dc319b6b41b1897d6d76f76516194afcb133232b3a8eab0e6590ef6bd67","chunk-addfac-23":"2a10a690db89f01bb78c11fcccd8dcf463117b5f2285371e61b6c9ca90ad2239","chunk-addfac-24":"eae18aa5e23ac5fe2710822b63c273ed109a82586feed0e74ac98913b630074d","chunk-addfac-25":"84b86b49e5aeaafe27b447afe5fce756b935e9094da6b4d2da0f44a9450e2f6c","chunk-addfac-26":"fb915f650cd75eaea071f38af57235ba6ffb933d3b42c8f813af35d8f27f94cf","chunk-addfac-27":"070f5c0b3eed82a17b77742775e657ab2d895cc2d20d524a5cde25a906072c61","chunk-addfac-28":"0308eb3840a8ef8bc6fd532ab906f649ffdfc61d01f91c80e738de63d118164a","chunk-addfac-29":"8dd4a06a8f33dbffc2f6819ce5a186a32ae022acc8c8a68bd57aebb8c1996313","chunk-addfac-30":"65f25f5e5143fe4a461cf4e946662a90d97787b892095dac22495093e615b79e","chunk-addfac-31":"708213b5e34f1c96e30d613148eb2690e3b7c57ca00e08f536d19cf3a0674f24","chunk-addfac-32":"c70b23040da17166aefc502a610c178f84f65f5453089c955395f43df90df531","chunk-addfac-33":"3afeb85016412070834b23f568e066ee2d203c0ca7d0cbafc06e363b7cd5f33f","chunk-addfac-34":"de2b02e2fbbf5c77977133a0e1163a053ed7df63b58591b9fc240a3c2c683e48","chunk-addfac-35":"c1e5b116df10d87e0d7782f577adc19f2d9705a0b86e0d9a9543553a32d9990b","chunk-addfac-36":"5731ae5fb5fd29760a8c5f77d67d836e765e6bf83fb044ba269649a2a182ca99","chunk-addfac-37":"7d6acc3af54bc51e778b7543f2a9952673919dbe2a2143f248408f08406410ad","chunk-addfac-38":"010f8a0ef0335106ad31e644f038b54553df569899f49d95bd30598c52674de1","chunk-addfac-39":"dedf91c6c66d33715553f7287931ea7ac62cd0b95fed1a530562acc13bac71f1","chunk-addfac-40":"7d4a09cb3c4363b0e0f9e2b9540084490899adb4652a173329638b4736190f88","chunk-addfac-41":"b6e55541f287bbdde8c98eaef87427a17be936a9cef0818db5f26b603f512de1","chunk-addfac-42":"a6a17feed9424e74cbd5166ca7e0dca85f841321142c1cb5d7c85e55ad031181","chunk-addfac-43":"1aa2f010167019476d1e69afb3a11ec60646632afeaef42f277c4219945d2837","chunk-addfac-44":"ff84442afe84def003bf18887ce4694dd00a708fee38a0dba9754da8055a0fe1","chunk-addfac-45":"0e05920c2c4ed81c6240c993ef2d089ce69d60f887b27476f1c7a65411f31b3f","chunk-addfac-46":"387a456762de023d20e859382aa8e85a27b16faf3d9040ab5424218a5a786a7b","chunk-addfac-47":"730e0973d5b8033c222ff9552517aa96f831feb5b9760a8046d0b1b35a3dbf5f","chunk-cards":"2678b680405acffae9a49efc1c7b6a9f3ed1a5ee9dbefb56fc35cb6fdac649b6","chunk-bus-01":"0d4efe51726618180fcdc0c0a2a156981ff96d0255ffb279453fa817bf8391ef","chunk-bus-02":"a6a9d374cef3c88312ed530bd2550a9132abd1b312a930cb56d5255b9c19e7f6","chunk-bus-03":"d53894b445b915b4f036a5f09553d4b6ae3386f4360bad38bcad68907ebd5e9a","chunk-bus-04":"8699fffee866da7bf5457977d27669971cf30642244e5a9d0025da259df6c661","chunk-bus-05":"4f9bfdcfade8618ff01d6a6f2a2248899bdebada5a4b0aeece08bb2a9de533d3","chunk-bus-06":"96cfe318b456098d49b40f644a7c041d96d21786f723f67bd4d3d8f2274fa641","chunk-bus-07":"9d39293ac7999b073c39ca18114caf19bae88f8f1b3be55bc127c42f567bdd82","chunk-bus-08":"7cf420153cf170ced4e47f68ae7ee4bab35906ab8851cfefa784df19e935050f","chunk-bus-09":"6d1a490ed6eccfd7a4c7b18c9f024d0102544a061c29da5a53fed9c2cd1e0401","chunk-bus-10":"2165e654417fa74ee139603328ef68bcd5f1bf27a4c4346efb1b1c0d8a0a9c9e","chunk-bus-11":"0e2440718d28e4604d255a86b583a6f00c0b63dc4e7f31e258570146ccf46a74","chunk-bus-12":"6c108f009ad9bf905e55cc003446930e5a2e08a493fba2633ace6ec84c829658","chunk-bus-13":"d3d9d0c0706a2bb159b0d4b17a33b3ee6806c92b2aa444e0a77419d4aa6c1990","chunk-bus-14":"dd699bd49ee37bb3276b5bc53c65ea632ca682ff74e9eb0bcc7462ec6bdf2a85","chunk-bus-15":"96e39029b465a56647f7b7271da0b74fc6cc10ae3f8b8284d7ec49354fc8db8b","chunk-bus-16":"1a9d2eee4074baee16c9ffb72841f314d104bbe46be41f4f18cd26ebd11444bc","chunk-bus-17":"e5dc51f26c0d27b810c0df73124d3f7fbc0df9a916d02a6ee868075e117e5d90","chunk-bus-18":"d7c77ead894e96ac4bd2f880402afdcc117d9f397be8e4fb7abcea285deb596f","chunk-bus-19":"2518b0b690b4707f79b6c13d7d8c6a7b159f01bb0df1153e7d435dddec1254b5","chunk-bus-20":"b85d6b824316b9ecb86098d3568883ec6c4754ae3711ff98937e37a67ae41fc8","chunk-bus-21":"68d2e8be09dbe2d35cf9c914a2639f4a816ac16cc7368a12b060c2572b3f78f4","chunk-bus-22":"2777275e11e2d9e6f2c273126fe5cfbdd365232a7a9ffe5325e568799e8433b6","chunk-bus-23":"bd33b0613504abc5e52aa944774ddd70413f008bc8cb475765be7b8e85dab56d","chunk-bus-24":"f29ad2083d1eee1d442a38409cd30cd40bfde30630fd8e0ad35cf8bb7dacfe51","chunk-bus-25":"23a2cb08b90747d9402db0b520497554febd2b0d960d76eccf379ca58a8b6072","chunk-bus-26":"1790e6c0eac5b3459470994a1091f6229676fb3f14069c55b128846448b8d17d","chunk-bus-27":"91e8822c224ef3f780e8d9056527086c24f1ca16861370ed0b1fb15172878f15","chunk-bus-28":"f3b63d880dff896a04b92db266e3dd976b4e5eb49772f6161e9f818a38f34655","chunk-bus-29":"4bd37ff09dd85eed33aec7dbc3b0b1197a7c35d4864696c77c6fdd94e83c50eb","chunk-bus-30":"4296032221f27c5bdde011ffba4c7c5ac9279377297dee2470522b5ed10dd8cf","chunk-bus-33":"03abd585db68c4e839837f4d63e7af41b82afd5c972570d22e0076c42b947497","chunk-bus-34":"8667278a318cd54becedd859e42c498fb8cbe520ca11313e100fd44d35bb2b81","chunk-bus-36":"1e6efebb1cb30c2e6d40355fe9e4dba578980578115c5e778776afa69bc284c7","chunk-bus-37":"2c2edcc7ef02ba3dd6cb72b2ad2309e2d15704b60578c23e1c99a13a815c7d2b","chunk-bus-38":"9c8c8c8803202e00d1d6b4eec26283a0795367e85c27f5247b02012f4e3fd0d0","chunk-bus-39":"88cce696c6e3595f387dcac5b6cf98b200ac943dabe43b8d187a4593c282d92a","chunk-bus-40":"d0bee1d938fbf3477213e3976042f6cb29d6035b80381c3f0154d3c408021322","chunk-bus-41":"6dfbe30b90cdc430b859382bf747f01e418e79572f92d41f394b7419c37ecb24","chunk-bus-42":"0589c7dd9b2bd76c7a87bafb5368f7cb47d848b78c1ccdaf842ede3414916b48","chunk-bus-43":"02967dd190bc3c575ad731e4568ed73a5f0f976146317b92afd58b4ffcdf3e5b","chunk-bus-44":"9e236778ed920511e8db47b432bd23fdd0e427d0ca880976f1983b6b4e0bdc54","chunk-bus-47":"10cf3e6330fd61bae876c8c4142a78e0d56b437d463c5dfa101a8af5f44ecad4","chunk-rail-01":"b8d486a38adeac1e4cb1c7b799f50382ff239bdd6811d47a5d81d89326b21ba8","chunk-rail-02":"926d65aaa9dd304b2ebe4e72793e9c5e8cf46f273633f00af10e79c86f8cc1e2","chunk-rail-03":"d52374256b3b648fbb2c3eb25f36db9a22716f7298eeb29ea2d1a22331431b0a","chunk-rail-04":"95aa456762e80fc6c59d6d25dbcb62f8e7958659604ff759451b4f6ac9221bd3","chunk-rail-05":"d6f196bfeaa3357eaf7048674ac64d9b04817d91afcf77444f696e1b430ccd1b","chunk-rail-06":"de14f0af3094efbd6816e0b7f0d2931e40dbbc001d9d41d9bc70ed9f0639daa4","chunk-rail-07":"6c36b8bda0ac2c588a8cafa30ccbb2b1d6d5fa42b470a66f89cb7ce742e81b65","chunk-rail-08":"a8359fff6023aeac95cb5cc2e9810130ab44a0748df4b27dab36682fb19efe65","chunk-rail-09":"ee994eb6e5d8a5b760bc5dc02d82402f6237f1a0506e03fa1447265d186fca0b","chunk-rail-10":"bfa061a5e68e40a673edb451518c293a4b4ba95ccc868d163448479571850847","chunk-rail-11":"534149feca8760cada97ff9e0c58d47f6884ef0d4f6c652346dcf1851473eadc","chunk-rail-12":"577ae479958739b47b8c1c1a81d354fba2e66f38f2902064f1bdb2c8b86cbbd7","chunk-rail-13":"067d1ffca0e18a2c3d3fea8b1d29d2a6482e278410c1083f63d06811e2846eaa","chunk-rail-14":"1f20323c755a7128c8fd6536c0f8cea192f945bcf284153db2bb5acfaab7b28a","chunk-rail-15":"f32503dc29824e6fe2bdd92e2d03806583f172f9a73f8a16f581b85fa78bf5a4","chunk-rail-16":"efe8a77edb7015a0f1c28c16a8a8f8bb22f5c25453eacde5c13692ed8c035cb2","chunk-rail-17":"f3da723c7cc4a2e306e27a32aabdae3255d9b75c3fbfbd58bf2604de98e7ed33","chunk-rail-18":"257dba3a647966edb11ff3238691bc7bdddc0d78d7c23e2d9f0b62a13a661945","chunk-rail-19":"92058bb3cbfe877b9513dc1fb4d5194db1bc56b9b618dfbc184720cf3cac2093","chunk-rail-20":"bc9fa8ed51fc23b27def556c667df4c3759a9c798a4f7cb5b0aa9127b2aea220","chunk-rail-21":"09a9b3bf3add2add9e0cb5a0a7837dd8c67e48ec48146cbe15e3a5de9ab2aa5b","chunk-rail-22":"317cd53cf6c12cb289ee3e3eabe58b06e04055fdd8eaa8e7df20b8c7974baf66","chunk-rail-23":"e86006a6fb737dfe35df1d6c46dd43ac110a633410474eb999dd83d6562ab45f","chunk-rail-24":"385067580ab21268ad22e0cb9e1d890f1a697511b8edd03447aecd11a33c3d48","chunk-rail-25":"8858a0745d3195d34d964d9fd8e11d2c30fbfa6c2b0d9f79be9208bb55864e08","chunk-rail-26":"a449ee1e85293d34700cbb64f410e095c6df2d6db7313ac697a7f6a3f90363b1","chunk-rail-27":"a2e254d12dd5e30efb28de533e833fdb0a168d91370693101f8c79855b7a96a7","chunk-rail-28":"17daf0476a105230d83afeb44c23c18dbd7e50bd3ca6a46ba2746c6996d8bfc3","chunk-rail-29":"2b17bf1a2ed384440c4b5e424a54f8863b01dda699449d95eca3b29008bf1790","chunk-rail-30":"5439f1807d20026690db4eb876038a5e8a28f2483e9e361a376d21cf97cda50d","chunk-rail-31":"a75c71d4f03a4863b27575cbe194124b63cbda204f3b10036b5903d6b9f158cb","chunk-rail-32":"87b019329924141dfa44df03baa1c09efa28a852dc6df7eddf2e27e28c958c46","chunk-rail-33":"a16ef8f66a9fe6ee648d5240af0cfb649cb7b6148ddce72e8caa6e770637806c","chunk-rail-34":"d9417d2af37f86455b41ebc92b6cee77b8b7dc48f0c7c1c095f1d70836262305","chunk-rail-35":"6614f82935b4a9653f2d757134bbd5134065b48eca12fcef40bd11bdfbc38de7","chunk-rail-36":"39f4cf7abbcac99d9b6897544a990a4d61f9e9a42e1adf7eadd1c7edb01cda19","chunk-rail-37":"89d6b4f9e941889437445645255f1934da799b4c4484f9d39c2efeb3b7bff71d","chunk-rail-38":"cfca7d11dbbccfedecdcc4de3a56bb6606d421428d553a8c0f68b8a9fc0e2052","chunk-rail-39":"56ab158949252450c78d4d44d6cf1aef16cb51df9634bf4094f6053cbeee371b","chunk-rail-40":"39d98e14f16dd320359d68b3f84b959f5ccd464010aac23e6ffc1a7d553ca56d","chunk-rail-41":"93b7b50caf20091abef289ea882a6a2d23bcb4587d369caf929473eb5466eb65","chunk-rail-42":"be8727715c34f623a9992cb6cab1b42ba9a3a6e6fe763ad5350a7f6b84b8b2e0","chunk-rail-43":"5497048202d0accda18af9a972fa1842fef64d245d4fd255cdb62df291494bb4","chunk-rail-44":"a30c6b915d1da4690f5c19b7647c612fd61117e2ea5897856e9cc88b80532506","chunk-rail-45":"4f6f1db87a5b31c0b3ba4105e3e18384f5a39ac3e6968b613f2564ee62cea9f8","chunk-rail-46":"4a34a086b36495dfaccbb93a0bf1f56b84425c6589817e46e17348fa15f1653e","chunk-rail-47":"2105db08bca6c41c47143df8ac0edca0ddf86e0d4cc7ad34aa3dde1ee7020972","chunk-rail-overview":"f5cf570860ceeb7233956680c31f34eb9c5f3bb997793d5d2b9fca9ee10cc60b"};
     </script>
 <script>
       "use strict";
@@ -1895,13 +1897,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       // 政令市の市計レコードのうち、区が引き継ぐ元のコード（自動車分担率の二重数え防止用）
       function modalSourceCode(code) {
         if (!ADD_CITY || !ADD_CITY.modal) return null;
-        const row = ROW.get(code);
-        const nm = row ? row[1] : "";
-        if (!nm.includes("市") || !nm.endsWith("区")) return null;
-        const p2 = code.slice(0, 2);
-        let best = null;
-        for (const c of CITY_TOTAL_CODES) if (c.slice(0, 2) === p2 && c < code && ADD_CITY.modal[c] && (!best || c > best)) best = c;
-        return best;
+        // defix-patch（論点1）: modalCityRec の解決と必ず一致させる
+        const total = cityTotalCodeFor(code);
+        return total && ADD_CITY.modal[total] ? total : null;
       }
       const prefStatsCache = new Map();
       function prefStats(pref) {
@@ -1948,13 +1946,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         }
         if (ADD_CITY) {
           // 保育定員充足率・要介護認定率は、自治体ごとの収録レコードの分子・分母を県で合計する。
-          // 政令市は市計レコードしかないため、区のコードでは引かず二重に数えない。
+          // 政令市は市計レコードしかないため、区からは市計を引いて市あたり1回だけ数える
+          // （defix-patch: DEF-05。従来は区のコードで引けず政令市が丸ごと脱落していた）。
           let cap = 0, use = 0, kgD = 0, kgN = 0;
+          const seenHk = new Set(), seenKg = new Set();
           for (const r of rows) {
-            const hk = ADD_CITY.hoiku ? ADD_CITY.hoiku[r[0]] : null;
-            if (hk) { cap += hk[0]; use += hk[1]; }
-            const kg = ADD_CITY.kaigo ? ADD_CITY.kaigo[r[0]] : null;
-            if (kg) { kgD += kg[0]; kgN += kg[1]; }
+            const hkR = ADD_CITY.hoiku ? addCityRec("hoiku", r[0]) : null;
+            if (hkR) { const src = hkR.cityLevel ? (cityTotalCodeFor(r[0]) || r[0]) : r[0]; if (!seenHk.has(src)) { seenHk.add(src); cap += hkR.v[0]; use += hkR.v[1]; } }
+            const kgR = ADD_CITY.kaigo ? addCityRec("kaigo", r[0]) : null;
+            if (kgR) { const src = kgR.cityLevel ? (cityTotalCodeFor(r[0]) || r[0]) : r[0]; if (!seenKg.has(src)) { seenKg.add(src); kgD += kgR.v[0]; kgN += kgR.v[1]; } }
           }
           if (cap > 0) s.fillRate = (use / cap) * 100;
           if (kgD > 0) s.kaigoRate = (kgN / kgD) * 100;
@@ -2406,7 +2406,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         if (key === "carShare") { const x = modalCityRec(code); return x ? x.v[5] * 100 : null; }
         if (key === "kaigoRate") {
           if (!ADD_CITY || !ADD_CITY.kaigo) return null;
-          const kg = ADD_CITY.kaigo[code];
+          const kgR = addCityRec("kaigo", code);
+          const kg = kgR ? kgR.v : null;
           return kg && kg[0] > 0 ? (kg[1] / kg[0]) * 100 : null;
         }
         if (key === "youngRate") { const r = ROW.get(code); return r && r[6] > 0 ? (r[7] / r[6]) * 100 : null; }
@@ -2765,7 +2766,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         secret: { t: "秘匿（国勢調査）", b: "定義: 世帯数などが小さいメッシュで、個人が特定されないよう国勢調査の公表時に値を伏せることです。\n出典: 国勢調査 地域メッシュ統計（令和2年、e-Stat）。\n扱い: 秘匿メッシュの世帯系の値（世帯数・6歳未満世帯・通園児数・非就業者世帯の割合・女性就業率）は、このアプリでは「データなし」として扱い、充足度でも欠けている項目に数えます。人口・年齢や距離の値は秘匿の対象ではありません。" },
         merged: { t: "合算先メッシュ", b: "定義: 小規模なメッシュ（秘匿対象）の値を受けて合算して公表されているメッシュです。\n出典: 国勢調査 地域メッシュ統計（令和2年、e-Stat）。\n注意: 近くの小さいメッシュの分も含むため、世帯系の値がそのメッシュ単独の実態より大きめに出ます。メッシュ詳細ではその旨を注記しています。" },
         percentile: { t: "パーセンタイル／全国での位置・四分位", b: "定義: 値を小さい順に並べたときの位置を0〜100で表したものです。例えば90パーセンタイルは「大きい順で上位10%に当たる値」です。「全国上位○%」「全国下位○%」や公開用スコアの規格化、条件のしきい値に使っています。\n計算: 全国の自治体（またはメッシュ）の分布から10%ごとの区切り値と四分位（上位・下位25%）を同梱し、表示時に照合しています。条件のしきい値は原則として上位・下位25%です。" },
-        hensachi: { t: "偏差値換算（タイルの物差し）", b: "定義: 県画面・自治体詳細の分野ごとの一言タイルで、全国（自治体タイルでは県内も）の中での位置を、真ん中を50とする物差し（表示はおよそ25〜75）に換算して示したものです。\n計算: 平均と標準偏差から出す通常の偏差値ではなく、順位（パーセンタイル）を偏差値の形に換算しています。そのため、値の偏りが大きい指標でも端に張り付きません。実測の偏差値ではありません。\n見方: 50が真ん中で、大きいほど値が大きい側、小さいほど値が小さい側です。良い・悪いの向きは物差しでは決めず、タイルの色と一言で示します。自治体タイルでは、塗りのマーカーが全国での位置、輪郭のマーカーが県内での位置です（県内は、値のある自治体が県内に20以上ある指標でのみ出します）。" },
+        hensachi: { t: "偏差値換算（タイルの物差し）", b: "定義: 県画面・自治体詳細の分野ごとの一言タイルで、全国（自治体タイルでは県内も）の中での位置を、真ん中を50とする物差し（表示はおよそ25〜75）に換算して示したものです。\n計算: 平均と標準偏差から出す通常の偏差値ではなく、順位（パーセンタイル）を偏差値の形に換算しています。そのため、値の偏りが大きい指標でも端に張り付きません。実測の偏差値ではありません。\n見方: 50が真ん中で、物差しの向きは課題の深刻度で統一しています。右に行くほど深刻度が高く、左に行くほど低くなります。値が大きいほど深刻な指標（高齢化率など）は値の順位そのままに、値が小さいほど深刻な指標（子ども人口の変化率など）は順位を反転して置くので、どのタイルでも「右ほど深刻」と読めます。50より右が真ん中より深刻な側です。向きの判定が定まっていない指標では、値の順位のまま置きます。自治体タイルでは、塗りのマーカーが全国での位置、輪郭のマーカーが県内での位置です（県内は、値のある自治体が県内に20以上ある指標でのみ出します）。" },
         haversine: { t: "ハーバーサイン式（距離の計算）", b: "定義: 地球の丸みを考慮して、緯度・経度から2点間の直線距離を求める計算式です。\n使い方: このアプリの距離はすべて、メッシュ中心から最寄りのバス停・駅・施設までの直線距離をこの式で計算しています。道路に沿った距離や所要時間ではありません。\n加工: 距離は1m単位に丸めて同梱しているため、しきい値ぎりぎりのメッシュでは僅差が出ることがあります。" },
         blank: { t: "空白（交通空白）", b: "定義: 人口のある500mメッシュの中心から、最寄りのバス停と最寄りの駅の両方まで、しきい値（俯瞰は1,000m固定、詳細は変更可）以上の距離がある状態です。\n出典: バス停は国土数値情報P11（平成22年基準と古く、廃止済みの停留所を含む場合があります）、駅は国土数値情報N02-24。\n注意: 詳細ではGTFSのある地域でGTFSの停留所も使うため、同じ自治体でも俯瞰と詳細で空白の数が異なることがあります。" },
         blankShare: { t: "空白メッシュの割合", b: "定義: 人口のあるメッシュのうち、バス停・駅の両方まで1,000m以上ある「空白」メッシュの割合です。\n出典: 人口は将来推計人口（令和6年版）、バス停は国土数値情報P11、駅はN02-24。\n加工: 距離はメッシュ中心からの直線距離（ハーバーサイン式）で、1m単位に丸めています。" },
@@ -2797,7 +2798,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         waiting: { t: "待機児童数", b: "定義: 保育所等への利用申込みをしながら利用できていない児童の数です。0〜2歳の内数も収録しています。\n出典: こども家庭庁「保育所等関連状況取りまとめ（令和7年4月1日）」の市区町村別データ。\n注意: 政令市は市全体の値を区に表示し、「市全体の値」と明示しています。" },
         after17: { t: "17時以降の便", b: "定義: 最寄りのGTFS停留所で、平日に17時以降に出発するバスの本数です。夕方の迎えの足の目安として使います。\n出典: GTFSデータリポジトリ経由の実データ（取得日: 2026年11月25日）から、代表的な平日について集計しています。\n注意: 時刻表データ（GTFS実測）のある自治体だけで表示します。データがない自治体では未確認であり、便がないこととは異なります。" },
         slope: { t: "最大傾斜（坂道の目安）", b: "定義: そのメッシュを含む1kmメッシュの最大傾斜（度）で、坂道の目安です。標高そのものは表示しません。\n出典: 国土数値情報 G04-a 標高・傾斜度3次メッシュ（2011年度版）。\n加工: 1kmメッシュの値を、その中にある500mメッシュが受け継いでいます。0.5度刻みに丸めて収録しています。" },
-        schoolFar: { t: "学校まで2km以上の子ども（5〜14歳）", b: "定義: 最寄りの小学校・中学校まで2km以上あるメッシュに住む5〜14歳の数（割合は5〜14歳全体に対する比率）です。\n出典: 学校は国土数値情報 P29-13、人口は将来推計人口（令和6年版）の2025年推計。\n加工: 学校は自治体をまたいで最寄りを探しています。距離はメッシュ中心からの直線距離です。" },
+        schoolFar: { t: "学校まで2km以上の子ども（5〜14歳）", b: "定義: 最寄りの小学校・中学校まで2km以上あるメッシュに住む5〜14歳の数（割合は5〜14歳全体に対する比率）です。\n出典: 学校は国土数値情報 P29（2023年度版）、人口は将来推計人口（令和6年版）の2025年推計。\n加工: 学校は自治体をまたいで最寄りを探しています。距離はメッシュ中心からの直線距離です。" },
         nearestStop: { t: "最寄りのバス停・駅までの距離", b: "定義: メッシュ中心から最寄りのバス停／駅までの直線距離です。\n出典: バス停は国土数値情報P11（平成22年基準と古く、廃止済みの停留所を含む場合があります。名称表示には使っていません）、駅は国土数値情報 N02-24。\n加工: 距離はハーバーサイン式で計算し、1m単位に丸めています。詳細ではGTFSのある地域でGTFS停留所の情報も併せて表示します。" },
         modalShare: { t: "交通分担率（通勤・通学）", b: "定義: 常住地ベースの通勤・通学者（15歳以上）が利用する交通手段の割合です。\n出典: 総務省 令和2年国勢調査 従業地・通学地による人口・就業状態等集計「利用交通手段の種類数・利用交通手段，常住地又は従業地・通学地別通勤者・通学者数（15歳以上）」（統計表ID 0003454513、e-Stat APIで取得）。全市区町村を収録しています。\n注意: 分担率は利用交通手段の種類数による排他区分（徒歩のみ／鉄道・電車のみ／自家用車のみ等）で算出しています。複数手段の併用は「2種類」「3種類以上」にまとめて数えるため、手段別の割合の合計は100%になります。「その他」は「その他のみ＋2種類利用＋3種類以上利用」の合算です。この算出方法は従前の集計と異なるため、分担率の値は従前の表示と単純に比較できません。浜松市の新区（中央区・浜名区・天竜区）は直接のデータがないため、浜松市全体の値を表示しています。" },
         jukuOffices: { t: "学習塾の事業所数", b: "定義: 産業小分類823「学習塾」の事業所数です。\n出典: 総務省・経済産業省 令和3年経済センサス‐活動調査（統計表ID 0004005687、e-Stat APIで取得）。\n注意: 事業所数が0か、秘匿のため非公表かは、原典に該当セルが存在しないため判別できず、その場合は「未収録」と表示します。政令市は市全体の行と区の行の双方があり、区は区の値をそのまま表示します。表示のみで、公開用スコア・診断・カードの計算には使っていません。" },
@@ -2833,7 +2834,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         cardTargetNum: { t: "対象人数", b: "定義: その課題に当てはまる地域に住む、対象の年齢層の人数です。子ども側のカードは0〜14歳（カードにより年齢の切り方が異なります）、高齢者側のカードは65歳以上（K5は75歳以上）が対象です。\n出典: 人口は国土数値情報のメッシュ統計と将来推計人口に基づきます。将来の時点では、社人研推計などによる推計人数です。" },
         cardReason: { t: "根拠内訳", b: "定義: その自治体で、その課題の計算に最も効いている条件を1行で示したものです（例: 「バス停・駅から遠い児童が多い」）。\n使い方: ランキングの各行に出ます。強さが同じくらいでも、効いている条件が違えば対策の方向も違うため、順位とあわせて見てください。" },
         cardYear: { t: "時点の切替（今／2035年／2050年）", b: "定義: 課題カードのランキングで、見る時点を「今」「2035年」「2050年」から選ぶ切替です。\n将来の計算: 将来の時点では、人口だけを将来推計の値に置き換えて計算し直しています。バス停・駅・施設などの供給側は、現在のまま固定です。「人口だけが変わったらどうなるか」を見るための見込みであり、将来の予測そのものではありません。" },
-        cardLimitE: { t: "カードEの対象が限られる理由", b: "理由: カードE「夕方、迎えに間に合わない」は、バス時刻表データ（GTFS実測）で夕方の便を判定するため、時刻表データのある自治体のうち、夕方の便を判定できた766自治体だけが対象です。\n扱い: データの無い自治体は「問題なし」ではなく対象外として扱い、ランキングには並びません。" },
+        cardLimitE: { t: "カードEの対象が限られる理由", b: "理由: カードE「夕方、迎えに間に合わない」は、バス時刻表データ（GTFS実測）で夕方の便を判定するため、時刻表データのある自治体のうち、夕方の便を判定できた757自治体だけが対象です。鉄道駅から1km以内の区画は鉄道で帰れるため、判定から除いています。\n扱い: データの無い自治体は「問題なし」ではなく対象外として扱い、ランキングには並びません。GTFSに収録されていない路線は判定に入っていません。各自治体の判定の根拠（収録フィード・停留所数・判定した区画数）は、ランキングの各行に併記しています。" },
         cardLimitK6: { t: "カードK6の対象が限られる理由", b: "理由: カードK6「災害のとき避難が遠い」は、避難所・避難場所までの距離で判定するため、国土地理院のデータに地点が登録されている自治体だけが対象です。地点が1件も登録されていない15自治体は対象外です（登録は市町村が行い、公開に同意した施設のみが載ります）。\n扱い: 対象外の自治体は「問題なし」ではなく対象外として扱い、ランキングには並びません。京都府はハザードメッシュ集計がないため、ハザードの重み付けなしで計算しています。" },
         cardLimitK4: { t: "カードK4の対象が限られる理由", b: "理由: カードK4「介護・福祉の行き先が遠い」は、要介護認定率で重み付けするため、認定率を自治体に割り当てられた1,681自治体だけが対象です。介護保険の広域連合など、複数の市町村で構成する保険者の認定率は、個別の自治体に割り当てられないため対象外です。\n扱い: 対象外の自治体は「問題なし」ではなく対象外として扱い、ランキングには並びません。" },
         railway: { t: "鉄道路線", b: "定義: 鉄道の路線の線形です。俯瞰と自治体詳細の地図に重ねて表示し、詳細ではタップした位置の近くの路線名と事業者名を表示します。\n出典: 国土数値情報 鉄道データN02（国土交通省、2024年度版）。\n加工: 座標を小数4桁に丸め間引きして同梱しています。県境をまたぐ区間は両県に収録しています。" },
@@ -2868,7 +2869,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         secret: "人数が少ない地域で、誰のことか分からないよう値を伏せること",
         merged: "小さな区画の値を、近くの区画に合わせて一緒に公表したもの",
         percentile: "全国の自治体を値の小さい順に並べたとき、下から何%の位置かを示す物差し（大きいほど値が高い）",
-        hensachi: "全国や県内での位置を、真ん中を50とする物差しに換算したもの（順位からの換算で、実測の偏差値ではない）",
+        hensachi: "全国や県内での位置を、真ん中を50とする物差しに換算したもの（右ほど課題が深刻な向きに統一。順位からの換算で、実測の偏差値ではない）",
         haversine: "地球の丸みを考えて、2つの場所の直線距離を出す計算",
         blank: "バス停と駅のどちらからも遠く、バスや電車が使いにくい地域",
         blankShare: "町の区画のうち、バス停・駅から遠い区画の割合",
@@ -3143,6 +3144,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         for (let i = 1; i < count; i++) {
           const v = sorted[Math.min(sorted.length - 1, Math.floor((sorted.length * i) / count))] ?? 0;
           if (stops.length === 0 || v > stops[stops.length - 1]) stops.push(v);
+        }
+        // defix-patch (DEF-14): 大半が最小値（待機児童0人など）に張り付く指標では
+        // 級が潰れて凡例と全国平均マーカーが壊れるため、最小値より大きい値だけで
+        // 分位を取り直して級を補う。級が揃っている指標では何も変わらない。
+        if (stops.length < count - 1 && sorted.length) {
+          const base = stops.length ? stops[stops.length - 1] : sorted[0];
+          const rest = sorted.filter((v) => v > base);
+          const need = count - 1 - stops.length;
+          for (let i = 1; i <= need && rest.length; i++) {
+            const v = rest[Math.min(rest.length - 1, Math.floor((rest.length * i) / (need + 1)))];
+            if (v > stops[stops.length - 1]) stops.push(v);
+          }
         }
         return stops;
       }
@@ -4291,7 +4304,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         d.facLibrary = [];
         try {
           const af = await ensureAddFac(code.slice(0, 2));
-          const city = code.slice(0, 3) + "00";
+          const city = cityTotalCodeFor(code);
           const bound = BOUND_BY_CODE.get(code);
           const pick = (tab, latI, lonI) => {
             if (!tab) return [];
@@ -4316,8 +4329,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (ADD_WELFARE) {
             let w = ADD_WELFARE.get(code);
             if (!w) {
-              const city = code.slice(0, 3) + "00";
-              const wc = city !== code ? ADD_WELFARE.get(city) : null;
+              const city = cityTotalCodeFor(code);
+              const wc = city ? ADD_WELFARE.get(city) : null;
               if (wc) {
                 const bound = BOUND_BY_CODE.get(code);
                 w = bound ? wc.filter((p) => pointInFeature(bound.polys, p[1], p[0])) : wc;
@@ -4331,8 +4344,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (ADD_SHELTERCARE) {
             let sc = ADD_SHELTERCARE[code];
             if (!sc) {
-              const city = code.slice(0, 3) + "00";
-              const scc = city !== code ? ADD_SHELTERCARE[city] : null;
+              const city = cityTotalCodeFor(code);
+              const scc = city ? ADD_SHELTERCARE[city] : null;
               if (scc) {
                 const bound = BOUND_BY_CODE.get(code);
                 sc = bound ? scc.filter((p) => pointInFeature(bound.polys, p[2], p[1])) : scc;
@@ -4935,7 +4948,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (!ms2.length) return "";
           return `<div class="chipgroup"><h4>${esc(gname)}</h4><div class="chips" style="margin-top: 0.375rem">${ms2.map(chipHtml).join("")}</div></div>`;
         }).join("") + (window.__udChipsHtml ? window.__udChipsHtml() : "");
-        for (const btn of $("ov-metrics").querySelectorAll("button")) {
+        for (const btn of $("ov-metrics").querySelectorAll("button[data-metric]")) {
           btn.addEventListener("click", () => {
             ovMetricKey = btn.getAttribute("data-metric");
             rankElderlyDefault = false;
@@ -5325,7 +5338,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const q = inputEl.value.trim();
         const box = boxEl;
         if (!q) { box.innerHTML = ""; searchFacResults = []; return; }
-        const digits = q.replace(/[-ー－\s]/g, "");
+        // defix-patch (DEF-10): 全角数字と表記ゆれ（ヶ/ケ、竜ヶ崎→龍ケ崎、
+        // 塩釜→塩竈）をそろえてから照合する。表示には使わない。
+        const foldQ = (x) => x.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[\uFF0D\u2212]/g, "-").replace(/竜ヶ/g, "龍ヶ").replace(/塩釜/g, "塩竈").replace(/ヶ/g, "ケ");
+        const foldName = (x) => x.replace(/ヶ/g, "ケ");
+        const qF = foldQ(q);
+        const digits = qF.replace(/[-ー－\s]/g, "");
         let html = "";
         let foundPostal = false;
         if (/^\d{7}$/.test(digits)) {
@@ -5345,12 +5363,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         }
         // 都道府県の候補（県名が自治体名に含まれる場合も、県と自治体の両方を出す）
         // 都道府県候補は前方一致に限る（例:「京都」で東京都のような部分一致は出さない）
-        const prefHits = prefList().filter((p) => p.startsWith(q));
+        const prefHits = prefList().filter((p) => foldName(p).startsWith(qF));
         if (prefHits.length) {
           html += `<div class="listbox">${prefHits.map((p) =>
             `<div><button type="button" class="rowbtn" data-prefcand="${esc(p)}"><span class="nm">${esc(p)}</span><span class="cd">都道府県</span></button></div>`).join("")}</div>`;
         }
-        const cands = META.rows.filter((r) => r[1].includes(q) || r[2].includes(q)).slice(0, 8);
+        const cands = META.rows.filter((r) => foldName(r[1]).includes(qF) || foldName(r[2]).includes(qF)).slice(0, 8);
         if (cands.length) {
           html += `<div class="listbox">${cands.map((r) =>
             `<div><button type="button" class="rowbtn" data-code="${esc(r[0])}"><span class="nm">${esc(r[2])} ${esc(r[1])}</span><span class="cd">${esc(r[0])}</span></button></div>`).join("")}</div>`;
@@ -5360,7 +5378,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             const hits = [];
             const push = (arr, kind) => {
               for (const p of arr) {
-                if (p.name.includes(q)) { hits.push({ ...p, kind }); if (hits.length >= 30) break; }
+                if (foldName(p.name).includes(qF)) { hits.push({ ...p, kind }); if (hits.length >= 30) break; }
               }
             };
             push(EXTRA.schools, "school");
@@ -5388,8 +5406,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           let near = [];
           if (!/^\d+$/.test(digits)) {
             for (let L = q.length - 1; L >= 1 && !near.length; L--) {
-              const p = q.slice(0, L);
-              near = META.rows.filter((r) => r[1].includes(p) || r[2].includes(p)).slice(0, 5);
+              const p = qF.slice(0, L);
+              near = META.rows.filter((r) => foldName(r[1]).includes(p) || foldName(r[2]).includes(p)).slice(0, 5);
             }
           } else if (digits.length === 7 && EXTRA) {
             const pre = digits.slice(0, 5);
@@ -7187,8 +7205,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             ["総人口（2050年推計）", `${fmtInt(fut[3])}人（2025年 ${fmtInt(fut[2])}人）`],
           ] : []),
           ["65歳以上（2025推計）", `${fmtInt(row[7])}人`],
-          ["最寄りのバス停まで", fmtDist(row[8])],
-          ["最寄りの駅まで", fmtDist(row[9])],
+          ["最寄りのバス停まで", row[8] == null ? "圏外（3km超）" : fmtDist(row[8])],
+          ["最寄りの駅まで", row[9] == null ? "圏外（25km超）" : fmtDist(row[9])],
         ];
         if (d.gtfs) {
           items.push(
@@ -7444,23 +7462,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const tab = ADD_CITY[kind];
         if (!tab) return null;
         if (tab[code]) return { v: tab[code], cityLevel: false };
-        const city = code.slice(0, 3) + "00";
-        if (city !== code && tab[city]) return { v: tab[city], cityLevel: true };
+        // defix-patch (DEF-01): 接頭辞（先頭3桁＋00）での推測はしない。
+        // 自市の市計コードが表にある場合だけ市全体の値を引き継ぐ。
+        const total = cityTotalCodeFor(code);
+        if (total && total !== code && tab[total]) return { v: tab[total], cityLevel: true };
         return null;
       }
+      // 政令市の区コードから、その市の市計コードを自治体マスタから求める
+      // （defix-patch: DEF-01 是正。コードの接頭辞や「表にある最大の市計」からの
+      // 推測はしない。その市の区の並びから自市の市計だけを特定し、他市の市計へ
+      // 落ちることを構造的に防ぐ。区でない自治体・特別区は null）。
+      function cityTotalCodeFor(code) {
+        const row = ROW.get(code);
+        if (!row) return null;
+        const m = (row[1] || "").match(/^(.+市).+区$/);
+        if (!m) return null;
+        let first = code;
+        for (const r of META.rows) {
+          if (r[2] === row[2] && r[1].indexOf(m[1]) === 0 && /区$/.test(r[1]) && r[0] < first) first = r[0];
+        }
+        const pref = code.slice(0, 2);
+        let best = null;
+        for (const c of CITY_TOTAL_CODES) if (c.slice(0, 2) === pref && c < first && (!best || c > best)) best = c;
+        return best;
+      }
+
       // 政令市の市計コード。交通分担率と児童生徒数は、区に直接データがない場合に
       // 市計の値を引き継ぐ（カード計算 build_cards2.py の modal_for と同じ規則:
       // 引き継ぎは政令市の区だけに限り、同じ都道府県内の市計コードのうち
       // 当該コードより小さい最大のものを引く）。
       const CITY_TOTAL_CODES = ["01100", "04100", "11100", "12100", "13100", "14100", "14130", "14150", "15100", "22100", "22130", "23100", "26100", "27100", "27140", "28100", "33100", "34100", "40100", "40130", "43100"];
       function cityTotalFallback(tab, code, totals) {
-        const row = ROW.get(code);
-        const nm = row ? row[1] : "";
-        if (!nm.includes("市") || !nm.endsWith("区")) return null;
-        const pref = code.slice(0, 2);
-        let best = null;
-        for (const c of totals || CITY_TOTAL_CODES) if (c.slice(0, 2) === pref && c < code && tab[c] && (!best || c > best)) best = c;
-        return best ? { v: tab[best], cityLevel: true } : null;
+        // defix-patch（アーキテクチャ見直し検討案・論点1）: 従来は「表にある
+        // 市計のうち当該コードより小さい最大のもの」を引いていたため、自市の
+        // 市計が表に無いと別政令市の市計へ落ちる余地があった。自市の市計
+        // コードを先に特定し、それが表に無い場合は欠損を返す。
+        const total = cityTotalCodeFor(code);
+        if (total && total !== code && tab[total]) return { v: tab[total], cityLevel: true };
+        return null;
       }
       function modalCityRec(code) {
         if (!ADD_CITY || !ADD_CITY.modal) return null;
@@ -7810,10 +7849,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (at != null) row("交通事故の件数（全年齢、2023〜2025年）", "accTotal", `${fmtInt(at)}件（3年合計）<br /><span class="avgnote">警察庁の本票データの全事故です。件数は人口や交通量の多い自治体ほど多くなるため、自治体どうしの危険度の比較には使わないでください</span>`);
           const ip = addCityRec("ipss", code);
           if (ip) { const v = ip.v; row("将来推計（社人研・年齢別）", "ipssAge", `高齢化率 2035年 ${Number(v[0]).toFixed(1)}% ／ 2050年 ${Number(v[1]).toFixed(1)}% ・ 子ども（0〜14歳）2025年 ${fmtInt(v[2])}人 → 2035年 ${fmtInt(v[3])}人（${Number(v[5]).toFixed(1)}%）→ 2050年 ${fmtInt(v[4])}人（${Number(v[6]).toFixed(1)}%）${cn(ip)}<br /><span class="avgnote">全国平均：高齢化率 2035年 ${avgPct1(NAT_AVG.ipssElderly2035)} ／ 2050年 ${avgPct1(NAT_AVG.ipssElderly2050)} ・ 子ども（0〜14歳）の変化 2035年 ${avgPct1(NAT_AVG.ipssKidsChg2035)} ／ 2050年 ${avgPct1(NAT_AVG.ipssKidsChg2050)}</span>${chDumbbell(Number(v[1]), NAT_AVG.ipssElderly2050, "%", "高齢化率（2050年推計）")}`); }
-          const jk = ADD_CITY.juku ? ADD_CITY.juku[code] : null;
+          const jkR = ADD_CITY.juku ? addCityRec("juku", code) : null;
+          const jk = jkR ? jkR.v : null;
           if (jk != null) row("学習塾の事業所数（2021年、経済センサス）", "jukuOffices", `${fmtInt(jk)}件`);
           else row("学習塾の事業所数（2021年、経済センサス）", "jukuOffices", `未収録（原典に該当セルがありません。事業所数が0か、秘匿のため非公表かは判別できません）`);
-          const ky = ADD_CITY.kyoyo ? ADD_CITY.kyoyo[code] : null;
+          const kyR = ADD_CITY.kyoyo ? addCityRec("kyoyo", code) : null;
+          const ky = kyR ? kyR.v : null;
           if (ky != null) row("教養・技能教授業の事業所数（2021年、経済センサス）", "kyoyoOffices", `${fmtInt(ky)}件`);
           else row("教養・技能教授業の事業所数（2021年、経済センサス）", "kyoyoOffices", `未収録（原典に該当セルがありません。事業所数が0か、秘匿のため非公表かは判別できません）`);
           const st = studentsCityRec(code);
@@ -7822,7 +7863,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           const tpoi = ADD_CITY.tourismPoi ? ADD_CITY.tourismPoi[code] : null;
           trow("観光POI（宿泊系）（OSM集計）", "tourismPoi", tpoi ? `${fmtInt(tpoi[0])}件` : "データなし");
           trow("観光POI（訪問系）（OSM集計）", "tourismPoi", tpoi ? `${fmtInt(tpoi[1])}件` : "データなし");
-          const tcen = ADD_CITY.tourismCensus ? ADD_CITY.tourismCensus[code] : null;
+          const tcenR = ADD_CITY.tourismCensus ? addCityRec("tourismCensus", code) : null;
+          const tcen = tcenR ? tcenR.v : null;
           if (tcen) {
             trow("旅館，ホテル事業所数・従業者数（2021年、経済センサス）", "tourismHotel", `事業所数 ${tcen[0] != null ? `${fmtInt(tcen[0])}件` : "データなし"} ・ 従業者数 ${tcen[4] != null ? `${fmtInt(tcen[4])}人` : "データなし"}`);
             trow("宿泊業，飲食サービス業の構成比（観光依存度、2021年）", "tourismShare", `事業所 ${tcen[8] != null ? `${(tcen[8] * 100).toFixed(1)}%` : "データなし"} ・ 従業者 ${tcen[9] != null ? `${(tcen[9] * 100).toFixed(1)}%` : "データなし"}${avgParen(`事業所 ${avgPct1(NAT_AVG.tourismShareOffices)} ・ 従業者 ${avgPct1(NAT_AVG.tourismShareEmployees)}`)}${tcen[9] != null ? chDumbbell(tcen[9] * 100, NAT_AVG.tourismShareEmployees, "%", "宿泊業，飲食サービス業の構成比（従業者）") : ""}`);
@@ -8808,7 +8850,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         F4: ["最寄りの高校から遠い割合が高い", "高校1校あたりの15〜19歳人口が多い（選択肢が少ない）"],
       };
       const CARD_NOTES = {
-        E: "時刻表データのある自治体のうち、夕方の便を判定できた766自治体が対象です。データの無い自治体は『問題なし』ではなく対象外として扱います",
+        E: "時刻表データのある自治体のうち、夕方の便を判定できた757自治体が対象です。鉄道駅から1km以内の区画は、鉄道で帰れるため判定から除いています。GTFSに収録されていない路線は判定に入っていません。データの無い自治体は『問題なし』ではなく対象外として扱います",
         K4: "要介護認定率を割り当てられた1,681自治体が対象です",
         A: "家族の送迎負担が大きい地域を、バス停・駅からの遠さと世帯構成（共働き・ひとり親）から見立てたカードです",
         K1: "農林水産省の「食料品アクセス困難人口」（店舗まで500m超かつ自動車の利用が困難な65歳以上）の定義とは異なる代理指標です",
@@ -8820,7 +8862,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         P3: "医療機関が遠い地域の75歳以上は、65歳以上の内訳からの按分推計です",
         T1: "時刻表データ（GTFS）のある自治体のうち、停留所が30か所以上ある471自治体が対象です。データの無い自治体は『問題なし』ではなく対象外として扱います",
         T2: "時刻表データ（GTFS）のある自治体のうち、停留所が30か所以上ある471自治体が対象です。データの無い自治体は『問題なし』ではなく対象外として扱います",
-        T4: "時刻表データ（GTFS）のある自治体のうち、停留所が30か所以上ある468自治体が対象です。データの無い自治体は『問題なし』ではなく対象外として扱います",
+        T4: "時刻表データ（GTFS）のある自治体のうち、停留所が30か所以上ある471自治体が対象です。データの無い自治体は『問題なし』ではなく対象外として扱います",
         F4: "対象は15〜19歳（5歳階級のため、高校生の年齢（15〜17歳）ちょうどではありません）。高校等は、国土数値情報 学校（2023年度版）の高等学校・中等教育学校・高等専門学校・特別支援学校です。距離はメッシュ中心からの直線距離で、2km以上を「遠い」としています",
       };
       const CARD_COMMON_NOTE = "福島県浜通りの13市町村は、もとデータで所属未定に集約されていたメッシュを自治体に割り当て直して計算しています。この13市町村の値は推計です（数値に「推計」と表示します）";
@@ -8982,6 +9024,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         }
         return out;
       }
+      // defix-patch: カードEの判定の根拠（収録フィード・停留所数・判定した
+      // 区画数・鉄道徒歩圏で除いた子どもの数）を各行に併記する
+      function cardEEvidenceHtml(code) {
+        const ev = (typeof CARDS !== "undefined" && CARDS && CARDS.cards && CARDS.cards.E) ? CARDS.cards.E.ev : null;
+        const v = ev ? ev[code] : null;
+        if (!v) return "";
+        let s = `判定の根拠: 収録フィード ${esc(v[1] || "—")} ・ 収録停留所 ${fmtInt(v[0])}か所 ・ 判定した区画 ${fmtInt(v[2])}か所`;
+        if (v[3] > 0) s += `（鉄道駅から1km以内の区画の子 約${fmtInt(v[3])}人は、鉄道で帰れるため判定から除いた）`;
+        else if (v[3] === -1) s += "（この町の時刻表データは旧形式のため、鉄道駅の徒歩圏の除外はしていません）";
+        return `<div class="meta">${s}。GTFSに収録されていない路線は判定に入っていません</div>`;
+      }
       function crRowHtml(e, i, st) {
         const row = ROW.get(e.code);
         const nm = row ? `${esc(row[2])} ${esc(row[1])}` : e.code;
@@ -8995,6 +9048,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             <span class="nm">${nm}</span>${e.s >= CARDS_STRONG_TH ? '<span class="strong-badge">強い</span>' : ""}
             <div class="meta"><span class="lol" aria-hidden="true"><span class="lol-stem" style="width:${p}%"></span><span class="lol-dot" style="left:${p}%"></span></span> <span class="sval${cardEst(st.cardId, e.code) ? " est-val" : ""}">強さ ${p}%</span> ／ <span class="${cardEst(st.cardId, e.code) ? "est-val" : ""}">対象 約${fmtInt(e.n)}人</span>${cardEst(st.cardId, e.code) ? '<span class="est-chip">推計</span>' : ""}</div>
             ${reason ? `<div class="meta">根拠内訳: ${esc(reason)}</div>` : ""}
+            ${st.cardId === "E" ? cardEEvidenceHtml(e.code) : ""}
           </div>
           <button type="button" class="btn" data-crdetail="${e.code}" aria-label="${nm}の詳細を開く">詳細</button>
         </div>`;
@@ -9499,10 +9553,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const g = !!dt.gtfs;
         const head = ["メッシュコード", "人口（2020年実績）", "人口（2025年推計）", "0〜4歳", "5〜9歳", "10〜14歳", "15〜19歳", "65歳以上", "最寄りのバス停まで", "最寄りの駅まで"];
         if (g) head.push("バス便数（平日・1日）", "17時以降の便", "最終便");
-        const out = [csvMeta(`${dt.name} のメッシュ値一覧（${dt.meshes.length}メッシュ）`, ["# 距離はメッシュ中心からの直線距離です。周囲に地点がない場合は「3km圏内に無し」と表記しています。"]), head.join(",")];
-        const dist = (v) => (v == null ? "3km圏内に無し" : v >= 1000 ? `${(v / 1000).toFixed(1)}km` : `${Math.round(v)}m`);
+        const out = [csvMeta(`${dt.name} のメッシュ値一覧（${dt.meshes.length}メッシュ）`, ["# 距離はメッシュ中心からの直線距離です。探索範囲の外にある場合は、バス停は「圏外（3km超）」、駅は「圏外（25km超）」と表記しています。"]), head.join(",")];
+        const dist = (v, cap) => (v == null ? cap : v >= 1000 ? `${(v / 1000).toFixed(1)}km` : `${Math.round(v)}m`);
         for (const r of dt.meshes) {
-          const cells = [r[0], Math.round(r[1]), Math.round(r[2]), Math.round(r[3]), Math.round(r[4]), Math.round(r[5]), r[6] == null ? "データなし" : Math.round(r[6]), Math.round(r[7]), dist(r[8]), dist(r[9])];
+          const cells = [r[0], Math.round(r[1]), Math.round(r[2]), Math.round(r[3]), Math.round(r[4]), Math.round(r[5]), r[6] == null ? "データなし" : Math.round(r[6]), Math.round(r[7]), dist(r[8], "圏外（3km超）"), dist(r[9], "圏外（25km超）")];
           if (g) cells.push(r[11] == null ? "データなし" : r[11], r[12] == null ? "データなし" : r[12], r[13] == null ? "データなし" : r[13]);
           out.push(cells.map(csvCell).join(","));
         }
@@ -10178,7 +10232,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         // botfix-patch: 接尾辞なし形（core）のうち、普通の言葉や地方名と衝突するものは
         // 部分一致の対象から外す（「高いの」→いの町、「あまり」→あま市、「東北で」→東北町、
         // 「中央値」→中央区等の誤爆防止）。正式名（いの町・あま市・東北町など）での一致は従来どおり効く。
-        var BOTFIX_UNSAFE_CORES = { "東北": 1, "東海": 1, "関東": 1, "近畿": 1, "関西": 1, "中国": 1, "四国": 1, "九州": 1, "北陸": 1, "中央": 1, "昭和": 1 };
+        var BOTFIX_UNSAFE_CORES = { "東北": 1, "東海": 1, "関東": 1, "近畿": 1, "関西": 1, "中国": 1, "四国": 1, "九州": 1, "北陸": 1, "中央": 1, "昭和": 1, "おおい": 1, "みどり": 1 };
         function botfixUnsafeCore(core) {
           if (BOTFIX_UNSAFE_CORES[core]) return true;
           if (core.length <= 2 && /^[ぁ-ゖァ-ヺー]+$/.test(core)) return true;
@@ -10195,11 +10249,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         }
         // 照合形の出現位置を返す。接尾辞なし形（core）の場合は、直後が都府県市町村区なら
         // 都道府県名や別の正式名の一部とみなして数えない（例:「岐阜県」の「岐阜」）。
+        // defix-patch (DEF-09): 語幹の後ろに普通名詞が続く言い回し（富士山・
+        // 南部地域・高山地帯・朝日新聞など）は自治体の語幹として数えない。
+        // また、おおい町・みどり市のように普通の言葉と重なる名前は、
+        // 「〜がおおい町は」のような言い回しの中の出現を自治体の指定として
+        // 数えない（「おおい町の人口」のような正式名の使い方は従来どおり）。
+        var BOTFIX_GENERIC_SUFFIX = ["山", "地域", "地帯", "新聞", "方面", "地方", "平野", "盆地", "半島"];
+        var BOTFIX_KANA_NAMES = { "おおい町": 1, "おおい市": 1, "みどり市": 1 };
         function formOccurs(s, f, core) {
           var i = -1;
           while ((i = s.indexOf(f, i + 1)) !== -1) {
-            if (!core) return i;
-            if ("都府県市町村区".indexOf(s.charAt(i + f.length)) === -1) return i;
+            if (!core) {
+              if (BOTFIX_KANA_NAMES[f] && i > 0 && "がはも".indexOf(s.charAt(i - 1)) !== -1) {
+                var nx = s.charAt(i + f.length);
+                if (nx === "" || "は？?。、".indexOf(nx) !== -1) continue;
+              }
+              return i;
+            }
+            if ("都府県市町村区".indexOf(s.charAt(i + f.length)) !== -1) continue;
+            var tail = s.slice(i + f.length, i + f.length + 2);
+            if (BOTFIX_GENERIC_SUFFIX.some(function (g) { return tail.indexOf(g) === 0; })) continue;
+            return i;
           }
           return -1;
         }
@@ -10772,6 +10842,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               return;
             }
           }
+          // defix-patch (DEF-09): 浜松市の旧区名（2024年1月の区再編前）は
+          // 新しい区に読み替えて答える。北区は中央区と浜名区に分かれたため候補で聞く。
+          var hmOld = s.match(/浜松市(中区|東区|西区|南区|北区|浜北区)/);
+          if (hmOld) {
+            if (hmOld[1] === "北区") {
+              say("浜松市は2024年1月に区が再編されて、北区は中央区と浜名区に分かれたにゃ。どちらの区で答えようか？", [
+                { label: "浜松市中央区", fn: function () { muniAnswer(ROW.get("22138"), ind); } },
+                { label: "浜松市浜名区", fn: function () { muniAnswer(ROW.get("22139"), ind); } },
+              ]);
+              return;
+            }
+            var hmMap = { "中区": "22138", "東区": "22138", "西区": "22138", "南区": "22138", "浜北区": "22139" };
+            var hmRow = ROW.get(hmMap[hmOld[1]]);
+            if (hmRow) {
+              say("浜松市は2024年1月に区が再編されて、「浜松市" + hmOld[1] + "」は今の「" + hmRow[1] + "」にあたるにゃ。新しい区で答えるにゃ。");
+              muniAnswer(hmRow, ind);
+              return;
+            }
+          }
           // 比較（2つの自治体が出てくる質問）
           if (/どっち|どちら|比べ|比較/.test(s)) {
             var munis = findMunis(s);
@@ -10790,7 +10879,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             var spref = findPref(s);
             if (spref) {
               var stripped = s.split(spref).join(" ").split(spref.replace(/(都|府|県)$/, "")).join(" ");
-              if (!findMuni(stripped)) { topAnswer(ind, spref, /(最小|低い|少ない|小さい)/.test(s) && !/(高い|多い|大きい)/.test(s)); return; }
+              var fmS = findMuni(stripped);
+              // smallfix-patch: 県名を除いた文が同名で絞れない場合に、同名確認へ
+              // 落とさず順位回答を優先する（順位回答と同名確認を同時に出さない）。
+              // 元の文で自治体が確定する場合は、従来どおり自治体の回答を優先する。
+              if (!fmS || (!fmS.row && !(findMuni(s) || {}).row)) { topAnswer(ind, spref, /(最小|低い|少ない|小さい)/.test(s) && !/(高い|多い|大きい)/.test(s)); return; }
             }
           }
           // 自治体＋指標（辞書より先に判定する。「高齢化率」等は両方に当たるため）
@@ -13043,6 +13136,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           }
         };
         var activeSet = null;
+        var activeSets = []; // multiset-patch: 選択中のセット（選んだ順。末尾が最後に選んだセット）
+        var ovMetricBeforeSets = null; // multiset-patch: セットを選び始める直前の俯瞰指標（全部外したら戻す）
+        var SET_LABELS = { kids: "子育て", elderly: "高齢者", traffic: "交通" };
+        function noteSetsBefore() {
+          if (!activeSets.length && !ovMetricBeforeSets && typeof ovMetricKey !== "undefined") ovMetricBeforeSets = ovMetricKey;
+        }
+        function syncSets() {
+          // multiset-patch: activeSets に合わせてチップ・引き継ぎ・ノート・塗り分けを同期する。
+          // 重ね描きは選んだセット全部の和集合、塗り分けは最後に選んだセット優先。
+          for (var k in SETS) { var c = el(SETS[k].chip); if (c) c.setAttribute("aria-pressed", String(activeSets.indexOf(k) >= 0)); }
+          activeSet = activeSets.length ? activeSets[activeSets.length - 1] : null;
+          var note = el("entry-set-note");
+          if (!activeSets.length) {
+            window.__entryDt = null;
+            if (note) { note.hidden = true; note.textContent = ""; }
+            if (ovMetricBeforeSets) { var bm = ovMetricBeforeSets; ovMetricBeforeSets = null; setOvMetric(bm); }
+            // defix-patch (DEF-07): セットを全部外したらレンズも標準に戻す
+            if (typeof setLens === "function") setLens("all");
+            return;
+          }
+          // defix-patch (DEF-07): 最後に選んだセットのレンズに追随させる
+          if (typeof setLens === "function") setLens(SETS[activeSet].lens || "all");
+          var show = {};
+          activeSets.forEach(function (n) { var sh = (SETS[n].dt && SETS[n].dt.show) || {}; for (var key in sh) if (sh[key]) show[key] = true; });
+          window.__entryDt = { metric: SETS[activeSet].dt.metric, show: show };
+          setOvMetric(SETS[activeSet].metric);
+          if (note) {
+            if (activeSets.length === 1) note.textContent = SETS[activeSet].note;
+            else note.textContent = activeSets.map(function (n) { return SET_LABELS[n] + "セット"; }).join("と") + "の表示中です。重ね描きは、選んだセット全部を合わせたものになります。塗り分けは最後に選んだ" + SET_LABELS[activeSet] + "セットのものを使います。自治体を開くと、詳細の地図にも同じ重ね方が引き継がれます。選んだセットをもう一度押すと、そのセットだけ解除します。";
+            note.hidden = false;
+          }
+        }
         function setOvMetric(key) {
           if (typeof ovMetricKey === "undefined") return;
           if (ovMetricKey !== key) {
@@ -13054,25 +13179,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (typeof renderOverviewMap === "function") renderOverviewMap();
         }
         function applySet(name, scroll) {
+          // multiset-patch: タイルからの遷移は従来どおり、そのセット単独を初期選択にする
           var s = SETS[name];
           if (!s) return;
-          activeSet = name;
-          window.__entryDt = s.dt;
+          noteSetsBefore();
+          activeSets = [name];
           if (s.lens) setLens(s.lens);
-          setOvMetric(s.metric);
-          for (var k in SETS) { var c = el(SETS[k].chip); if (c) c.setAttribute("aria-pressed", String(k === name)); }
-          var note = el("entry-set-note");
-          if (note) { note.textContent = s.note; note.hidden = false; }
+          syncSets();
           if (scroll) scrollTo(el("ov-map"));
         }
         function clearSet() {
-          activeSet = null;
-          window.__entryDt = null;
-          for (var k in SETS) { var c = el(SETS[k].chip); if (c) c.setAttribute("aria-pressed", "false"); }
-          var note = el("entry-set-note");
-          if (note) { note.hidden = true; note.textContent = ""; }
+          // multiset-patch: 全部外して標準に戻す
+          activeSets = [];
+          syncSets();
         }
-        function toggleSet(name) { if (activeSet === name) clearSet(); else applySet(name, false); }
+        function toggleSet(name) {
+          // multiset-patch: セットチップは複数選択トグル（押すたびにそのセットだけ着脱）
+          var s = SETS[name];
+          if (!s) return;
+          var i = activeSets.indexOf(name);
+          if (i >= 0) { activeSets.splice(i, 1); syncSets(); return; }
+          noteSetsBefore();
+          activeSets.push(name);
+          if (s.lens) setLens(s.lens);
+          syncSets();
+        }
 
         /* ---------- 目的別タイル（N-H2） ---------- */
         function findDetailsBySummary(word) {
@@ -13218,6 +13349,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       .tviz-legend .lg-dot { display: inline-block; width: 0.62rem; height: 0.62rem; border-radius: 50%; background: var(--accent); margin: 0 0.2rem 0 0.1rem; vertical-align: -0.04rem; }
       .tviz-legend .lg-dot.lg-pf { background: var(--surface); border: 2px solid var(--accent); box-sizing: border-box; margin-left: 0.7rem; }
       .ux-tile .tviz-cap { display: block; font-size: 0.68rem; color: var(--dim); margin-top: 0.32rem; }
+      .ux-tile .tviz-sev { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--dim); margin-top: 0.22rem; }
       .ux-tile .tviz-fill { position: absolute; top: 0; bottom: 0; background: #2456e6; border-radius: 999px; }
       .ux-tile .tviz-zero { position: absolute; top: -0.14rem; bottom: -0.14rem; left: 50%; width: 1px; background: var(--dim); }
       .ux-flash { animation: uxFlash 2.6s ease-out; }
@@ -13338,6 +13470,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           popChange: { good: "high", lowTxt: "人口の減少が速い側", highTxt: "人口の減少が緩やかな側" },
           young: { good: "high", lowTxt: "子どもの割合が低い側", highTxt: "子どもの割合が高い側" },
           sp: { good: "low", lowTxt: "ひとり親世帯の割合が低い側", highTxt: "ひとり親世帯の割合が高い側" },
+          shop: { good: "high", lowTxt: "店舗のある区画の割合が低く、買い物の負担が大きい側", highTxt: "店舗のある区画の割合が高く、買い物の負担が小さい側" },
         };
         // 同規模グループ平均（CMP_PEER）がある指標の対応（自治体タイルの第3の物差し）
         var NH_PEER = { fill: "fill", elderly: "elderly", young: "young", car: "car", ped: "ped", blank: "blank", schoolfar: "schoolfar" };
@@ -13464,10 +13597,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         // キャッシュする。全県の詳細ブロック（合計 約8.5MB）を読むため、詳細を開いた
         // ときの非同期処理に閉じ込め、画面は塞がない。
         var shopDistCache = null, shopDistJob = null;
+        // defix-patch (DEF-06): 店舗割合の分布は事前集計（chunk-add-city の
+        // shopDist）から作る。従来は詳細を初めて開くときに全47県の詳細
+        // ブロック（約12MB）を読み直していた。事前集計が無い場合だけ
+        // 従来の全県走査に落とす。
+        function shopDistFromPrecomputed() {
+          if (typeof ADD_CITY === "undefined" || !ADD_CITY || !ADD_CITY.shopDist || !ADD_CITY.shopDist.own) return null;
+          var sd = ADD_CITY.shopDist;
+          var nat = [], byPref = {}, own = {};
+          META.rows.forEach(function (r) {
+            var rec = sd.own[r[0]];
+            if (!rec || !rec[1]) return;
+            var share = (rec[0] / rec[1]) * 100;
+            nat.push(share);
+            (byPref[r[2]] = byPref[r[2]] || []).push(share);
+            own[r[0]] = share;
+          });
+          if (!nat.length) return null;
+          nat.sort(function (a, b) { return a - b; });
+          for (var k in byPref) byPref[k].sort(function (a, b) { return a - b; });
+          return { nat: nat, byPref: byPref, own: own };
+        }
         function ensureShopDist() {
           if (shopDistCache) return Promise.resolve(shopDistCache);
           if (shopDistJob) return shopDistJob;
           shopDistJob = (async function () {
+            try {
+              if (typeof ensureAddCity === "function") await ensureAddCity().catch(function () {});
+              var pre = shopDistFromPrecomputed();
+              if (pre) { shopDistCache = pre; return pre; }
+            } catch (e) { /* 事前集計が使えない場合は従来の全県走査に落とす */ }
             if (typeof ensureAddMesh !== "function" || typeof ensureBlock !== "function" || typeof decodeMeshes !== "function") return null;
             await ensureAddMesh().catch(function () {});
             if (typeof ADD_MESH === "undefined" || !ADD_MESH || !ADD_MESH.osm) return null;
@@ -13659,7 +13818,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           else { r = Math.sqrt(-2 * Math.log(1 - q)); x = -(((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
           return x;
         }
-        function tileVizHtml(val, p, viz, pp) {
+        function tileVizHtml(val, p, viz, pp, fid) {
           // 視覚要素スロット（tileunify-patch）: 全タイルで同じ位置・同じ高さに置く。
           // 種別指定（viz）があればそれに従い、無い場合のみ従来の文字列判定にフォールバックする。
           // 判定材料が無い場合は空スロットで高さだけそろえる。
@@ -13680,28 +13839,51 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             var st = x < 0 ? "right:50%;width:" + w + "%" : "left:50%;width:" + w + "%";
             return '<span class="tviz-div"><span class="tviz-track"><span class="tviz-fill" style="' + st + '"></span><span class="tviz-zero"></span></span><span class="tviz-cap">増減（真ん中が 0%）</span></span>';
           };
-          // 偏差値換算の物差し（devscale-patch）: 県タイル・自治体タイル共通の1形式。
-          // 順位（百分位）を 50 + 10 × Φ⁻¹(p) で偏差値の形に換算し、表示範囲 25〜75 の
-          // 物差しに置く。平均・標準偏差から出す実測の偏差値ではない。良い・悪いの
-          // 向きは物差しでは決めず、色と一言が担う。pnat=全国の百分位、ppref=県内の
+          // 偏差値換算の物差し（devscale-patch／向きは devdir-patch で深刻度に統一）:
+          // 県タイル・自治体タイル共通の1形式。順位（百分位）を 50 + 10 × Φ⁻¹(p) で
+          // 偏差値の形に換算し、表示範囲 25〜75 の物差しに置く。平均・標準偏差から
+          // 出す実測の偏差値ではない。向きは値そのものではなく課題の深刻度で統一し、
+          // 右に行くほど深刻度が高い（判定と反転は dev 分岐側。ここは換算と描画）。
+          // 帯は 25〜35／35〜45／45〜55／55〜65／65〜75 の5つで、境界だけを薄く
+          // 示す（帯に深刻度の色付けはしない）。pnat=全国の百分位、ppref=県内の
           // 百分位（自治体タイルのみ。輪郭マーカーで重ねる）。
           var devPos = function (pc0) {
             var pc = Math.max(1, Math.min(99, pc0));
             var dev = 50 + 10 * normInv(pc / 100);
             return Math.max(0, Math.min(100, ((dev - 25) / 50) * 100));
           };
-          var devscale = function (pnat, ppref) {
+          var devTicks = '<span class="tviz-tick" style="left:0%"></span><span class="tviz-tick" style="left:20%"></span><span class="tviz-tick" style="left:40%"></span><span class="tviz-zero"></span><span class="tviz-tick" style="left:60%"></span><span class="tviz-tick" style="left:80%"></span><span class="tviz-tick" style="left:100%"></span>';
+          var devSev = '<span class="tviz-sev"><span>深刻度 小</span><span>深刻度 大</span></span>';
+          // defix-patch (DEF-07): 向きの定まらない中立指標では深刻度ラベルを
+          // 出さない（sev === false のとき）。深刻度で統一した指標と「強さ」
+          // フォールバックは従来どおり深刻度として示す。
+          var devscale = function (pnat, ppref, sev) {
             var marks = "";
             if (ppref != null && isFinite(ppref)) marks += '<span class="tviz-dot-pf" style="left:' + devPos(ppref).toFixed(1) + '%"></span>';
             marks += '<span class="tviz-dot" style="left:' + devPos(pnat).toFixed(1) + '%"></span>';
-            return '<span class="tviz-dev"><span class="tviz-track"><span class="tviz-tick" style="left:0%"></span><span class="tviz-zero"></span><span class="tviz-tick" style="left:100%"></span>' + marks + '</span><span class="tviz-cap">偏差値換算（順位から換算・真ん中が 50）</span></span>';
+            return '<span class="tviz-dev"><span class="tviz-track">' + devTicks + marks + '</span>' + (sev === false ? "" : devSev) + '<span class="tviz-cap">' + (sev === false ? "偏差値換算（真ん中が 50）" : "偏差値換算（右ほど課題が深刻・真ん中が 50）") + '</span></span>';
           };
-          var devframe = '<span class="tviz-dev"><span class="tviz-track"><span class="tviz-tick" style="left:0%"></span><span class="tviz-zero"></span><span class="tviz-tick" style="left:100%"></span></span><span class="tviz-cap">偏差値換算（位置の表示なし）</span></span>';
+          var devframe = function (sev) {
+            return '<span class="tviz-dev"><span class="tviz-track">' + devTicks + '</span>' + (sev === false ? "" : devSev) + '<span class="tviz-cap">偏差値換算（位置の表示なし）</span></span>';
+          };
           if (viz === "dev") {
             // 全国の百分位があればそれを、無い場合は「強さ ○%」（百分位そのもの）を使う。
             // 割合などの百分位でない % はマーカーにしない（isStrong のときだけ値から取る）。
             var rp2 = p != null && isFinite(p) ? p : (isStrong ? v : null);
-            inner = rp2 != null && isFinite(rp2) ? devscale(rp2, pp) : devframe;
+            // 深刻度への統一（devdir-patch）: fid の指標が NH_DIR（傾向色の分類の
+            // 正本）で good="high"（値が高いほど良好）なら、全国・県内とも百分位を
+            // 反転して「右ほど深刻」に揃える。good="low" は値の百分位のまま、
+            // good="none" と NH_DIR に無い指標は中立として現行のままにする。
+            // 強さフォールバック（p が無く isStrong）は課題の強さそのものなので
+            // 反転しない。
+            var sp2 = rp2, spp2 = pp;
+            var ddir = fid && typeof NH_DIR !== "undefined" && NH_DIR[fid] ? NH_DIR[fid] : null;
+            if (p != null && isFinite(p) && ddir && ddir.good === "high") {
+              if (sp2 != null && isFinite(sp2)) sp2 = 100 - sp2;
+              if (spp2 != null && isFinite(spp2)) spp2 = 100 - spp2;
+            }
+            var sev = (p != null && isFinite(p)) ? !!(ddir && (ddir.good === "high" || ddir.good === "low")) : (isStrong ? true : !(ddir && ddir.good === "none"));
+            inner = sp2 != null && isFinite(sp2) ? devscale(sp2, spp2, sev) : devframe(sev);
           } else if (viz === "rank" || (viz == null && isStrong)) {
             // 「強さ ○%」は順位のパーセンタイルそのもの。割合のワッフルにはしない。
             var rp = p != null && isFinite(p) ? p : v;
@@ -13728,7 +13910,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
           if (est) vtxt = vtxt.replace(/（推計）$/, "");
           var vhtml = vtxt ? '<span class="tv' + (opt.tcls ? " " + opt.tcls : "") + '"><span class="tv-num">' + esc(vtxt) + "</span>" + (opt.tcls === "good" ? '<span class="ttag ttag-good">▲ 良い傾向</span>' : opt.tcls === "bad" ? '<span class="ttag ttag-bad">▼ 注意傾向</span>' : "") + (est ? '<span class="estchip">推計</span>' : "") + "</span>" : "";
           return '<button type="button" class="ux-tile' + (est ? " est" : "") + '" data-goto="' + esc(gotoKey) + '"><span class="tl">' + esc(lab) + "</span>" +
-            vhtml + tileVizHtml(vtxt, opt.p, opt.viz, opt.pp) +
+            vhtml + tileVizHtml(vtxt, opt.p, opt.viz, opt.pp, opt.fid) +
             '<span class="tx">' + esc(line) + '</span><span class="tm">詳しく見る ›</span></button>';
         }
         function tileOffHtml(lab, line) {
@@ -13781,7 +13963,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               var f = id === "shop" ? shopFact(code) : pickThemeFact(code, THEMES[id]);
               if (!f) return tileOffHtml(THEMES[id].label, "この分野のデータは、この町にはありませんでした。");
               if (f.src && srcs.indexOf(f.src) < 0) srcs.push(f.src);
-              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, pp: f.pp, tcls: f.tcls, viz: "dev" });
+              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, pp: f.pp, tcls: f.tcls, viz: "dev", fid: f.id });
             }).join("");
             // 買い物タイルの物差し（devscale-patch）: 店舗割合の分布の集計が届いたら、
             // 買い物タイルだけを2マーカーの物差しつきで描き直す（数字・一言は shopFact のまま）。
@@ -13796,7 +13978,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
                 var pshares = dist.byPref[rrow[2]] || [];
                 var spp = pshares.length >= 20 ? pctile(pshares, own) : null;
                 var snb = document.createElement("div");
-                snb.innerHTML = tileHtml("買い物", sf.value, sf.line, "shop", { p: pctile(dist.nat, own), pp: spp, viz: "dev" });
+                var shp = pctile(dist.nat, own);
+                var shtcls = (shp == null || shp === 50) ? "" : (shp > 50 ? "good" : "bad");
+                snb.innerHTML = tileHtml("買い物", sf.value, sf.line, "shop", { p: shp, pp: spp, tcls: shtcls, viz: "dev", fid: "shop" });
                 var sbtn = snb.firstChild;
                 sbtn.addEventListener("click", function () { gotoInDetail("shop"); });
                 cur.replaceWith(sbtn);
@@ -13937,6 +14121,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         function pfShopCount(pref) {
           if (pfShopCountCache[pref]) return pfShopCountCache[pref];
           var job = (async function () {
+            // defix-patch (DEF-06): 県別の店舗集計も事前集計を優先する
+            try {
+              if (typeof ensureAddCity === "function") await ensureAddCity().catch(function () {});
+              var sd = (typeof ADD_CITY !== "undefined" && ADD_CITY && ADD_CITY.shopDist) ? ADD_CITY.shopDist : null;
+              var rows0 = prefRows(pref);
+              var pr = sd && sd.pref && rows0.length ? sd.pref[rows0[0][0].slice(0, 2)] : null;
+              if (pr && pr[1]) return { sup: pr[2], conv: pr[3], chem: pr[4], groc: pr[5], withShop: pr[0], total: pr[1], share: (pr[0] / pr[1]) * 100 };
+            } catch (e) { /* 従来の集計に落とす */ }
             if (typeof ensureAddMesh !== "function" || typeof ensureBlock !== "function" || typeof decodeMeshes !== "function") return null;
             await ensureAddMesh().catch(function () {});
             if (typeof ADD_MESH === "undefined" || !ADD_MESH || !ADD_MESH.osm) return null;
@@ -13980,6 +14172,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               line: "店舗のある区画は全体の " + share.toFixed(1) + "%（" + fmtInt(c.withShop) + "／" + fmtInt(c.total) + "区画）。店舗数は スーパー系 " + fmtInt(c.sup) + " ・ コンビニ " + fmtInt(c.conv) + " ・ 薬局系 " + fmtInt(c.chem) + " ・ 食料品小売等 " + fmtInt(c.groc) + "。",
               src: "OpenStreetMap（Geofabrik抽出）の店舗集計 © OpenStreetMap contributors",
               p: p,
+              tcls: (p == null || p === 50) ? "" : (p > 50 ? "good" : "bad"),
             };
           })();
           pfShopCache[pref] = job;
@@ -14045,7 +14238,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               var f = pickPfThemeFact(pref, PF_THEMES[id]);
               if (!f) return tileOffHtml(THEMES[id].label, "この分野のデータは、この県にはありませんでした。");
               if (f.src && pfSrcArr.indexOf(f.src) < 0) pfSrcArr.push(f.src);
-              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, tcls: f.tcls, viz: "dev" });
+              return tileHtml(THEMES[id].label, f.value, f.line, id, { p: f.p, tcls: f.tcls, viz: "dev", fid: f.id });
             }).join("");
             el("ux-pf-src").textContent = pfSrcArr.length ? "出典: " + pfSrcArr.join(" / ") : "";
             tilesBox.querySelectorAll("[data-goto]").forEach(function (t) {
@@ -14057,7 +14250,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
               if (!tile) return;
               if (!f) { tile.innerHTML = '<span class="tl">買い物</span><span class="tviz tviz-none" aria-hidden="true"></span><span class="tx">この分野のデータは、この県にはありませんでした。</span>'; return; }
               var nb = document.createElement("div");
-              nb.innerHTML = tileHtml("買い物", f.value, f.line, "shop", { p: f.p, viz: "dev" });
+              nb.innerHTML = tileHtml("買い物", f.value, f.line, "shop", { p: f.p, tcls: f.tcls, viz: "dev", fid: "shop" });
               var btn = nb.firstChild;
               btn.addEventListener("click", function () { gotoInPref("shop"); });
               tile.replaceWith(btn);
