@@ -2,7 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eTAQgCpTUmtT4WZj0WtG24RK4XscIpmWEfCMexoEaJs=' 'sha256-jWy2Ykq9dAcWu0h7Hzw46PQ/v/oGnDNyn+56LjWNbdQ=' 'sha256-87h2Bj9V6DwmjEwQQIqz+qJJI8vcJ881PJytMmY25Gw=' 'sha256-Uw4rcr2u1DGDIiv+e/nfCvf7eBv9hIc5vsDUSGRQ090=' 'sha256-xXehyfh5dvjLJ+ScH+vjkBzYSCjpeU+w091Va/NFaxQ=' 'sha256-ZVVCUG6ItauZzxVvUgybXx19L02KbYwvwAcdUtlAAv4=' 'sha256-sbD/ci+V8nW2jZWtY/5HhHSj7S5Z//cXrv63ZpRp4NQ=' 'sha256-WvEvxb9+/kvYiX0JHKq1QhRvu04jvu+lZOcJHxZ+ofI=' 'sha256-xTDDDmgB0tp2tcJYDDdkKFjrOyKuwcqyEvN0YHqaus4=' 'sha256-RZ/x81weUqA4LYlT+R8BYiGm2/czOeDXgqJ1CNeYCg0=' 'sha256-8BaTpGV45rxxFZqu0bbl++yO8uA5YTxGF8uoXLCShuM=' 'sha256-aZOEufNCgi9wt/dSvE6nHtws1zwsjcBLlccM0dTtZKQ=' 'sha256-+ZD68+PI0yOPXkXMfuzeq6VZmki0mjj8qESwgQc6W6I=' 'sha256-temPgi8uJ3/IESA4MvI8d0gkoY8Mig/nxRc81J6UIHY=' 'sha256-k6/RUisY9O+WOYdRBKk0v7opilyc2cbynuBTXAg8xhg=' 'sha256-G29gIbEn8Ogpi/60cCFfrcgGTi4cwcXEQIdVnLrGNyE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://disaportaldata.gsi.go.jp; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eTAQgCpTUmtT4WZj0WtG24RK4XscIpmWEfCMexoEaJs=' 'sha256-jWy2Ykq9dAcWu0h7Hzw46PQ/v/oGnDNyn+56LjWNbdQ=' 'sha256-87h2Bj9V6DwmjEwQQIqz+qJJI8vcJ881PJytMmY25Gw=' 'sha256-nvB8YerWZ/nMsYQ+pBkYCURzTmvtz+4sYXcLJz4TosI=' 'sha256-xXehyfh5dvjLJ+ScH+vjkBzYSCjpeU+w091Va/NFaxQ=' 'sha256-ZVVCUG6ItauZzxVvUgybXx19L02KbYwvwAcdUtlAAv4=' 'sha256-sbD/ci+V8nW2jZWtY/5HhHSj7S5Z//cXrv63ZpRp4NQ=' 'sha256-WvEvxb9+/kvYiX0JHKq1QhRvu04jvu+lZOcJHxZ+ofI=' 'sha256-xTDDDmgB0tp2tcJYDDdkKFjrOyKuwcqyEvN0YHqaus4=' 'sha256-RZ/x81weUqA4LYlT+R8BYiGm2/czOeDXgqJ1CNeYCg0=' 'sha256-8BaTpGV45rxxFZqu0bbl++yO8uA5YTxGF8uoXLCShuM=' 'sha256-aZOEufNCgi9wt/dSvE6nHtws1zwsjcBLlccM0dTtZKQ=' 'sha256-+ZD68+PI0yOPXkXMfuzeq6VZmki0mjj8qESwgQc6W6I=' 'sha256-temPgi8uJ3/IESA4MvI8d0gkoY8Mig/nxRc81J6UIHY=' 'sha256-k6/RUisY9O+WOYdRBKk0v7opilyc2cbynuBTXAg8xhg=' 'sha256-G29gIbEn8Ogpi/60cCFfrcgGTi4cwcXEQIdVnLrGNyE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://disaportaldata.gsi.go.jp; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, nofollow" />
@@ -356,6 +356,8 @@
       }
       .term-def:hover, .term-def[aria-expanded="true"] { color: var(--accent-ink); text-decoration-color: var(--accent-ink); }
       .term-def:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; border-radius: 2px; }
+      .term-def { position: relative; }
+      .term-def::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); } /* uibatch-patch: 用語ボタンのヒット領域のみ44x44pxへ拡張（UI-109-02、見た目は不変） */
       #info-pop {
         position: fixed; z-index: 60; width: min(22rem, calc(100vw - 1.5rem));
         background: var(--surface); color: var(--text); border: 1px solid var(--frame);
@@ -620,7 +622,7 @@
       .app-band-txt { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
       .app-name { white-space: nowrap; }
       .app-paw { width: 0.92em; height: 0.92em; fill: #ffffff; vertical-align: -0.08em; margin: 0 0.05em; }
-      .app-tagline { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; font-size: 0.72rem; line-height: 1.45; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.92); white-space: nowrap; margin-top: 0.15rem; }
+      .app-tagline { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; font-size: 0.75rem; line-height: 1.45; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.92); white-space: nowrap; margin-top: 0.15rem; }
       /* J-1: 地図の見出し行は左揃えに統一（左右に散らさない） */
       .maphead { justify-content: flex-start; }
       /* J-1: 表示設定パネル。PCでは display:contents で従来の並びのまま展開し、
@@ -648,7 +650,7 @@
       /* J-4: 長い注記は2行に畳む（全文は「続きを読む」で開く） */
       .note.jd-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
       .note.jd-clamped.jd-open { display: block; }
-      .jd-note-toggle { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.3rem 0.35rem; margin: 0.1rem 0 0.35rem; background: none; border: 0; color: var(--accent); font: inherit; font-size: 0.82rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; }
+      .jd-note-toggle { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.35rem; margin: 0.1rem 0 0.35rem; background: none; border: 0; color: var(--accent); font: inherit; font-size: 0.82rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; }
       @media print { .jd-note-toggle { display: none; } .note.jd-clamped { display: block; } }
       /* J-5: フッター帯 */
       .jd-footer { margin-top: 2.5rem; border-top: 1px solid var(--frame); padding: 1rem 0.25rem 0.75rem; color: var(--dim); font-size: 0.875rem; line-height: 1.7; }
@@ -713,7 +715,7 @@
       body .ux-tile .tviz-dot { background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
       body .ux-tile .tviz-fill { background: var(--accent); }
       /* 3. 傾向タグ（色以外の手がかり）。小さい文字でも AA を満たす色で出す */
-      .ux-tile .ttag { display: inline-block; vertical-align: 0.34em; margin-left: 0.4em; font-size: 0.72rem; font-weight: 700; line-height: 1.25; padding: 0.22em 0.45em; border: 1px solid currentColor; border-radius: 999px; }
+      .ux-tile .ttag { display: inline-block; vertical-align: 0.34em; margin-left: 0.4em; font-size: 0.75rem; font-weight: 700; line-height: 1.25; padding: 0.22em 0.45em; border: 1px solid currentColor; border-radius: 999px; }
       .ux-tile .ttag-good { color: var(--accent); }
       .ux-tile .ttag-bad { color: var(--dim); }
       /* 5. 見出し・タイトル帯へのプログラムフォーカスでは輪郭を出さない */
@@ -776,7 +778,7 @@
       .ux-tile.vtile .ttag { font-size: 0.78rem; vertical-align: 0.62em; }
       body .ux-tile.vtile .ttag-good, body .ux-tile.vtile .ttag-bad { color: var(--dim); }
       .ux-tile .tviz-devv { display: flex; flex-direction: column; align-items: center; width: 2.2rem; flex: 0 0 auto; padding-top: 0.1rem; }
-      .ux-tile .tviz-vlab { font-size: 0.68rem; color: var(--dim); white-space: nowrap; line-height: 1.3; }
+      .ux-tile .tviz-vlab { font-size: 0.75rem; color: var(--dim); white-space: nowrap; line-height: 1.3; }
       .ux-tile .tviz-vtrack { position: relative; width: 0.5rem; flex: 1 1 auto; min-height: 5.6rem; background: var(--border); border-radius: 999px; margin: 0.28rem 0; }
       .ux-tile .tviz-vtick { position: absolute; left: -0.14rem; right: -0.14rem; height: 1px; background: var(--dim); opacity: 0.55; }
       .ux-tile .tviz-vzero { position: absolute; left: -0.32rem; right: -0.32rem; height: 1px; background: var(--dim); }
@@ -788,7 +790,7 @@
       .ux-tile .tviz-vdot-pf.z-good { border-color: var(--zone-good); }
       .ux-tile .tviz-vdot-pf.z-mid { border-color: var(--zone-mid); }
       .ux-tile .tviz-vdot-pf.z-bad { border-color: var(--zone-bad); }
-      .ux-tile .tviz-capv { flex: 1 1 100%; font-size: 0.68rem; color: var(--dim); margin-top: 0.1rem; }
+      .ux-tile .tviz-capv { flex: 1 1 100%; font-size: 0.75rem; color: var(--dim); margin-top: 0.1rem; }
       .tviz-legend .lg-dot { background: var(--text); }
       .tviz-legend .lg-dot.lg-pf { background: var(--surface); border-color: var(--text); }
       /* A3: 階層の段差表示（案3） */
@@ -797,7 +799,7 @@
       .stairs::before { content: ""; position: absolute; left: 0.95rem; top: 0.6rem; bottom: 0.6rem; width: 3px; background: var(--frame); opacity: 0.4; border-radius: 999px; }
       .stairs .srow { position: relative; display: flex; align-items: center; gap: 0.6rem; background: var(--surface); border: 1px solid var(--frame); border-radius: 10px; padding: 0.45rem 0.7rem; min-height: 2.75rem; margin-top: 0.45rem; font: inherit; font-size: 1rem; text-align: left; width: auto; }
       .stairs button.srow { cursor: pointer; color: var(--text); }
-      .stairs .srow .slvl { flex: 0 0 auto; font-size: 0.7rem; font-weight: 700; color: var(--dim); border: 1px solid var(--frame); border-radius: 999px; padding: 0.1em 0.6em; background: var(--bg); }
+      .stairs .srow .slvl { flex: 0 0 auto; font-size: 0.75rem; font-weight: 700; color: var(--dim); border: 1px solid var(--frame); border-radius: 999px; padding: 0.1em 0.6em; background: var(--bg); }
       .stairs .srow .sname { font-size: 1rem; font-weight: 600; }
       .stairs button.srow .sname { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
       .stairs .srow .sback { margin-left: auto; font-size: 0.78rem; color: var(--dim); white-space: nowrap; }
@@ -808,7 +810,7 @@
       .stairs .srow.now { border: 2px solid var(--accent); background: var(--info-bg); }
       .stairs .srow.now .sname { font-weight: 800; color: var(--text); text-decoration: none; }
       .stairs .srow.now .slvl { border-color: var(--accent); color: var(--accent); background: var(--surface); }
-      .stairs .srow .snow { flex: 0 0 auto; font-size: 0.7rem; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 0.12em 0.6em; }
+      .stairs .srow .snow { flex: 0 0 auto; font-size: 0.75rem; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 0.12em 0.6em; }
       .stairs .srow.todo { border-style: dashed; color: var(--dim); background: transparent; }
       .stairs .srow.todo .sname { font-weight: 400; color: var(--dim); }
       /* A4: 課題リストのミニスケール（モック11） */
@@ -826,7 +828,7 @@
       .mgauge .mdot.z-good { background: var(--zone-good); }
       .mgauge .mdot.z-mid { background: var(--zone-mid); }
       .mgauge .mdot.z-bad { background: var(--zone-bad); }
-      .mg-cap { font-size: 0.7rem; color: var(--dim); white-space: nowrap; flex: 0 0 auto; }
+      .mg-cap { font-size: 0.75rem; color: var(--dim); white-space: nowrap; flex: 0 0 auto; }
       @media (max-width: 600px) {
         .crow { flex-wrap: wrap; }
         .crow .mid { order: 5; flex: 1 1 100%; margin-left: 3.35rem; }
@@ -908,8 +910,23 @@
       .uscale .dev { top: 0; }
       .uscale .end-l, .uscale .end-r { top: 1.18rem; }
       .uscale .under .lab.med { top: 1.18rem; max-width: 96%; overflow: hidden; text-overflow: ellipsis; }
-      .uscale .unote { display: block; font-size: 0.72rem; color: var(--dim); margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .uscale .unote { display: block; font-size: 0.75rem; color: var(--dim); margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .uscale .labrow { height: 1.35rem; }
+      /* uibatch-patch: 偏差値バー案A（帯ラベル・自分の値の吹き出し固定）と案B（詳細の指標一覧専用スリム行バー） */
+      .uscale .labrow { height: 1.62rem; }
+      .uscale .lab.own { background: var(--surface); border: 1.5px solid var(--accent); border-radius: 0.45rem; padding: 0.06rem 0.45rem; z-index: 4; }
+      .uscale .lab.own::after { content: ""; position: absolute; left: 50%; bottom: -0.3rem; width: 1.5px; height: 0.3rem; background: var(--accent); transform: translateX(-50%); }
+      .uscale .bandlab { position: absolute; left: 30%; width: 40%; top: 50%; transform: translateY(-50%); text-align: center; font-size: 0.75rem; color: var(--dim); white-space: nowrap; z-index: 2; pointer-events: none; }
+      .uslim { display: block; position: relative; margin: 0.35rem 0.25rem 0; padding-top: 1.02rem; }
+      .ch-wb-row .uslim { margin-top: 0.5rem; }
+      .uslim .uslim-lab { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-weight: 700; font-size: 0.8rem; }
+      .uslim .uslim-track { position: relative; display: block; height: 0.55rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(90deg, var(--zone-bad-bg) 0%, var(--zone-bad-bg) 30%, var(--zone-mid-bg) 30%, var(--zone-mid-bg) 70%, var(--zone-good-bg) 70%, var(--zone-good-bg) 100%); }
+      .uslim .uslim-ctr { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--frame); opacity: 0.85; transform: translateX(-50%); }
+      .uslim .uslim-dot { position: absolute; top: 50%; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--surface); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,0.25); z-index: 3; }
+      .uslim .uslim-dot.z-good { background: var(--zone-good); }
+      .uslim .uslim-dot.z-mid { background: var(--zone-mid); }
+      .uslim .uslim-dot.z-bad { background: var(--zone-bad); }
+      .uslim .uslim-dot.z-neut { background: var(--accent); }
     </style>
 
     <style id="headerband-style">
@@ -7854,7 +7871,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         // 分布背景は四分位の密度、中央値は十等分位でなく四分位の中央（d.med）。
         const pr = chPctRank(d, v);
         if (pr == null) return "";
-        return uScaleHtml({ pct: pr, dir: dir === -1 ? "low" : "high", ownLab: chWbFmt(key, v), medLab: "中央値 " + chWbFmt(key, d.med), bins: uMassBins(25) });
+        return uSlimHtml({ pct: pr, dir: dir === -1 ? "low" : "high", ownLab: chWbFmt(key, v) });
       }
       function chWbRowsHtml(code) {
         try {
@@ -7879,7 +7896,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             }
           }
           if (!any) return "";
-          return `<h4 style="margin:1rem 0 0">指標ごとの値と全国での位置（偏差値換算）</h4><p class="note" style="font-size:0.875rem">各指標について、丸がこの町の位置です。物差しは偏差値換算で真ん中が50、右ほど良い傾向・左ほど深刻です。背景の濃淡は全国の自治体の分布（集まる所ほど濃く）です。バーの上にこの町の値と全国の中央値を示します。見出しの右には全国平均（全国平均の公表値がない指標は中央値）も併記しています。値の向き（高いほど良い／低いほど良い）は指標ごとに異なり、物差しにはその向きを反映しています。</p>` + body;
+          return `<h4 style="margin:1rem 0 0">指標ごとの値と全国での位置（偏差値換算）</h4><p class="note" style="font-size:0.875rem">各指標について、丸がこの町の位置です。物差しは偏差値換算で真ん中が50、右ほど課題が小さい側・左ほど課題が大きい側で、帯の部分が全国の標準帯（40〜60）です。丸の上にこの町の値と偏差値換算を示します。見出しの右には全国平均（全国平均の公表値がない指標は中央値）も併記しています。値の向き（高いほど良い／低いほど良い）は指標ごとに異なり、物差しにはその向きを反映しています。</p>` + body;
         } catch (e) {
           return "";
         }
@@ -8836,10 +8853,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         const posS = dd.pos.toFixed(1) + "%";
         const ownC = `left:clamp(2.6rem,${posS},calc(100% - 2.6rem))`;
         const devC = `left:clamp(3.4rem,${posS},calc(100% - 3.4rem))`;
-        const ends = dir === "none" ? "" : '<span class="end-l">課題が深刻</span><span class="end-r">良い傾向</span>';
-        return `<span class="uscale" role="img" aria-label="全国での位置（偏差値換算 ${devR}）。真ん中が50"><span class="labrow"><span class="lab own" style="${ownC}">${esc(o.ownLab || "")}</span></span><span class="bar"><span class="dens">${uDensitySvg(o.bins)}</span><span class="bnd" style="left:30%"></span><span class="bnd" style="left:70%"></span><span class="ctr" style="left:50%"></span><span class="dot z-${zone}" style="left:${posS}"></span></span><span class="under">${ends}${o.medLab ? `<span class="lab med" style="left:50%">${esc(o.medLab)}</span>` : ""}<span class="dev" style="${devC}">偏差値換算 ${devR}</span></span><span class="unote">山＝全国の分布、丸＝この自治体の位置</span></span>`;
+        const ends = dir === "none" ? "" : '<span class="end-l">課題が大きい側</span><span class="end-r">課題が小さい側</span>';
+        return `<span class="uscale" role="img" aria-label="全国での位置（偏差値換算 ${devR}）。真ん中が50"><span class="labrow"><span class="lab own" style="${ownC}">${esc(o.ownLab || "")}</span></span><span class="bar"><span class="dens">${uDensitySvg(o.bins)}</span><span class="bandlab">全国の標準帯（40〜60）</span><span class="bnd" style="left:30%"></span><span class="bnd" style="left:70%"></span><span class="ctr" style="left:50%"></span><span class="dot z-${zone}" style="left:${posS}"></span></span><span class="under">${ends}${o.medLab ? `<span class="lab med" style="left:50%">${esc(o.medLab)}</span>` : ""}<span class="dev" style="${devC}">偏差値換算 ${devR}</span></span><span class="unote">山＝全国の分布、丸＝この自治体の位置</span></span>`;
       }
       // 診断の指標キー → 向き（NH_DIR の good と同じ値。NH_DIR は一言側のスコープにあり診断側からは参照できないため、対応付けをここに持つ）。対応の無い指標は中立。
+      function uSlimHtml(o) {
+        // uibatch-patch: 案B（詳細の指標一覧専用）。中央50の軸を揃えたスリム行バー。
+        const dir = o.dir === "low" || o.dir === "high" ? o.dir : "none";
+        const gp = dir === "low" ? 100 - o.pct : o.pct;
+        const dd = uDevOf(gp);
+        const devR = Math.round(dd.dev);
+        const zone = dir === "none" ? "neut" : devR >= 60 ? "good" : devR <= 40 ? "bad" : "mid";
+        const posS = dd.pos.toFixed(1) + "%";
+        const labC = `left:clamp(2.9rem,${posS},calc(100% - 2.9rem))`;
+        return `<span class="uslim" role="img" aria-label="全国での位置（偏差値換算 ${devR}）。真ん中が50"><span class="uslim-lab" style="${labC}">${esc(o.ownLab || "")}（偏差値換算 ${devR}）</span><span class="uslim-track"><span class="uslim-ctr"></span><span class="uslim-dot z-${zone}" style="left:${posS}"></span></span></span>`;
+      }
       const DIAG_DIR = { nurseryFar: "low", a17zero: "low", blankShare: "low", blankKidsShare: "low", schoolFar: "low", pedDist: "low", accPer: "low", slope: "low", spRate: "low", enrollRate: "none", kidsChange: "high", fillRate: "low", waiting: "low" };
       function diagUScale(d, pct, v) {
         const b = decBounds(d.key);
@@ -9216,7 +9244,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
             `<div class="chipgroup"><h4>${esc(g)}</h4><div class="cardgrid">${cs.map((c) =>
               `<button type="button" class="kadai-card" data-card="${c.id}">
                  <span class="kc-name">${esc(c.name)}</span>
-                 <span class="kc-count">対象 ${typeof CARDS !== "undefined" && CARDS && CARDS.cards[c.id] ? fmtInt(CARDS.cards[c.id].targets) : "—"}自治体</span>
+                 <span class="kc-count">${typeof CARDS !== "undefined" && CARDS && CARDS.cards[c.id] ? `対象 ${fmtInt(CARDS.cards[c.id].targets)}自治体` : "集計中…"}</span>
                  <span class="kc-desc">${esc(c.desc)}</span>
                  <span class="kc-target">対象の目安: ${esc(c.target)}</span>
                  ${c.note ? `<span class="kc-note">${esc(c.note)}</span>` : ""}
@@ -9491,7 +9519,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         let cardFoldOpened = false;
         const cf = $("card-fold");
         if (cf) cf.addEventListener("toggle", () => {
-          if (cf.open && !cardFoldOpened) { cardFoldOpened = true; ensureCards().catch(() => {}); }
+          if (cf.open && !cardFoldOpened) { cardFoldOpened = true; ensureCards().then(() => renderCardShelf()).catch(() => {}); }
         });
       }
       {
@@ -13365,12 +13393,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       .entry-tile { text-align: left; background: var(--surface); border: 1px solid var(--frame); border-radius: 10px; padding: 0.65rem 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.2rem; font: inherit; color: inherit; width: 100%; }
       button.entry-tile:hover { border-color: #0017c1; }
       .entry-tile .et-name { font-weight: 700; font-size: 0.98rem; }
-      .entry-tile .et-q { font-size: 0.85rem; line-height: 1.5; color: var(--dim); }
-      .entry-tile .et-auto { font-size: 0.75rem; color: #0017c1; font-weight: 600; margin-top: auto; }
+      .entry-tile .et-q { font-size: 0.85rem; line-height: 1.5; color: var(--dim); word-break: keep-all; overflow-wrap: anywhere; }
+      .entry-tile .et-auto { font-size: 0.75rem; color: #0017c1; font-weight: 600; margin-top: auto; word-break: keep-all; overflow-wrap: anywhere; }
       .entry-custom-link { margin-top: 0.5rem; width: 100%; text-align: left; background: var(--surface); border: 1px dashed var(--frame); border-radius: 10px; padding: 0.55rem 0.75rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; font: inherit; color: inherit; }
       button.entry-custom-link:hover { border-color: #0017c1; }
       .entry-custom-link .et-name { font-weight: 700; font-size: 0.95rem; }
-      .entry-custom-link .et-q { font-size: 0.85rem; line-height: 1.5; color: var(--dim); }
+      .entry-custom-link .et-q { font-size: 0.85rem; line-height: 1.5; color: var(--dim); word-break: keep-all; overflow-wrap: anywhere; }
     </style>
     <script>
       // ================= 入口再編（entry_patch）: N-H1・N-H2・N-H3 =================
@@ -13613,7 +13641,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       /* ---- tileunify-patch: 一言タイルの構成統一（大きな数字・傾向の色・視覚要素スロット） ---- */
       .ux-tile .tv.good { color: #0017c1; }
       .ux-tile .tv.bad { color: #8494ad; }
-      .ux-tile .tv .estchip { display: inline-block; vertical-align: 0.34em; margin-left: 0.35em; font-size: 0.72rem; font-weight: 700; line-height: 1; padding: 0.22em 0.45em; border: 1px solid currentColor; border-radius: 999px; color: var(--dim); }
+      .ux-tile .tv .estchip { display: inline-block; vertical-align: 0.34em; margin-left: 0.35em; font-size: 0.75rem; font-weight: 700; line-height: 1; padding: 0.22em 0.45em; border: 1px solid currentColor; border-radius: 999px; color: var(--dim); }
       .ux-tile.est .tv .tv-num { opacity: 0.58; }
       .ux-tile .tviz { display: block; height: 3.1rem; margin: 0.1rem 0; overflow: hidden; }
       .ux-tile .tviz .ch-waffle { margin: 0; }
@@ -13624,8 +13652,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
       body .ux-tile .tviz-dot-pf { position: absolute; top: 50%; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); transform: translate(-50%, -50%); box-sizing: border-box; }
       .tviz-legend .lg-dot { display: inline-block; width: 0.62rem; height: 0.62rem; border-radius: 50%; background: var(--accent); margin: 0 0.2rem 0 0.1rem; vertical-align: -0.04rem; }
       .tviz-legend .lg-dot.lg-pf { background: var(--surface); border: 2px solid var(--accent); box-sizing: border-box; margin-left: 0.7rem; }
-      .ux-tile .tviz-cap { display: block; font-size: 0.68rem; color: var(--dim); margin-top: 0.32rem; }
-      .ux-tile .tviz-sev { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--dim); margin-top: 0.22rem; }
+      .ux-tile .tviz-cap { display: block; font-size: 0.75rem; color: var(--dim); margin-top: 0.32rem; }
+      .ux-tile .tviz-sev { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--dim); margin-top: 0.22rem; }
       .ux-tile .tviz-fill { position: absolute; top: 0; bottom: 0; background: #2456e6; border-radius: 999px; }
       .ux-tile .tviz-zero { position: absolute; top: -0.14rem; bottom: -0.14rem; left: 50%; width: 1px; background: var(--dim); }
       .ux-flash { animation: uxFlash 2.6s ease-out; }
