@@ -2,10 +2,10 @@
 // くらしにゃっぷ PRO Service Worker
 // シェルとアイコンは先読みし、データパックは取得したものをキャッシュする。
 // パックのファイル名には内容ハッシュが入っているため、キャッシュファーストでよい。
-const VERSION = "kurashinyappu-pro-v1-6b2319b0";
+const VERSION = "kurashinyappu-pro-v1-425c8f10";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
-  "./icons/favicon-32.png", "./icons/header-icon.webp"];
+  "./icons/favicon-32.png", "./icons/header-icon.webp", "./icons/logo-nnyap-header.webp"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
