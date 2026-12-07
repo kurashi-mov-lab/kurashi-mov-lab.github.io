@@ -1,7 +1,7 @@
 {
  "app": "暮らしにゃっぷ",
  "files": {
-  "chunk-add-city": "chunk-add-city.76fedcfa.gz",
+  "chunk-add-city": "chunk-add-city.68d3175d.gz",
   "chunk-add-landuse": "chunk-add-landuse.dda3db28.gz",
   "chunk-add-mesh": "chunk-add-mesh.f4bcc439.gz",
   "chunk-add-school": "chunk-add-school.f08b4407.gz",
@@ -98,7 +98,7 @@
   "chunk-bus-44": "chunk-bus-44.9e236778.gz",
   "chunk-bus-47": "chunk-bus-47.10cf3e63.gz",
   "chunk-calc": "chunk-calc.ba082585.gz",
-  "chunk-cards": "chunk-cards.801f5a84.gz",
+  "chunk-cards": "chunk-cards.49dbe967.gz",
   "chunk-det-01": "chunk-det-01.4e812d10.gz",
   "chunk-det-02": "chunk-det-02.efd0be2c.gz",
   "chunk-det-03": "chunk-det-03.03ced032.gz",
@@ -146,7 +146,7 @@
   "chunk-det-45": "chunk-det-45.dbabc24f.gz",
   "chunk-det-46": "chunk-det-46.26a34c72.gz",
   "chunk-det-47": "chunk-det-47.27e9d3dc.gz",
-  "chunk-extra": "chunk-extra.21d5941b.gz",
+  "chunk-extra": "chunk-extra.50144b82.gz",
   "chunk-gtfs": "chunk-gtfs.eade7c79.gz",
   "chunk-gtfsrt": "chunk-gtfsrt.3f9dcd10.gz",
   "chunk-issues": "chunk-issues.6fba8da5.gz",
@@ -296,7 +296,7 @@
   "chunk-rich-47": "chunk-rich-47.ee3d1f64.gz"
  },
  "generated": "2026-12-03",
- "packBytes": 43412208,
- "packCount": 675,
+ "packBytes": 43447345,
+ "packCount": 678,
  "version": 1
 }
