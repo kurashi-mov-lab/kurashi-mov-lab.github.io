@@ -1,0 +1,17 @@
+{
+  "app": "暮らしにゃっぷ",
+  "kind": "separate-odbl-pack-manifest",
+  "note": "ODbL別パック専用の台帳。本体の packs/manifest.json には登録しない（ライセンスの線引き・裁定54）。アプリは詳細画面を開いたときにこの台帳だけを遅れて読みに来る。",
+  "license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors (ODbL 1.0) / Geofabrik & OpenStreetMap France regional extracts (shikoku, chugoku, kanto, chubu, hokkaido, tohoku, kansai, kyushu)",
+  "base_version": "kurashinyappu-pro-v1-35bf118c",
+  "generated": "2026-12-08",
+  "files": {
+    "chunk-walk-odbl-national": "chunk-walk-odbl-national.410ffe13.json.gz"
+  },
+  "integrity": {
+    "chunk-walk-odbl-national": "3d5695cc65c2af64b249f1fcef8ec21354c4ca7684aae2fe2f3b9ca63df9688c"
+  },
+  "packCount": 1,
+  "packBytes": 102663
+}
